@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta para YECASA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, corporativa, sobria; documento de propuesta para una industrial con 48 años
+   IDEA: dossier corporativo impreso: portada, situación, propuesta, soluciones, método, contacto
+   PICTURE: fotografía real de YECASA en portada y en la maqueta de la web; sin ilustraciones
+   COLOUR and TYPE: blanco, tinta, verde corporativo YECASA #369058, gris claro; Inter 500-800
+   LAYOUT: secciones numeradas con títulos claros, tablas limpias, maqueta en marco de navegador */
+:root{color-scheme:light;--bg:#ffffff;--ink:#16201a;--soft:#55615a;--g:#369058;--gd:#245f3a;--gl:#eef5f0;--grey:#f4f5f3;--line:#dfe3df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0;font-weight:800}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.band{padding:clamp(40px,5.5vw,80px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.top b{color:var(--ink)}
+/* portada */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(78vh,640px)}
+.cover .t{padding:clamp(32px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.cover .logo{width:min(300px,70%);height:auto}
+.kicker{font-size:15px;font-weight:600;color:var(--g)}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+.meta{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:18px}
+.meta b{display:block;color:var(--ink);font-size:15px}
+.ph{position:relative;background:linear-gradient(135deg,var(--gd),var(--g));overflow:hidden;margin:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font-size:13px;font-weight:600;opacity:.85}
+.ph img+figcaption{display:none}
+/* secciones */
+.sec-h{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 20px;align-items:baseline;margin-bottom:28px}
+.num{font-size:15px;font-weight:700;color:var(--g);border-top:3px solid var(--g);padding-top:8px}
+.sec-h p{grid-column:2;color:var(--soft);font-size:17px;max-width:68ch}
+.grey{background:var(--grey)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.fact p{color:var(--soft);font-size:15px}
+.fact .k{font-size:13px;font-weight:700;color:var(--g)}
+/* maqueta */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(20,40,28,.35);background:#fff}
+.bar{display:flex;align-items:center;gap:7px;background:#eceeec;padding:10px 14px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c6cbc7;display:block}
+.url{flex:1;margin-left:8px;background:#fff;border-radius:6px;padding:4px 12px;font-size:13px;color:var(--soft)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px clamp(16px,3vw,28px);border-bottom:1px solid var(--line)}
+.nav img{height:40px;width:auto}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:6px;font-weight:700;font-size:14px;background:var(--g);color:#fff;text-decoration:none}
+.btn.l{background:#fff;color:var(--ink)}
+.mhero{position:relative;min-height:360px;display:flex;align-items:flex-end}
+.mhero .ph{position:absolute;inset:0}
+.mhero .ov{position:relative;width:100%;padding:clamp(22px,4vw,44px);background:linear-gradient(0deg,rgba(14,30,20,.82),rgba(14,30,20,0));color:#fff;display:flex;flex-direction:column;gap:14px}
+.mhero h3{font-size:clamp(24px,3.2vw,36px);font-weight:800;max-width:20ch}
+.mhero p{color:#e3ece6;max-width:56ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.mstats div{padding:16px clamp(12px,2vw,24px);border-right:1px solid var(--line)}
+.mstats b{display:block;font-size:22px;color:var(--g);white-space:nowrap}
+.mstats span{font-size:13px;color:var(--soft)}
+.mcat{padding:clamp(18px,3vw,30px)}
+.mcat h4{margin:0 0 14px;font-size:20px}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.prod{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.prod .ph{height:130px}
+.prod{border-top:3px solid var(--g)}.prod .b{padding:16px;display:flex;flex-direction:column;gap:4px}
+.prod small{color:var(--g);font-weight:700;font-size:12px}
+.prod p{font-size:14px;color:var(--soft)}
+.prod a{font-size:13px;font-weight:700;color:var(--g);text-decoration:none}
+.mlog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mlog .ph{min-height:260px}
+.mlog .t{padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:10px;background:var(--gl)}
+.mlog p{color:var(--soft);font-size:15px}
+.mfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px clamp(16px,3vw,28px);background:var(--ink);color:#c9d3cc;font-size:13px}
+.mfoot b{color:#fff}
+.mark{font-size:13px;color:var(--soft);margin-top:12px}
+.pages{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+.pages div{border-top:1px solid var(--line);padding-top:12px}
+.pages p{color:var(--soft);font-size:15px}
+/* tabla */
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+td:first-child{font-weight:700;width:30%}
+td{font-size:15px;color:var(--soft)}
+td:first-child{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.step{border-top:3px solid var(--g);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.step p{color:var(--soft)}
+.step span{font-size:14px;font-weight:700;color:var(--g)}
+.contact{background:var(--gd);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:#d7e6dc}
+.cbox{background:#fff;color:var(--ink);border-radius:10px;padding:24px;display:grid;gap:8px;font-size:15px}
+.cbox a{color:var(--gd);font-weight:700;text-decoration:none}
+.legal{padding:18px max(5vw,16px);font-size:13px;color:var(--soft);text-align:center}
+@media(max-width:860px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cover,.mlog,.steps,.contact .wrap,.mfoot,.pages{grid-template-columns:minmax(0,1fr)}.cover .ph{min-height:240px}.links{display:none}.prods{grid-template-columns:minmax(0,1fr)}.sec-h{grid-template-columns:minmax(0,1fr)}.sec-h p{grid-column:1}.num{width:72px}
+table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:6px 0}td{border:0;padding:6px 16px}td:first-child{width:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span><b>Regan Consulting</b> · Propuesta para Yesos Canarias, S.A.</span>
+  <span>Diciembre de 2026</span>
+</header>
+
+<section class="cover">
+  <div class="t">
+    <img class="logo" src="logo.png" alt="YECASA, soluciones para la construcción">
+    <span class="kicker">Propuesta de renovación digital</span>
+    <h1>Nueva web corporativa y automatización de procesos comerciales</h1>
+    <p class="lead">Una presencia en internet acorde con la trayectoria de YECASA y herramientas que agilizan pedidos, consultas técnicas y servicios de terminal.</p>
+    <div class="meta">
+      <span><b>Preparada para</b>Yesos Canarias, S.A.</span>
+      <span><b>Preparada por</b>Regan Consulting</span>
+    </div>
+  </div>
+  <figure class="ph"><img src="foto-portada.jpg" alt="Instalaciones de YECASA en el Polígono Industrial de Arinaga"></figure>
+</section>
+
+<section class="band grey">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">01</span><h2>Situación actual</h2><p>Lo que hemos observado al revisar la presencia de YECASA en internet.</p></div>
+    <div class="facts">
+      <div class="fact"><span class="k">Web</span><h3>yecasa.com no está disponible</h3><p>Los días 28 de noviembre y 1 de diciembre de 2026 la web no respondía. Cualquier cliente o proveedor que la busque no encuentra información de la empresa.</p></div>
+      <div class="fact"><span class="k">Contenidos</span><h3>Información de hace varios años</h3><p>Las páginas que siguen apareciendo en Google tienen años de antigüedad y no reflejan la actividad actual, como la terminal de graneles de Arinaga.</p></div>
+      <div class="fact"><span class="k">Procesos</span><h3>Pedidos y consultas por teléfono y correo</h3><p>No existe un canal en línea para pedidos de profesionales, consultas técnicas o solicitudes de servicio de terminal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">02</span><h2>Nueva web corporativa</h2><p>Una web moderna, rápida y adaptada al móvil, en su propio dominio, que presente las tres áreas de la empresa: fabricación, distribución y logística.</p></div>
+
+    <div class="browser" aria-label="Maqueta de la nueva web de YECASA">
+      <div class="bar"><i></i><i></i><i></i><div class="url">yecasa.com</div></div>
+      <div class="nav">
+        <img src="logo.png" alt="YECASA">
+        <nav class="links"><span>Empresa</span><span>Productos</span><span>Logística</span><span>Profesionales</span><span>Contacto</span></nav>
+        <span class="btn">Área de clientes</span>
+      </div>
+      <div class="mhero">
+        <figure class="ph"><img src="foto-web.jpg" alt="Obra con sistemas de construcción en seco"></figure>
+        <div class="ov">
+          <h3>Fabricantes de yesos y escayolas en Canarias desde 1978</h3>
+          <p>Fabricación propia en el Polígono Industrial de Arinaga, distribución de sistemas para la construcción y terminal de graneles en Arinaga y Tenerife.</p>
+          <div class="cta"><span class="btn">Ver catálogo</span><span class="btn l">Servicios de terminal</span></div>
+        </div>
+      </div>
+      <div class="mstats">
+        <div><b>1978</b><span>año de fundación</span></div>
+        <div><b>+20</b><span>productos propios en polvo</span></div>
+        <div><b>90.000 t</b><span>capacidad de la terminal de Arinaga</span></div>
+        <div><b>2 islas</b><span>Gran Canaria y Tenerife</span></div>
+      </div>
+      <div class="mcat">
+        <h4>Catálogo de productos</h4>
+        <div class="prods">
+          <div class="prod"><div class="b"><small>Yesos</small><b>Yeso blanco YECASA</b><p>Yeso rápido tradicional, 100 % sulfato cálcico.</p><a>Ficha técnica y de seguridad</a></div></div>
+          <div class="prod"><div class="b"><small>Proyección</small><b>Perlita Gips 2.0</b><p>Mortero de proyección mecánica aligerado con perlita.</p><a>Ficha técnica y de seguridad</a></div></div>
+          <div class="prod"><div class="b"><small>Prefabricados</small><b>Paneles Tabiland</b><p>Paneles de escayola para compartimentación interior.</p><a>Ficha técnica y de seguridad</a></div></div>
+        </div>
+      </div>
+      <div class="mlog">
+        <figure class="ph"><img src="foto-terminal.jpg" alt="Vista del puerto de Arinaga desde las instalaciones"></figure>
+        <div class="t">
+          <h4 style="margin:0;font-size:20px">Terminal de graneles</h4>
+          <p>Carga, descarga y almacenamiento de graneles en nave completamente cerrada en el muelle de Arinaga, y terminal en el puerto de Tenerife.</p>
+          <span class="btn" style="align-self:flex-start">Solicitar servicio</span>
+        </div>
+      </div>
+      <div class="mfoot">
+        <div><b>Gran Canaria</b><br>C/ Canal Izquierda, 23, esq. Los Olivos<br>Polígono Industrial de Arinaga, Agüimes<br>928 181 680</div>
+        <div><b>Tenerife</b><br>Dársena Pesquera s/n, Zona ZEC<br>38180 Santa Cruz de Tenerife<br>922 549 247</div>
+        <div><b>Contacto</b><br>yesoscanarias@yecasa.com</div>
+      </div>
+    </div>
+    <p class="mark">Maqueta orientativa. El diseño definitivo se ajustaría a la imagen corporativa y a las fotografías de YECASA.</p>
+
+    <div class="pages">
+      <div><h3>Empresa</h3><p>Trayectoria, instalaciones, certificaciones de calidad y medio ambiente.</p></div>
+      <div><h3>Productos</h3><p>Catálogo completo con buscador y fichas técnicas y de seguridad descargables.</p></div>
+      <div><h3>Logística</h3><p>Servicios de las terminales de Arinaga y Tenerife, con formulario de solicitud.</p></div>
+      <div><h3>Profesionales</h3><p>Acceso privado para almacenes y constructoras: pedidos, documentación y facturas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grey">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">03</span><h2>Automatización de procesos</h2><p>Soluciones que pueden implantarse junto a la web, por fases. Se seleccionan tras analizar cómo trabaja hoy cada departamento.</p></div>
+    <table>
+      <thead><tr><th>Solución</th><th>Qué aporta</th></tr></thead>
+      <tbody>
+        <tr><td>Área de pedidos para profesionales</td><td>Los clientes profesionales realizan y repiten pedidos en línea, con sus condiciones, y consultan el estado de cada uno. El pedido llega a YECASA ordenado y sin errores de transcripción.</td></tr>
+        <tr><td>Solicitud de servicios de terminal</td><td>Formulario para solicitar carga, descarga o almacenamiento de graneles, con registro de cada operación y su documentación.</td></tr>
+        <tr><td>Avisos automáticos a clientes</td><td>Notificaciones por correo o WhatsApp en cada paso: pedido recibido, preparado, en reparto, operación finalizada o factura emitida.</td></tr>
+        <tr><td>Asistente técnico con inteligencia artificial</td><td>Atiende consultas sobre productos, aplicaciones y rendimientos a cualquier hora, y facilita las fichas técnicas. Las consultas que lo requieran se derivan al equipo comercial.</td></tr>
+        <tr><td>CRM comercial</td><td>Clientes, presupuestos y solicitudes en un único sistema, con recordatorios de seguimiento de presupuestos pendientes.</td></tr>
+        <tr><td>Facturación y documentación</td><td>Albaranes y facturas generados a partir del pedido, enviados automáticamente y disponibles en el área de cada cliente.</td></tr>
+        <tr><td>Supervisión continua de la web</td><td>Control permanente de la disponibilidad de la web, con aviso inmediato y resolución si deja de estar accesible.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">04</span><h2>Metodología</h2></div>
+    <div class="steps">
+      <div class="step"><span>Fase 1</span><h3>Análisis inicial sin coste</h3><p>Revisamos con su equipo cómo se gestionan hoy los pedidos, las consultas y los servicios de terminal.</p></div>
+      <div class="step"><span>Fase 2</span><h3>Propuesta a medida</h3><p>Definimos el alcance de la web y de las soluciones que aporten valor real a YECASA, con un calendario por fases.</p></div>
+      <div class="step"><span>Fase 3</span><h3>Implantación y soporte</h3><p>Ponemos en marcha cada solución, formamos al personal y mantenemos un soporte continuado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Próximos pasos</h2>
+      <p style="margin-top:14px">Regan Consulting es una empresa canaria. Podemos presentarles esta propuesta en sus oficinas de Arinaga, de lunes a viernes de 10:00 a 13:00 o de 16:00 a 19:00, o bien por videollamada si les resulta más cómodo.</p>
+    </div>
+    <div class="cbox">
+      <b>Carla Martínez Medina</b>
+      <span>Regan Consulting</span>
+      <span>Teléfono: <a href="tel:+34614262545">614 26 25 45</a></span>
+      <span>Correo: <a href="mailto:carla@reganconsulting.es">carla@reganconsulting.es</a></span>
+      <span>Web: <a href="https://reganconsulting.es">reganconsulting.es</a></span>
+    </div>
+  </div>
+</section>
+<p class="legal">Documento confidencial preparado para Yesos Canarias, S.A. · Regan Consulting · reganconsulting.es</p>
+</body>
+</html>
