@@ -94,6 +94,12 @@ td:first-child{font-weight:700;width:30%}
 td{font-size:15px;color:var(--soft)}
 td:first-child{color:var(--ink)}
 tr:last-child td{border-bottom:0}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0 0 28px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.flow div{padding:16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.flow div:last-child{border-right:0}
+.flow b{font-size:15px}.flow span{font-size:13px;color:var(--soft)}
+.flow em{font-style:normal;font-size:12px;font-weight:700;color:var(--g)}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow div{border-right:0;border-bottom:1px solid var(--line)}}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .step{border-top:3px solid var(--g);padding-top:16px;display:flex;flex-direction:column;gap:8px}
 .step p{color:var(--soft)}
@@ -201,11 +207,21 @@ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px so
 
 <section class="band grey">
   <div class="wrap">
-    <div class="sec-h"><span class="num">03</span><h2>Automatización de procesos</h2><p>Soluciones que pueden implantarse junto a la web, por fases. Se seleccionan tras analizar cómo trabaja hoy cada departamento.</p></div>
+    <div class="sec-h"><span class="num">03</span><h2>Automatización de procesos</h2><p>Soluciones que pueden implantarse junto a la web, por fases, conectadas entre sí para que un pedido recorra todo el proceso sin volver a teclear datos. Se seleccionan tras analizar cómo trabaja hoy cada departamento.</p></div>
+    <div class="flow" aria-label="Flujo de un pedido automatizado">
+      <div><em>Paso 1</em><b>Pedido</b><span>El cliente lo hace en el área de profesionales, con disponibilidad a la vista.</span></div>
+      <div><em>Paso 2</em><b>Stock</b><span>Se reserva y descuenta del almacén correspondiente.</span></div>
+      <div><em>Paso 3</em><b>Preparación y reparto</b><span>El almacén recibe la orden y el cliente, el aviso.</span></div>
+      <div><em>Paso 4</em><b>Albarán y factura</b><span>Se generan solos a partir del pedido.</span></div>
+      <div><em>Paso 5</em><b>Seguimiento</b><span>Todo queda registrado en el CRM y en el área del cliente.</span></div>
+    </div>
     <table>
       <thead><tr><th>Solución</th><th>Qué aporta</th></tr></thead>
       <tbody>
-        <tr><td>Área de pedidos para profesionales</td><td>Los clientes profesionales realizan y repiten pedidos en línea, con sus condiciones, y consultan el estado de cada uno. El pedido llega a YECASA ordenado y sin errores de transcripción.</td></tr>
+        <tr><td>Área de pedidos para profesionales</td><td>Los clientes profesionales realizan y repiten pedidos en línea, con sus condiciones y la disponibilidad real de cada producto, y consultan el estado de cada uno. El pedido llega a YECASA ordenado y sin errores de transcripción.</td></tr>
+        <tr><td>Control de stock e inventario</td><td>Existencias de fábrica y almacenes de Gran Canaria y Tenerife en tiempo real, descontadas automáticamente con cada pedido y albarán. Alertas de stock mínimo, avisos de reposición y previsión de producción según la demanda.</td></tr>
+        <tr><td>Gestión de graneles en terminal</td><td>Toneladas almacenadas por cliente y por tipo de granel, con entradas y salidas registradas en cada operación de carga y descarga.</td></tr>
+        <tr><td>Integración con su sistema actual</td><td>Si YECASA ya trabaja con un programa de gestión o contabilidad, las soluciones se conectan a él en lugar de sustituirlo, para que los datos estén en un solo sitio.</td></tr>
         <tr><td>Solicitud de servicios de terminal</td><td>Formulario para solicitar carga, descarga o almacenamiento de graneles, con registro de cada operación y su documentación.</td></tr>
         <tr><td>Avisos automáticos a clientes</td><td>Notificaciones por correo o WhatsApp en cada paso: pedido recibido, preparado, en reparto, operación finalizada o factura emitida.</td></tr>
         <tr><td>Asistente técnico con inteligencia artificial</td><td>Atiende consultas sobre productos, aplicaciones y rendimientos a cualquier hora, y facilita las fichas técnicas. Las consultas que lo requieran se derivan al equipo comercial.</td></tr>
