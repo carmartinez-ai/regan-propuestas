@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta · La Manicurería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido y cercano, de salón de confianza con diez años de historia
+   IDEA: la tarjeta de cita del salón que se convierte en su propia web
+   PICTURE: móvil con la web nueva y selector de los dos centros
+   COLOUR and TYPE: malva de su marca, ciruela profundo, rosa empolvado; Lobster solo en la firma, Plus Jakarta Sans sólida
+   LAYOUT: portada a dos columnas, bandas a todo el ancho, maquetas como protagonistas */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffafc,#1c1119);--ink:light-dark(#2b1428,#f7ecf3);--soft:light-dark(#6d5269,#cdb6c8);
+--mauve:#9b5f97;--plum:light-dark(#4a1f45,#2a1426);--blush:light-dark(#f6e6ef,#2b1a27);--card:light-dark(#ffffff,#26161f);
+--line:light-dark(#ecd7e4,#3d2838);--pink:#e0518f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:66ch}
+.logo{display:block;background:var(--mauve);-webkit-mask:url(logo.webp) center/contain no-repeat;mask:url(logo.webp) center/contain no-repeat;aspect-ratio:317/176}
+.hero .logo{width:min(220px,60%);margin-bottom:14px}
+.scr-top .logo{width:150px;margin:0 auto 4px}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn.ghost{background:transparent;color:var(--mauve);border:2px solid var(--mauve)}
+.plum .btn.ghost{color:#fff;border-color:#fff}
+.firma{font-family:Lobster,cursive;color:var(--mauve);font-size:clamp(40px,6vw,64px);line-height:1;margin:0 0 6px}
+.firma small{display:block;font-size:.45em;margin-left:.2em}
+.tag{display:inline-block;background:var(--blush);color:var(--mauve);font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;background:var(--card)}
+.hero{background:linear-gradient(180deg,var(--blush),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.lead{font-size:18px;color:var(--soft)}
+/* teléfono */
+.phone{width:min(330px,100%);margin:0 auto;background:#1a0d18;border-radius:42px;padding:12px;box-shadow:0 30px 60px -20px rgba(74,31,69,.45)}
+.screen{background:#fff;color:#2b1428;border-radius:32px;overflow:hidden}
+.scr-top{padding:22px 18px 18px;text-align:center;background:#fbf1f6}
+.scr-top .firma{font-size:40px;margin:0}
+.scr-top p{font-size:13px;color:#7b5a76;margin:4px auto 14px}
+.btn{display:inline-block;background:var(--mauve);color:#fff;font-weight:700;border-radius:14px;padding:12px 18px;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.scr-top .btn{width:100%}
+.sedes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px}
+.sede{border:1.5px solid #ecd7e4;border-radius:14px;padding:10px;font-size:12.5px;line-height:1.35;cursor:pointer;background:#fff;text-align:left;color:inherit;font-family:inherit}
+.sede b{display:block;font-size:14px;color:#4a1f45}
+.sede.on{border-color:var(--mauve);background:#f8ecf4}
+.rev{margin:0 14px 12px;background:#4a1f45;color:#fff;border-radius:14px;padding:10px 14px;font-size:13px;display:flex;gap:10px;align-items:center}
+.rev b{font-size:22px}
+.list{padding:0 14px 16px}
+.list div{display:flex;justify-content:space-between;border-bottom:1px solid #f0e2ea;padding:10px 2px;font-size:14px;font-weight:600}
+.list div:last-child{border:0}
+.list span{color:#b892b2}
+/* hallazgos */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px}
+.big{font-size:44px;font-weight:800;color:var(--mauve);line-height:1;margin-bottom:10px}
+.card p{font-size:15.5px;color:var(--soft);margin:0}
+.found{background:var(--card);border:1.5px dashed var(--mauve);border-radius:16px;padding:14px 18px;font-weight:700;letter-spacing:.06em;color:var(--mauve);margin-top:14px;font-size:15px}
+/* web */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.serv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.serv div{background:var(--blush);border-radius:18px;padding:16px}
+.serv b{display:block;color:var(--mauve);margin-bottom:4px}
+.serv span{font-size:14px;color:var(--soft)}
+ol.pts{list-style:none;padding:0;margin:0;counter-reset:p}
+ol.pts li{counter-increment:p;position:relative;padding:0 0 18px 52px}
+ol.pts li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--mauve);color:#fff;font-weight:800;display:grid;place-items:center}
+ol.pts b{display:block}
+ol.pts span{color:var(--soft);font-size:15.5px}
+/* agenda */
+.plum{background:var(--plum);color:#f7ecf3}
+.plum p,.plum .soft{color:#dcc3d6}
+.plum .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.plum .card p{color:#dcc3d6}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.step{background:#fff;color:#2b1428;border-radius:18px;padding:16px}
+.step h4{margin:0 0 10px;font-size:13px;color:#9b5f97}
+.opt{display:block;border:1.5px solid #ecd7e4;border-radius:10px;padding:7px 10px;font-size:13.5px;margin-bottom:6px;font-weight:600}
+.opt.on{background:#9b5f97;color:#fff;border-color:#9b5f97}
+.panel{background:#fff;color:#2b1428;border-radius:22px;padding:18px;overflow:hidden}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ptabs button{font:inherit;font-weight:700;font-size:14px;border:1.5px solid #ecd7e4;background:#fff;color:#4a1f45;border-radius:99px;padding:8px 16px;cursor:pointer;min-height:40px}
+.ptabs button.on{background:#4a1f45;color:#fff;border-color:#4a1f45}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kpis div{background:#f8ecf4;border-radius:14px;padding:10px 14px;font-size:13px;flex:1 1 120px}
+.kpis b{display:block;font-size:24px;color:#4a1f45}
+.agenda{overflow-x:auto}
+.agenda table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+.agenda th{text-align:left;padding:6px 8px;color:#9b5f97;font-size:13px}
+.agenda td{padding:5px 6px;vertical-align:top;border-top:1px solid #f3e6ee}
+.agenda td.h{color:#9a8095;font-weight:700;white-space:nowrap;width:52px}
+.cita{background:#f6e6ef;border-left:4px solid #9b5f97;border-radius:8px;padding:6px 8px}
+.cita small{display:block;color:#7b5a76}
+.cita.free{background:#fff2f7;border-left-color:#e0518f;color:#b03270}
+.note{font-size:13px;color:#a98aa3;margin:10px 0 0}
+.grid3.plum3{margin-top:24px}
+/* extras */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.ex{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px}
+.ex .k{font-size:13px;font-weight:700;color:var(--pink);margin-bottom:4px}
+.ex ul{margin:12px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.wa{background:#eef7ee;color:#1d3a22;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;margin-top:14px;max-width:340px}
+.wa .b{display:flex;gap:6px;margin-top:8px}
+.wa .b span{background:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;color:#1f7a3a}
+.nirv{background:var(--blush);border-radius:24px;padding:clamp(22px,3vw,36px);margin-top:28px}
+.cta{text-align:center}
+.cta p{margin-left:auto;margin-right:auto}
+.ways{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ways span{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:600}
+footer{padding:28px max(5vw,16px);text-align:center;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--mauve);font-weight:700}
+@media(max-width:860px){.hero .wrap,.split{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid3,.grid2,.serv{grid-template-columns:1fr}}
+@media(max-width:420px){.flow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.phone{animation:up .8s ease-out both}@keyframes up{from{opacity:0;transform:translateY(24px)}}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <span class="logo" role="img" aria-label="La Manicurería"></span>
+   <span class="tag">Propuesta para La Manicurería · Las Palmas de Gran Canaria</span>
+   <h1>Diez años cuidando manos en Las Palmas. Ya toca una web a la altura</h1>
+   <p class="lead">Una web propia con vuestros dos centros, vuestros servicios y vuestras reseñas, y la reserva dentro. Por detrás, una agenda y un panel hechos para La Manicurería, y avisos y llamadas que se atienden solos.</p>
+   <div class="chips"><span>Web propia</span><span>Reservas y panel propios</span><span>Dos centros, una agenda</span><span>WhatsApp automático</span><span>Asistente telefónico</span><span>Reseñas en el mostrador</span></div>
+   <div class="links"><a class="btn" href="demo/index.html">Ver la demo de vuestra web</a><a class="btn ghost" href="https://nirvananailstudio.es">Ver la plataforma de Nirvana</a></div>
+  </div>
+  <div class="phone" aria-label="Maqueta de la web en el móvil">
+   <div class="screen">
+    <div class="scr-top">
+     <span class="logo" role="img" aria-label="La Manicurería"></span>
+     <p>Queremos que disfrutes de una experiencia única mientras cuidamos de ti</p>
+     <a class="btn" href="demo/index.html">Pedir cita</a>
+    </div>
+    <div class="sedes" id="sedes">
+     <button class="sede on" type="button" data-s="0"><b>Triana</b>Travieso, 19<br>L-V 9:00–21:00</button>
+     <button class="sede" type="button" data-s="1"><b>Mesa y López</b>6.ª planta<br>Abierto domingos</button>
+    </div>
+    <div class="rev"><b>★</b> Lo que dicen nuestras clientas, en portada</div>
+    <div class="list"><div>Manicura <span>›</span></div><div>Manicura rusa <span>›</span></div><div>Pedicura spa <span>›</span></div><div>Mirada y cejas <span>›</span></div><div>Caballeros <span>›</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Lo que hemos visto al buscaros</h2>
+  <p>Tenéis lo más difícil: diez años de clientas fieles, dos centros en dos zonas clave de la ciudad y una carta de servicios muy completa. Lo que no está a la altura es lo que se encuentra la gente cuando os busca en internet.</p>
+  <div class="found">lamanicureria.com — «WEB EN CONSTRUCCIÓN............»</div>
+  <div class="grid3">
+   <div class="card"><div class="big">2014</div><p>Es la fecha que aparece en vuestra web, que sigue mostrando el aviso de «en construcción» en portada. Es lo primero que ve quien os encuentra en Google o en Facebook.</p></div>
+   <div class="card"><div class="big">2</div><p>Horarios distintos para los domingos de Mesa y López: hasta las 19:00 según la web y hasta las 17:00 según Instagram. La clienta no sabe cuál vale.</p></div>
+   <div class="card"><div class="big">3</div><p>Pasos antes de reservar desde Instagram: un enlace acortado con página de aviso y cookies, la plataforma externa y la elección de centro. Y en otros directorios solo se ofrece llamar.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+   <div class="card"><div class="big">4,1 · 4,3</div><p>La nota de vuestras fichas de Google en Triana y Mesa y López, con más de 200 reseñas entre las dos. Respondéis a las reseñas, y eso se nota, pero las fichas llevan a la web en construcción, no tienen botón de reserva y casi todas las fotos son de clientas. Varios centros de la zona están entre 4,5 y 4,9.</p></div>
+   <div class="card"><div class="big">2022–23</div><p>Son los años de las historias destacadas más recientes de vuestro Instagram. Seguís subiendo historias, pero lo que se queda fijo en el perfil no refleja lo que hacéis hoy. La web puede ser ese escaparate fijo, siempre al día.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--blush)">
+ <div class="wrap">
+  <h2>Vuestra web: los dos centros bajo un mismo nombre</h2>
+  <p>Una web moderna, rápida en el móvil y con vuestra imagen de siempre: el malva, la firma de La Manicurería y el tono cercano de vuestras redes.</p>
+  <div class="split">
+   <div class="serv">
+    <div><b>Manicura</b><span>Tradicional, semipermanente, con base de refuerzo y rusa combinada.</span></div>
+    <div><b>Pedicura</b><span>Tradicional, semipermanente y spa.</span></div>
+    <div><b>Mirada</b><span>Lifting de pestañas, diseño de cejas y depilación facial.</span></div>
+    <div><b>Caballeros</b><span>Manicura y pedicura masculina, con su propio apartado.</span></div>
+    <div><b>Novedades</b><span>Nuevas colecciones y técnicas, como las tips de gel, con su ficha.</span></div>
+    <div><b>Tarjetas regalo</b><span>Para Navidad, Reyes y cumpleaños, a la vista y no escondidas.</span></div>
+   </div>
+   <ol class="pts">
+    <li><b>Un centro, una página</b><span>Triana y Mesa y López, cada uno con su dirección, mapa, horario actualizado y su forma de llegar.</span></li>
+    <li><b>Reservar en un toque</b><span>Cada servicio lleva a su hueco libre, en el centro que elija la clienta, sin salir de vuestra web.</span></li>
+    <li><b>Vuestras reseñas en portada</b><span>Diez años de clientas contentas son vuestra mejor carta de presentación.</span></li>
+    <li><b>Instagram dentro de la web</b><span>Los diseños que publicáis aparecen solos en la galería.</span></li>
+    <li><b>Bien posicionada en Google</b><span>Para «manicura», «pedicura» y «manicura rusa» en Triana, Mesa y López y Las Palmas.</span></li>
+   </ol>
+  </div>
+  <div class="links"><a class="btn" href="demo/index.html">Abrir la demo completa de la web</a></div>
+ </div>
+</section>
+
+<section class="band plum">
+ <div class="wrap">
+  <h2>Vuestra propia agenda, con los dos centros</h2>
+  <p>La misma plataforma que usa Nirvana Nail Studio, adaptada a La Manicurería: la clienta reserva sola desde vuestra web y vosotras lo veis todo en un panel con Triana y Mesa y López por separado o juntos. Si preferís mantener vuestro sistema actual, la web puede conectarse a él.</p>
+  <div class="links" style="margin:0 0 6px"><a class="btn" href="https://nirvananailstudio.es">Ver la plataforma de Nirvana en funcionamiento</a><a class="btn ghost" href="demo/index.html#reservar">Probar la reserva en vuestra demo</a></div>
+  <div class="flow">
+   <div class="step"><h4>1 · Centro</h4><span class="opt on">Triana</span><span class="opt">Mesa y López</span></div>
+   <div class="step"><h4>2 · Servicio</h4><span class="opt">Semipermanente</span><span class="opt on">Manicura rusa</span><span class="opt">Pedicura spa</span></div>
+   <div class="step"><h4>3 · Profesional</h4><span class="opt">Cualquiera</span><span class="opt on">La de siempre</span></div>
+   <div class="step"><h4>4 · Día y hora</h4><span class="opt">Jue 10:00</span><span class="opt on">Jue 17:30</span><span class="opt">Vie 9:30</span></div>
+  </div>
+  <div class="panel">
+   <div class="ptabs" id="tabs"><button type="button" class="on" data-c="0">Triana</button><button type="button" data-c="1">Mesa y López</button><button type="button" data-c="2">Los dos</button></div>
+   <div class="kpis" id="kpis"></div>
+   <div class="agenda"><table><thead><tr><th></th><th>Cabina 1</th><th>Cabina 2</th><th>Cabina 3</th></tr></thead><tbody id="ag"></tbody></table></div>
+   <p class="note">Ejemplo con citas y nombres inventados.</p>
+  </div>
+  <div class="grid3 plum3">
+   <div class="card"><h3>Reserva las 24 horas</h3><p>Las clientas reservan, cambian o cancelan solas, también por la noche y en domingo.</p></div>
+   <div class="card"><h3>Todo con vuestro nombre</h3><p>Vuestra dirección, vuestra imagen y vuestros datos. Sin otros centros al lado.</p></div>
+   <div class="card"><h3>Cambio sin sustos</h3><p>Os ayudamos a pasar clientas y citas, y podéis mantener lo actual en paralelo mientras os adaptáis.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Y por detrás, lo que os quita trabajo</h2>
+  <p>Con dos centros abiertos más de doce horas al día y las manos siempre ocupadas, cada llamada perdida y cada cancelación de última hora se notan. Esto es lo que podríamos implantar.</p>
+  <div class="grid2">
+   <div class="ex"><div class="k">WhatsApp</div><h3>Confirmaciones y hueco libre</h3><p>Recordatorio automático el día antes con botones para confirmar o cancelar. Si alguien cancela, el hueco se ofrece solo a las clientas en lista de espera de ese centro.</p>
+    <div class="wa">La Manicurería · Hola, Marta. Mañana a las 17:30 se ha quedado libre un hueco en Travieso para manicura rusa. ¿Te lo guardamos?<div class="b"><span>Sí, lo quiero</span><span>No, gracias</span></div></div></div>
+   <div class="ex"><div class="k">Teléfono</div><h3>Asistente que coge las llamadas</h3><p>Atiende el 928 96 66 90 cuando estáis con una clienta: informa de servicios, horarios y centro, y da, cambia o anula la cita en la agenda.</p><ul><li>Siempre en español, a cualquier hora</li><li>Mantenéis vuestro número de siempre</li></ul></div>
+   <div class="ex"><div class="k">Mostrador</div><h3>Display de reseñas QR/NFC</h3><p>Una placa con vuestra imagen en cada recepción para que la clienta contenta deje su reseña en Google al pagar, en segundos. Es la forma más rápida de subir esa nota de 4,1 y 4,3. Y ponemos vuestras fichas al día: web, botón de reserva y fotos propias.</p><ul><li>Una por centro, cada una con su ficha de Google</li><li>Más reseñas donde la gente busca primero</li></ul></div>
+   <div class="ex"><div class="k">Clientas</div><h3>Fichas, bonos y fidelización</h3><p>Un CRM interno con el historial de cada clienta, sea del centro que sea: servicio, colores y técnica de la última vez, y aviso para que vuelva cuando toca.</p><ul><li>Bonos y tarjetas regalo</li><li>Mensajes a clientas que hace semanas que no vienen</li></ul></div>
+  </div>
+  <div class="nirv"><h3>Ya funciona en un centro de Las Palmas</h3><p style="margin:0">Este mismo paquete lo tiene en marcha Nirvana Nail Studio, un centro de manicura de la ciudad: plataforma de reservas, CRM interno, asistente telefónico y avisos de WhatsApp con lista de espera.</p><div class="links"><a class="btn" href="https://nirvananailstudio.es">Visitar nirvananailstudio.es</a></div></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--blush)">
+ <div class="wrap cta">
+  <h2>Cómo trabajamos</h2>
+  <p>Empezamos con una auditoría gratuita de vuestra presencia online y de cómo gestionáis hoy citas y llamadas en los dos centros. A partir de ahí os proponemos solo lo que tenga sentido para La Manicurería, por fases y sin tocar lo que ya os funciona.</p>
+  <h3 style="margin-top:28px">¿Lo vemos en persona?</h3>
+  <p>Podemos pasar por Travieso en una hora tranquila, de lunes a viernes de 10:00 a 13:00 o de 16:00 a 19:00. También por videollamada o WhatsApp.</p>
+  <div class="ways"><span>Reunión en el centro</span><span>Videollamada</span><span>WhatsApp · 614 26 25 45</span></div>
+ </div>
+</section>
+
+<footer>Regan Consulting · Soluciones digitales para negocios de Canarias · <a href="https://reganconsulting.es">reganconsulting.es</a></footer>
+
+<script>
+{
+const data=[
+ {k:[["12","citas hoy"],["3","en lista de espera"],["1","hueco por cubrir"]],
+  r:[["9:00",["Semipermanente","Lucía R."],["Pedicura spa","Elena V."],null],
+     ["10:00",["Manicura rusa","Ana L."],null,["Lifting de pestañas","Paula S."]],
+     ["11:00",["Manicura tradicional","Carmen D."],"free",["Diseño de cejas","Nerea D."]],
+     ["12:00",null,["Base de refuerzo","Sara M."],["Pedicura","Rocío P."]]]},
+ {k:[["15","citas hoy"],["2","en lista de espera"],["0","huecos por cubrir"]],
+  r:[["9:30",["Manicura rusa","Marta G."],["Pedicura spa","Isabel T."],["Manicura masculina","Javier P."]],
+     ["10:30",["Semipermanente","Laura C."],["Tips de gel","Noelia F."],null],
+     ["11:30",["Pedicura","Ana B."],["Retirado y esmaltado","Cristina H."],["Cejas","Yaiza M."]],
+     ["12:30",["Manicura tradicional","Pilar S."],null,["Lifting de pestañas","Raquel V."]]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cell=c=>c==="free"?'<td><div class="cita free">Hueco libre<small>Avisando a la lista</small></div></td>':c?`<td><div class="cita">${esc(c[0])}<small>${esc(c[1])}</small></div></td>`:'<td></td>';
+const kp=document.getElementById('kpis'),ag=document.getElementById('ag');
+function show(i){
+ let k,r;
+ if(i===2){k=[["27","citas hoy"],["5","en lista de espera"],["1","hueco por cubrir"]];r=data[0].r.map((x,j)=>[x[0]+" / "+data[1].r[j][0],x[1],data[1].r[j][1],x[2]||data[1].r[j][3]]);}
+ else{k=data[i].k;r=data[i].r;}
+ kp.innerHTML=k.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('');
+ ag.innerHTML=r.map(x=>`<tr><td class="h">${esc(x[0])}</td>${cell(x[1])}${cell(x[2])}${cell(x[3])}</tr>`).join('');
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));show(+b.dataset.c);});
+document.getElementById('sedes').addEventListener('click',e=>{const b=e.target.closest('.sede');if(!b)return;document.querySelectorAll('#sedes .sede').forEach(x=>x.classList.toggle('on',x===b));});
+show(0);
+}
+</script>
+</body>
+</html>
