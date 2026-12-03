@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formación en IA · Regan Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y práctico; tres tardes para salir usando la IA de verdad.
+   IDEA: un cuaderno de clase: tres días, cada uno con su reloj de 60 minutos.
+   COLOUR and TYPE: azul tinta #14213d, turquesa #13a3a0, arena #f4efe6; Sofia Sans 800 + Instrument Sans, trazo sólido. */
+:root{color-scheme:light;
+--bg:#f4efe6;--card:#fffdf9;--ink:#14213d;--soft:#4f5a70;--tq:#13a3a0;--tq-d:#0d7f7c;--sun:#f2a541;--line:#e2dacb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans",system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,66px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:23px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}
+.kick{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--tq-d);margin-bottom:16px}
+.kick::before{content:"";width:30px;height:3px;background:currentColor;border-radius:2px}
+.lead{font-size:19px;color:var(--soft);max-width:60ch;margin-top:18px}
+/* hero */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px max(5vw,18px);background:var(--ink);color:#fff;font-weight:700}
+.top span{font-weight:500;opacity:.75;font-size:15px}
+.hero{background:var(--ink);color:#fff;padding-top:clamp(20px,4vw,48px)}
+.hero .kick{color:#6fe0dc}
+.hero .lead{color:#c8cfdd}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,70px);align-items:center}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:32px;max-width:560px}
+.facts div{background:#1f2f52;border-radius:14px;padding:14px 18px}
+.facts b{display:block;font-family:"Sofia Sans",sans-serif;font-size:26px;color:#fff;line-height:1.1}
+.facts span{font-size:14px;color:#b7c0d3}
+.cal{background:var(--card);color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 30px 60px -20px #000a}
+.cal h3{font-size:19px;margin-bottom:16px}
+.day{display:flex;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.date{flex:none;width:64px;height:64px;border-radius:14px;background:var(--tq);color:#fff;display:grid;place-items:center;text-align:center;line-height:1}
+.date b{font-family:"Sofia Sans",sans-serif;font-size:28px;display:block}
+.date small{font-size:12px;font-weight:700;text-transform:uppercase}
+.day:nth-of-type(2) .date{background:var(--ink)}
+.day:nth-of-type(3) .date{background:var(--sun);color:var(--ink)}
+.day strong{display:block;font-size:17px}
+.day span{font-size:15px;color:var(--soft)}
+/* outcomes */
+.out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.out div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.out i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#d8f1f0;color:var(--tq-d);font-style:normal;font-weight:800;font-family:"Sofia Sans",sans-serif;font-size:20px;margin-bottom:14px}
+.out h3{font-size:19px;margin-bottom:6px}
+.out p{font-size:15px;color:var(--soft)}
+/* sessions */
+.sessions{display:grid;gap:22px;margin-top:38px}
+.ses{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.ses .side{padding:30px;background:var(--tq);color:#fff;display:flex;flex-direction:column;gap:10px}
+.ses:nth-child(2) .side{background:var(--ink)}
+.ses:nth-child(3) .side{background:var(--sun);color:var(--ink)}
+.ses .num{font-family:"Sofia Sans",sans-serif;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.ses .side h3{font-size:clamp(28px,3vw,36px);font-weight:800}
+.ses .side p{font-size:16px;opacity:.92}
+.ses .when{margin-top:auto;font-weight:700;font-size:15px}
+.blocks{padding:12px 30px 26px}
+.blk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.blk:first-child{border-top:0}
+.min{font-family:"Sofia Sans",sans-serif;font-weight:800;font-size:22px;color:var(--tq-d);line-height:1.2}
+.min small{display:block;font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase}
+.blk b{display:block;font-size:17px;margin-bottom:2px}
+.blk p{font-size:15px;color:var(--soft)}
+.tagp{display:inline-block;font-size:12px;font-weight:700;background:#fde7c4;color:#7a4b06;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:2px}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:18px 30px 0;background:var(--line)}
+.bar span{display:block;height:100%}
+/* prompt demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px}
+.pr{border-radius:20px;padding:24px;background:var(--card);border:2px solid var(--line)}
+.pr.good{border-color:var(--tq);background:#effaf9}
+.pr .lab{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;color:var(--soft)}
+.pr.good .lab{color:var(--tq-d)}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:16px}
+.bubble em{font-style:normal;background:#d8f1f0;border-radius:4px;padding:0 4px;font-weight:600}
+.res{margin-top:14px;font-size:15px;color:var(--soft)}
+.res b{color:var(--ink)}
+/* material + prep */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px}
+.box{background:var(--card);border-radius:20px;padding:28px;border:1px solid var(--line)}
+.box h3{margin-bottom:14px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{position:relative;padding-left:30px;margin:12px 0;font-size:16px}
+.box li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;border:4px solid var(--tq)}
+.note{margin-top:28px;background:var(--ink);color:#fff;border-radius:20px;padding:26px 28px;display:flex;gap:18px;align-items:flex-start}
+.note i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:22px}
+.note p{color:#d3d9e6}.note b{color:#fff}
+.cta{text-align:center}
+.cta .lead{margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--tq);color:#fff;font-weight:700;text-decoration:none;margin:28px 6px 0}
+.btn.alt{background:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+footer{padding:28px max(5vw,18px);text-align:center;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--ink);font-weight:700}
+@media (max-width:900px){.hgrid,.ses,.demo,.two{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.out,.facts{grid-template-columns:minmax(0,1fr)}.blocks{padding:8px 20px 20px}.ses .side{padding:24px}.bar{margin:16px 20px 0}}
+</style>
+</head>
+<body>
+
+<div class="top"><div>Regan Consulting</div><span>Propuesta de formación · Diciembre 2026</span></div>
+
+<header class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <div class="kick">Formación práctica en IA</div>
+      <h1>Tres tardes para usar la IA en el trabajo de cada día</h1>
+      <p class="lead">Una formación hecha a medida para el equipo de Bruno Naranjo y de Reinfer. No es teoría: cada participante sale con su cuenta bien configurada, sabiendo qué herramienta usar para cada tarea y con sus propias plantillas listas para usar al día siguiente.</p>
+      <div class="facts">
+        <div><b>3 sesiones</b><span>de 1 hora, por la tarde</span></div>
+        <div><b>6 personas</b><span>grupo reducido, todos juntos</span></div>
+        <div><b>100 % práctica</b><span>con tareas reales de su trabajo</span></div>
+        <div><b>Presencial</b><span>lugar y hora por confirmar</span></div>
+      </div>
+    </div>
+    <aside class="cal" aria-label="Calendario">
+      <h3>Semana del 14 de diciembre</h3>
+      <div class="day"><div class="date"><div><small>mar</small><b>15</b></div></div><div><strong>Conocer y configurar</strong><span>Qué herramienta usar y cómo dejarla a su medida</span></div></div>
+      <div class="day"><div class="date"><div><small>mié</small><b>16</b></div></div><div><strong>Pedir bien</strong><span>Prompts que dan resultados a la primera</span></div></div>
+      <div class="day"><div class="date"><div><small>jue</small><b>17</b></div></div><div><strong>Crear y ahorrar tiempo</strong><span>Diseño, voz y asistentes propios</span></div></div>
+    </aside>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="kick">Lo que se llevará cada participante</div>
+    <h2>Al terminar el jueves, cada persona sabrá…</h2>
+    <div class="out">
+      <div><i>1</i><h3>Elegir la herramienta</h3><p>Cuándo conviene ChatGPT, Claude, Gemini o Copilot, y si merece la pena pagar una cuenta.</p></div>
+      <div><i>2</i><h3>Configurarla bien</h3><p>Instrucciones personales, memoria y proyectos para que la IA ya sepa quién es y cómo trabaja.</p></div>
+      <div><i>3</i><h3>Pedir con precisión</h3><p>Una fórmula sencilla para escribir prompts que ahorran idas y vueltas.</p></div>
+      <div><i>4</i><h3>Usarla con cabeza</h3><p>Qué datos no deben salir de la oficina y cómo comprobar lo que responde la IA.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick">El programa</div>
+    <h2>Cada tarde, una hora bien aprovechada</h2>
+    <p class="lead">Cada sesión combina una explicación breve con práctica guiada. Todos trabajan en su propio portátil o móvil, con ejemplos de su día a día.</p>
+
+    <div class="sessions">
+      <article class="ses">
+        <div class="side">
+          <div class="num">Día 1</div>
+          <h3>Conocer y configurar</h3>
+          <p>Perder el miedo, entender qué hace bien la IA y dejar cada cuenta lista para trabajar.</p>
+          <div class="when">Martes 15 de diciembre</div>
+        </div>
+        <div>
+          <div class="bar" aria-hidden="true"><span style="width:17%;background:#13a3a0"></span><span style="width:25%;background:#6fd0cd"></span><span style="width:41%;background:#f2a541"></span><span style="width:17%;background:#14213d"></span></div>
+          <div class="blocks">
+            <div class="blk"><div class="min">10<small>min</small></div><div><b>Qué es (y qué no es) un chatbot</b><p>Cómo funciona por dentro, sin tecnicismos: por qué a veces se inventa cosas y cuándo podemos fiarnos.</p></div></div>
+            <div class="blk"><div class="min">15<small>min</small></div><div><b>ChatGPT, Claude, Gemini y Copilot frente a frente</b><p>La misma tarea en las cuatro herramientas: en qué destaca cada una, versión gratuita o de pago, y cuál encaja con cada puesto.</p></div></div>
+            <div class="blk"><div class="min">25<small>min</small></div><div><b>Configurar su cuenta, paso a paso <span class="tagp">Práctica</span></b><p>Instrucciones personalizadas (quién soy, a qué me dedico, cómo quiero las respuestas), memoria, proyectos o carpetas por tema e idioma.</p></div></div>
+            <div class="blk"><div class="min">10<small>min</small></div><div><b>Privacidad y datos de clientes</b><p>Qué se puede compartir y qué no (carteras, DNI, datos financieros), cómo anonimizar y cómo evitar que las conversaciones se usen para entrenar la IA.</p></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ses">
+        <div class="side">
+          <div class="num">Día 2</div>
+          <h3>Pedir bien</h3>
+          <p>Lo que más diferencia marca: aprender a pedir para que el resultado sirva a la primera.</p>
+          <div class="when">Miércoles 16 de diciembre</div>
+        </div>
+        <div>
+          <div class="bar" aria-hidden="true"><span style="width:25%;background:#13a3a0"></span><span style="width:17%;background:#6fd0cd"></span><span style="width:41%;background:#f2a541"></span><span style="width:17%;background:#14213d"></span></div>
+          <div class="blocks">
+            <div class="blk"><div class="min">15<small>min</small></div><div><b>La fórmula del buen prompt</b><p>Rol, contexto, tarea, formato y tono. Con ejemplos de antes y después para ver la diferencia.</p></div></div>
+            <div class="blk"><div class="min">10<small>min</small></div><div><b>Conversar, no preguntar una sola vez</b><p>Cómo corregir, pedir alternativas, hacer que la IA te pregunte lo que le falta y trabajar con documentos adjuntos (PDF, Excel, Word).</p></div></div>
+            <div class="blk"><div class="min">25<small>min</small></div><div><b>Casos de su día a día <span class="tagp">Práctica</span></b><p>Correos a clientes, resumir un contrato o un informe, preparar una reunión, sacar datos de una tarifa o un Excel, responder a una incidencia.</p></div></div>
+            <div class="blk"><div class="min">10<small>min</small></div><div><b>Su biblioteca de prompts</b><p>Cada participante guarda sus tres prompts más útiles como plantilla para reutilizarlos.</p></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ses">
+        <div class="side">
+          <div class="num">Día 3</div>
+          <h3>Crear y ahorrar tiempo</h3>
+          <p>Ir más allá del texto: diseño, voz y asistentes que hacen las tareas repetidas.</p>
+          <div class="when">Jueves 17 de diciembre</div>
+        </div>
+        <div>
+          <div class="bar" aria-hidden="true"><span style="width:25%;background:#13a3a0"></span><span style="width:25%;background:#6fd0cd"></span><span style="width:25%;background:#f2a541"></span><span style="width:25%;background:#14213d"></span></div>
+          <div class="blocks">
+            <div class="blk"><div class="min">15<small>min</small></div><div><b>Diseño con IA</b><p>Imágenes, publicaciones para LinkedIn e Instagram, presentaciones y fichas de producto, con el propio chat y con Canva.</p></div></div>
+            <div class="blk"><div class="min">15<small>min</small></div><div><b>Voz y reuniones</b><p>Dictar en lugar de escribir, transcribir notas de voz y convertir una reunión en un resumen con tareas.</p></div></div>
+            <div class="blk"><div class="min">15<small>min</small></div><div><b>Su propio asistente <span class="tagp">Práctica</span></b><p>Crear un asistente con sus documentos (catálogos, preguntas frecuentes, procedimientos) para no tener que explicar lo mismo cada vez.</p></div></div>
+            <div class="blk"><div class="min">15<small>min</small></div><div><b>Cierre y plan personal</b><p>Cada uno elige qué tarea va a delegar en la IA la semana siguiente. Dudas finales y entrega del material.</p></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick">Un adelanto del día 2</div>
+    <h2>La diferencia está en cómo se pide</h2>
+    <div class="demo">
+      <div class="pr">
+        <div class="lab">Así lo pide casi todo el mundo</div>
+        <div class="bubble">Escríbeme un correo para presentar un nivel láser a un cliente.</div>
+        <p class="res">Resultado: un texto genérico, con datos inventados, que hay que reescribir casi entero.</p>
+      </div>
+      <div class="pr good">
+        <div class="lab">Así lo pedirán después del curso</div>
+        <div class="bubble"><em>Actúa como</em> comercial de una empresa canaria de representación del sector ferretero. <em>Escribe</em> un correo breve a una ferretería cliente de Telde presentando el nuevo nivel láser 3D, a partir de la ficha técnica adjunta. <em>Tono</em> cercano y profesional, de usted. <em>Formato:</em> tres párrafos cortos y una propuesta para pasar a enseñárselo.</div>
+        <p class="res">Resultado: <b>un correo listo para enviar</b>, con los datos reales del producto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="two">
+      <div class="box">
+        <h3>Material incluido</h3>
+        <ul>
+          <li>Presentación de cada sesión</li>
+          <li>Guía de configuración paso a paso de las herramientas que elijan</li>
+          <li>Chuleta de prompts por puesto: dirección y comercial, administración y secretaría</li>
+          <li>Buenas prácticas de privacidad para el uso de la IA en la oficina</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Antes de empezar</h3>
+        <ul>
+          <li>Un cuestionario de 5 minutos para conocer el puesto de cada participante y las herramientas que ya usa</li>
+          <li>Venir con portátil (o móvil) y una cuenta de correo con la que registrarse</li>
+          <li>Traer en mente una tarea que les quite tiempo cada semana: la resolveremos en clase</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><i>!</i><p><b>Complementa lo que ya tienen.</b> Esta formación no se mete en las automatizaciones que ya les está desarrollando su proveedor: se centra en que cada persona sepa usar los chatbots y las herramientas de IA por su cuenta, en el día a día.</p></div>
+  </div>
+</section>
+
+<section class="band cta" style="padding-top:0">
+  <div class="wrap">
+    <h2>¿Quieren añadir o cambiar algo?</h2>
+    <p class="lead">El programa es una propuesta abierta. Si hay alguna herramienta, tarea o tema que les interese especialmente, lo incorporamos antes de preparar las presentaciones.</p>
+    <a class="btn" href="https://wa.me/34614262545">Escribir por WhatsApp</a>
+    <a class="btn alt" href="mailto:carla@reganconsulting.es?subject=Formaci%C3%B3n%20en%20IA">Responder por correo</a>
+  </div>
+</section>
+
+<footer>Carla Martínez Medina · <a href="https://reganconsulting.es">Regan Consulting</a> · +34 614 26 25 45 · carla@reganconsulting.es</footer>
+</body>
+</html>
