@@ -82,6 +82,31 @@ p{margin:0}
 .bubble em{font-style:normal;background:#d8f1f0;border-radius:4px;padding:0 4px;font-weight:600}
 .res{margin-top:14px;font-size:15px;color:var(--soft)}
 .res b{color:var(--ink)}
+/* asistentes */
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.as{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.as .who{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.as h3{font-size:26px;margin:4px 0 12px}
+.as dl{margin:0;display:grid;gap:10px}
+.as dt{font-size:13px;font-weight:700;color:var(--tq-d);text-transform:uppercase;letter-spacing:.04em}
+.as dd{margin:0;font-size:15px;color:var(--soft)}
+.as .warn{margin-top:16px;background:#fff4e2;border-radius:12px;padding:12px 14px;font-size:14px;color:#6b4306}
+.as .ok{margin-top:16px;background:#e3f6f5;border-radius:12px;padding:12px 14px;font-size:14px;color:#0b5f5d}
+.tip{margin-top:22px;border-left:4px solid var(--tq);padding:6px 0 6px 18px;font-size:17px;max-width:75ch}
+/* precio */
+.price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;margin-top:36px;align-items:stretch}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 28px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:17px}
+.row:first-child{border-top:0}
+.row span{color:var(--soft)}
+.row b{white-space:nowrap}
+.row s{color:var(--soft);font-weight:500;margin-right:10px}
+.row.tot{font-size:20px}
+.row.tot b{font-family:"Sofia Sans",sans-serif;font-size:30px;color:var(--tq-d)}
+.offer{background:var(--ink);color:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.offer .badge{align-self:flex-start;background:var(--sun);color:var(--ink);font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px}
+.offer p{color:#d3d9e6;font-size:16px}
+.offer b{color:#fff}
 /* material + prep */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px}
 .box{background:var(--card);border-radius:20px;padding:28px;border:1px solid var(--line)}
@@ -99,7 +124,7 @@ p{margin:0}
 .btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 footer{padding:28px max(5vw,18px);text-align:center;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 footer a{color:var(--ink);font-weight:700}
-@media (max-width:900px){.hgrid,.ses,.demo,.two{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.cmp{grid-template-columns:minmax(0,1fr)}.price,.hgrid,.ses,.demo,.two{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.out,.facts{grid-template-columns:minmax(0,1fr)}.blocks{padding:8px 20px 20px}.ses .side{padding:24px}.bar{margin:16px 20px 0}}
 </style>
 </head>
@@ -193,13 +218,13 @@ footer a{color:var(--ink);font-weight:700}
           <div class="when">Jueves 17 de diciembre · 16:00 a 17:00</div>
         </div>
         <div>
-          <div class="bar" aria-hidden="true"><span style="width:17%;background:#13a3a0"></span><span style="width:33%;background:#6fd0cd"></span><span style="width:17%;background:#f2a541"></span><span style="width:17%;background:#ffd08a"></span><span style="width:16%;background:#14213d"></span></div>
+          <div class="bar" aria-hidden="true"><span style="width:25%;background:#13a3a0"></span><span style="width:33%;background:#6fd0cd"></span><span style="width:17%;background:#f2a541"></span><span style="width:17%;background:#ffd08a"></span><span style="width:8%;background:#14213d"></span></div>
           <div class="blocks">
-            <div class="blk"><div class="min">10<small>min</small></div><div><b>Del buscador al asistente</b><p>La diferencia entre consultar (Perplexity, ChatGPT…) y delegar: asistentes que ejecutan órdenes, como Instinct o el modo agente de los chatbots, y qué tareas tiene sentido dejarles.</p></div></div>
+            <div class="blk"><div class="min">15<small>min</small></div><div><b>Asistentes que actúan: Instinct, Dots y Claude</b><p>La diferencia entre consultar (Perplexity, ChatGPT…) y delegar. Qué hace cada asistente, por dónde se le habla, qué acceso pide a sus datos y si compensa tenerlo todo en una sola herramienta.</p></div></div>
             <div class="blk"><div class="min">20<small>min</small></div><div><b>Conectores: correo, calendario y documentos <span class="tagp">Práctica</span></b><p>Conectar Gmail u Outlook, el calendario y sus archivos a ChatGPT, Claude o Gemini. Pedirle que lea y resuma el correo, redacte y envíe respuestas, agende reuniones o busque un documento, con una simple orden.</p></div></div>
             <div class="blk"><div class="min">10<small>min</small></div><div><b>Delegar con control</b><p>Qué permisos dar y cuáles no, cómo exigir que pida su visto bueno antes de enviar nada y cómo desconectar una cuenta.</p></div></div>
             <div class="blk"><div class="min">10<small>min</small></div><div><b>Diseño y voz</b><p>Imágenes y publicaciones para LinkedIn e Instagram, dictar en lugar de escribir y convertir una reunión en un resumen con tareas.</p></div></div>
-            <div class="blk"><div class="min">10<small>min</small></div><div><b>Cierre y plan personal</b><p>Cada uno elige qué tarea va a delegar en la IA la semana siguiente. Dudas finales y entrega del material.</p></div></div>
+            <div class="blk"><div class="min">5<small>min</small></div><div><b>Cierre y plan personal</b><p>Cada uno elige qué tarea va a delegar en la IA la semana siguiente. Dudas finales y entrega del material.</p></div></div>
           </div>
         </div>
       </article>
@@ -221,6 +246,68 @@ footer a{color:var(--ink);font-weight:700}
         <div class="lab">Así lo pedirán después del curso</div>
         <div class="bubble"><em>Actúa como</em> comercial de una empresa canaria de representación del sector ferretero. <em>Escribe</em> un correo breve a una ferretería cliente de Telde presentando el nuevo nivel láser 3D, a partir de la ficha técnica adjunta. <em>Tono</em> cercano y profesional, de usted. <em>Formato:</em> tres párrafos cortos y una propuesta para pasar a enseñárselo.</div>
         <p class="res">Resultado: <b>un correo listo para enviar</b>, con los datos reales del producto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick">Un adelanto del día 3</div>
+    <h2>Asistentes que no solo responden: hacen</h2>
+    <p class="lead">Perplexity o ChatGPT sirven para consultar. Estos asistentes van un paso más allá: reciben una orden y la ejecutan en su correo, su calendario o sus documentos. Hacen cosas parecidas, pero no tratan igual sus datos.</p>
+    <div class="cmp">
+      <article class="as">
+        <div class="who">Asistente independiente</div>
+        <h3>Instinct</h3>
+        <dl>
+          <dt>Cómo se le habla</dt><dd>Por WhatsApp, iMessage, SMS o llamada, como a un asistente personal.</dd>
+          <dt>Qué puede hacer</dt><dd>Se conecta al correo, al calendario y a la mensajería para gestionar correos, citas, reservas o compras.</dd>
+          <dt>Precio</dt><dd>Gratis, de momento, sin planes publicados.</dd>
+        </dl>
+        <p class="warn"><b>A tener en cuenta:</b> por defecto usa sus datos para entrenar su IA, y desconectar una cuenta no borra lo que ya ha copiado. Se han documentado casos de correos enviados sin pedir aprobación.</p>
+      </article>
+      <article class="as">
+        <div class="who">Dentro de ChatGPT</div>
+        <h3>Dots</h3>
+        <dl>
+          <dt>Cómo se le habla</dt><dd>Desde ChatGPT (web, móvil u ordenador), por SMS, Slack o Teams. Se le pone nombre y se personaliza.</dd>
+          <dt>Qué puede hacer</dt><dd>Sigue sus proyectos en segundo plano, recuerda el contexto y se conecta con miles de aplicaciones: correo, calendario, documentos…</dd>
+          <dt>Precio</dt><dd>Forma parte de ChatGPT.</dd>
+        </dl>
+        <p class="ok"><b>Lo mejor:</b> todo queda en la misma cuenta que ya usa para consultar, y los permisos y aprobaciones los decide usted.</p>
+      </article>
+      <article class="as">
+        <div class="who">Dentro de Claude</div>
+        <h3>Claude</h3>
+        <dl>
+          <dt>Cómo se le habla</dt><dd>Desde la app de Claude (web, móvil u ordenador) y, en equipos que trabajan con Slack, dentro de Slack.</dd>
+          <dt>Qué puede hacer</dt><dd>Con sus conectores lee y redacta en Gmail, consulta el calendario y Drive y puede dejar tareas programadas para que se hagan solas.</dd>
+          <dt>Precio</dt><dd>Forma parte de Claude.</dd>
+        </dl>
+        <p class="ok"><b>Lo mejor:</b> muy bueno redactando y trabajando con documentos largos, con control de lo que se conecta.</p>
+      </article>
+    </div>
+    <p class="tip"><b>Para quien ya usa Instinct:</b> en la sesión veremos si puede tenerlo todo en una sola herramienta, por ejemplo ChatGPT con Dots, con más control sobre sus datos y sin repartir accesos entre varias aplicaciones.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick">Propuesta económica</div>
+    <h2>Una tarifa especial para este grupo</h2>
+    <div class="price">
+      <div class="tbl">
+        <div class="row"><span>Precio por persona y sesión</span><b><s>50,00€</s>40,00€</b></div>
+        <div class="row"><span>Por persona, formación completa (3 sesiones)</span><b><s>150,00€</s>120,00€</b></div>
+        <div class="row"><span>Participantes</span><b>6 personas</b></div>
+        <div class="row tot"><span>Total de la formación</span><b>720,00€</b></div>
+      </div>
+      <div class="offer">
+        <span class="badge">Ahorro de 180,00€</span>
+        <p>La tarifa habitual es de <b>50,00€ por persona y sesión</b>. Para este grupo la dejamos en <b>40,00€</b>: 720,00€ en lugar de 900,00€.</p>
+        <p>Incluye las tres sesiones, el cuestionario previo, las presentaciones, la guía de configuración y la chuleta de prompts.</p>
+        <p><b>Forma de pago:</b> por transferencia, por adelantado, al aceptar la propuesta. Después se emite la factura correspondiente.</p>
       </div>
     </div>
   </div>
