@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gironda Studio · Láser, uñas, pestañas y facial en Gran Canaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: estudio de belleza cercano y cuidado, sin exageraciones
+   IDEA: el rosa empolvado del logo GS y su acento terracota como hilo de toda la web
+   PICTURE: fotos reales de sus trabajos (Booksy) en portada, servicios y galería
+   COLOUR and TYPE: rosa #fbece6, terracota #c48871, cacao #3a2420, dorado #b99560; Outfit y Figtree, trazos sólidos
+   LAYOUT: cabecera, portada, centros, servicios por familia, galería, reseñas, láser, Miami, reserva, pie */
+:root{--bg:#fffaf8;--rose:#fbece6;--rose2:#f4dcd2;--terra:#c48871;--terra2:#a86b55;--ink:#3a2420;--soft:#7a5f58;--gold:#b99560;--line:#efd9cf;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(38px,5.6vw,62px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:62ch}
+.eyebrow{font-family:Outfit;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--terra2);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:#fff;font-weight:700;border-radius:99px;padding:13px 22px;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--terra2)}
+.btn.ghost{background:transparent;color:var(--terra2);border:2px solid var(--terra)}
+.btn.ghost:hover{background:var(--rose)}
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Outfit;font-weight:700;letter-spacing:.08em}
+.brand img{width:44px;height:44px;border-radius:50%}
+nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+nav a{text-decoration:none}nav a:hover{color:var(--terra2)}
+header .btn{padding:10px 18px}
+@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}}
+/* portada */
+.hero{background:var(--rose);padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero .lead{font-size:19px;color:var(--soft)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.stars{display:flex;gap:22px;flex-wrap:wrap;margin-top:8px}
+.stars div{font-size:14px;color:var(--soft)}
+.stars b{display:block;font-family:Outfit;font-size:28px;color:var(--ink)}
+.collage{position:relative;aspect-ratio:1/1.05}
+.collage img{position:absolute;object-fit:cover;border-radius:28px;box-shadow:0 24px 50px -24px rgba(58,36,32,.45)}
+.collage .a{inset:0 22% 18% 0;width:78%;height:82%}
+.collage .b{right:0;bottom:0;width:46%;height:52%;border:6px solid var(--rose)}
+.collage .badge{position:absolute;left:6%;bottom:4%;background:#fff;border-radius:18px;padding:12px 16px;font-size:14px;box-shadow:0 14px 30px -14px rgba(58,36,32,.4)}
+.collage .badge b{font-family:Outfit;font-size:20px;color:var(--terra2)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.collage{max-width:520px;margin:0 auto;width:100%}}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+/* centros */
+.centros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.centro{background:var(--card);border:1.5px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.centro iframe{width:100%;height:240px;border:0;display:block;background:var(--rose2)}
+.centro .in{padding:22px 24px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.centro .rt{font-size:14px;color:var(--soft)}
+.centro .rt b{color:var(--terra2)}
+.horas{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:14.5px;margin:10px 0 14px}
+.horas span:nth-child(odd){font-weight:700}
+.centro .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+@media(max-width:760px){.centros{grid-template-columns:1fr}}
+/* servicios */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 22px}
+.tabs button{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:10px 18px;cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.servs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.serv{display:flex;gap:16px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:12px;text-decoration:none;transition:border-color .2s,transform .2s}
+.serv:hover{border-color:var(--terra);transform:translateY(-2px)}
+.serv img{width:88px;height:88px;border-radius:16px;object-fit:cover;flex:none;background:var(--rose2)}
+.serv h3{font-size:17px;margin:0 0 2px}
+.serv p{font-size:14px;color:var(--soft);margin:0 0 4px}
+.serv .pr{font-weight:700;color:var(--terra2);font-size:15px}
+@media(max-width:760px){.servs{grid-template-columns:1fr}}
+/* galería */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,18vw,230px);gap:10px;margin-top:28px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:18px;background:var(--rose2)}
+.gal img:nth-child(1){grid-row:span 2;grid-column:span 2}
+.gal img:nth-child(6){grid-column:span 2}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal img:nth-child(6){grid-column:auto}}
+.ig{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+/* reseñas */
+.dark{background:var(--ink);color:#fbece6}
+.dark p{color:#e3cbc2}
+.dark .eyebrow{color:#e5ad97}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.rev{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px}
+.rev .s{color:#e5ad97;letter-spacing:2px;margin-bottom:8px}
+.rev p{color:#fbece6;font-size:16px}
+.rev small{color:#d1b3a8}
+.totals{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px}
+.totals div b{display:block;font-family:Outfit;font-size:34px;color:#fff}
+.totals div{color:#d1b3a8;font-size:14px}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
+/* láser */
+.laser{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.laser img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:28px}
+.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.offer div{background:var(--rose);border-radius:18px;padding:14px 16px}
+.offer b{display:block;font-family:Outfit;font-size:17px}
+.offer span{font-size:14px;color:var(--soft)}
+.offer em{font-style:normal;font-weight:700;color:var(--terra2)}
+@media(max-width:860px){.laser{grid-template-columns:1fr}}
+/* miami */
+.miami{background:linear-gradient(120deg,var(--rose2),var(--rose));border-radius:30px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
+.miami img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px}
+@media(max-width:760px){.miami{grid-template-columns:1fr}}
+/* reserva */
+.reserva{text-align:center}
+.reserva p{margin-left:auto;margin-right:auto}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px;margin:26px auto 0}
+.pick a{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px;text-decoration:none;text-align:left;transition:border-color .2s}
+.pick a:hover{border-color:var(--terra)}
+.pick b{font-family:Outfit;font-size:20px;display:block}
+.pick span{color:var(--soft);font-size:14.5px}
+.pick em{display:block;margin-top:10px;font-style:normal;font-weight:700;color:var(--terra2)}
+@media(max-width:600px){.pick{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#d1b3a8;padding:40px max(5vw,16px) 28px;font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer b{color:#fff;font-family:Outfit;display:block;margin-bottom:6px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.demo{text-align:center;font-size:13px;color:#a88e86;margin-top:28px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.wa svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#"><img src="logo.webp" alt="">GIRONDA STUDIO</a>
+  <nav><a href="#centros">Centros</a><a href="#servicios">Servicios</a><a href="#laser">Láser</a><a href="#galeria">Galería</a><a href="#opiniones">Opiniones</a></nav>
+  <a class="btn" href="#reservar">Reservar cita</a>
+ </div>
+</header>
+
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <div class="eyebrow">Láser · Nail Bar · Lashes · Facial</div>
+   <h1>Uñas, mirada y piel en manos de las que saben</h1>
+   <p class="lead">Manicura rusa, extensiones de pestañas, tratamientos faciales y depilación con láser diodo. En La Minilla, en Arucas y en Miami.</p>
+   <div class="cta"><a class="btn" href="#reservar">Pedir cita online</a><a class="btn ghost" href="#servicios">Ver servicios</a></div>
+   <div class="stars">
+    <div><b>4,9 ★</b>706 reseñas · La Minilla</div>
+    <div><b>4,7 ★</b>215 reseñas · Arucas</div>
+    <div><b>+900</b>clientas que nos valoran</div>
+   </div>
+  </div>
+  <div class="collage">
+   <img class="a" src="https://d375139ucebi94.cloudfront.net/region2/es/10654/inspiration/0c107e46cf9d457fac28ac81d2010c-gironda-studio-las-palmas-inspiration-132909e1d4cf418392fe689b1a443f-booksy.jpeg" alt="Manicura en rojo hecha en Gironda Studio">
+   <img class="b" src="https://d375139ucebi94.cloudfront.net/region2/es/10654/inspiration/3cc6ff83d50749fcab61e53f702ac6-gironda-studio-las-palmas-inspiration-592793f5910f410e99d40facf6425f-booksy.jpeg" alt="Lifting de pestañas">
+   <div class="badge"><b>Material desechable</b><br>e instrumental esterilizado</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="centros">
+ <div class="wrap">
+  <div class="eyebrow">Nuestros centros</div>
+  <h2>Dos estudios en Gran Canaria</h2>
+  <p>Mismo equipo, mismos productos y la misma forma de trabajar. Elige el que te quede más cerca.</p>
+  <div class="centros">
+   <div class="centro">
+    <iframe loading="lazy" title="Mapa de Gironda Studio La Minilla" src="https://maps.google.com/maps?q=Gironda%20Studio%20La%20Minilla%2C%20Av.%20Federico%20Garc%C3%ADa%20Lorca%2C%20Las%20Palmas%20de%20Gran%20Canaria&ll=28.1248086,-15.4401337&z=16&output=embed"></iframe>
+    <div class="in">
+     <h3>La Minilla · Las Palmas de Gran Canaria</h3>
+     <div class="rt"><b>4,9 ★</b> en Booksy · <b>4,7 ★</b> en Google</div>
+     <div>Av. Federico García Lorca, local 2 · 35011</div>
+     <div class="horas"><span>Lunes</span><span>16:00 – 20:00</span><span>Martes a viernes</span><span>10:00 – 18:00</span><span>Sábado</span><span>09:30 – 13:30</span></div>
+     <div class="acts"><a class="btn" href="https://girondastudio.booksy.com">Reservar aquí</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=28.1248086,-15.4401337">Cómo llegar</a><a class="btn ghost" href="tel:+34651076626">651 07 66 26</a></div>
+    </div>
+   </div>
+   <div class="centro">
+    <iframe loading="lazy" title="Mapa de Gironda Studio Arucas" src="https://maps.google.com/maps?q=Gironda%20Studio%20Arucas%2C%20Av.%20el%20Mir%C3%B3n%2017%2C%20Arucas&ll=28.1176886,-15.5256904&z=16&output=embed"></iframe>
+    <div class="in">
+     <h3>Arucas</h3>
+     <div class="rt"><b>4,7 ★</b> en Booksy · <b>4,0 ★</b> en Google</div>
+     <div>Av. El Mirón, 17 · 35400</div>
+     <div class="horas"><span>Lunes a viernes</span><span>09:15 – 20:00</span><span>Sábado</span><span>09:15 – 13:15</span><span>Domingo</span><span>Cerrado</span></div>
+     <div class="acts"><a class="btn" href="https://booksy.com/es-es/102334_gironda-studio-arucas_cejas-y-pestanas_69300_arucas">Reservar aquí</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=28.1176886,-15.5256904">Cómo llegar</a><a class="btn ghost" href="tel:+34675897626">675 89 76 26</a></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="servicios" style="background:var(--rose)">
+ <div class="wrap">
+  <div class="eyebrow">Servicios</div>
+  <h2>Lo que hacemos, con precios claros</h2>
+  <p>Una selección de nuestros servicios más pedidos. Al reservar verás la carta completa, con extras y decoraciones.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="servs" id="servs"></div>
+ </div>
+</section>
+
+<section class="band" id="laser">
+ <div class="wrap laser">
+  <img src="https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/696ac022bcc1455390072830a66192f1.jpeg" alt="Depilación con láser diodo">
+  <div>
+   <div class="eyebrow">Láser diodo K-Sweep</div>
+   <h2>Depilación láser, facial y corporal</h2>
+   <p>Para mujer y para hombre, por zonas o en combos. La primera sesión de muchas zonas tiene precio de bienvenida.</p>
+   <div class="offer">
+    <div><b>Facial completo</b><span>Bienvenida <em>14,00€</em> · luego 21,99€</span></div>
+    <div><b>Labio, mentón y patillas</b><span>Bienvenida <em>10,00€</em> · luego 15,99€</span></div>
+    <div><b>Axilas, ingles, pubis y genitales</b><span>Desde <em>24,99€</em></span></div>
+    <div><b>Cuerpo completo</b><span>Bienvenida <em>119,00€</em> · luego 149,99€</span></div>
+   </div>
+   <a class="btn" href="#reservar">Reservar sesión de láser</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="galeria" style="padding-top:0">
+ <div class="wrap">
+  <div class="ig"><div><div class="eyebrow">Galería</div><h2 style="margin:0">Nuestros trabajos</h2></div><a class="btn ghost" href="https://www.instagram.com/girondastudio/">@girondastudio en Instagram</a></div>
+  <div class="gal">
+   <img loading="lazy" src="https://d375139ucebi94.cloudfront.net/region2/es/10654/inspiration/c61f901011014e128ea183301644fa-gironda-studio-las-palmas-inspiration-a3d30f96060d45899a2dcbdc72c532-booksy.jpeg" alt="Manicura">
+   <img loading="lazy" src="https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/b995dbf65470415aae63cc93c690b91d.jpeg" alt="Manicura francesa">
+   <img loading="lazy" src="https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/63f1f37ce48a4c93aaafec7fbba82794.jpeg" alt="Extensiones de pestañas volumen">
+   <img loading="lazy" src="https://d375139ucebi94.cloudfront.net/region2/es/102334/inspiration/3595086aa66d4329bfb9127d63edb7-gironda-studio-arucas-inspiration-55201bd63cd34063bbf59eecc4a25f-booksy.jpeg" alt="Uñas en rosa">
+   <img loading="lazy" src="https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/de3c7168fd52462baaf784b7ad28b651.jpeg" alt="Laminado de cejas">
+   <img loading="lazy" src="https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/76dee6d5c73143f09a2ef6d633b13405.jpeg" alt="Uñas Gel X">
+   <img loading="lazy" src="https://d375139ucebi94.cloudfront.net/region2/es/102334/inspiration/f6eccc54bdd342b6ae72d259977e1d-gironda-studio-arucas-inspiration-02cd50623e9147879cc5da949e9ace-booksy.jpeg" alt="Uñas decoradas">
+   <img loading="lazy" src="https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/647def459f024a349e9e5f43c88db146.jpeg" alt="Pedicura semipermanente">
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="opiniones">
+ <div class="wrap">
+  <div class="eyebrow">Opiniones</div>
+  <h2>Lo que dicen nuestras clientas</h2>
+  <div class="totals"><div><b>921</b>reseñas en Booksy</div><div><b>4,9 ★</b>nota en La Minilla</div><div><b>4,7 ★</b>nota en Arucas</div></div>
+  <div class="revs">
+   <div class="rev"><div class="s">★★★★★</div><p>«Me encantan mis uñas, la atención súper buena :)»</p><small>Alanis · Manicura rusa + semipermanente · Booksy</small></div>
+   <div class="rev"><div class="s">★★★★★</div><p>«Siempre me deja las cejas perfectas, te aconseja siempre de forma muy sincera.»</p><small>Clienta de La Minilla · Google</small></div>
+   <div class="rev"><div class="s">★★★★★</div><p>«Quiero agradecer especialmente a Marían por su excelente atención y profesionalidad.»</p><small>Maria Garcia · Arucas · Google</small></div>
+  </div>
+  <div style="margin-top:24px"><a class="btn" href="#reservar">Reserva y compruébalo</a></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap miami">
+  <div>
+   <div class="eyebrow">También en Miami</div>
+   <h2>Gironda al otro lado del Atlántico</h2>
+   <p>Cejas, laminados y faciales en Coral Way, Miami, con el mismo cuidado que en Gran Canaria. Esta parte de la web puede ir también en inglés.</p>
+   <a class="btn ghost" href="https://www.instagram.com/girondastudio/">Ver el centro de Miami</a>
+  </div>
+  <img loading="lazy" src="https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/3cd645b9e6fa418d9bc43280fcd300ec.jpeg" alt="Laminado y tinte de cejas">
+ </div>
+</section>
+
+<section class="band reserva" id="reservar" style="background:var(--rose)">
+ <div class="wrap">
+  <div class="eyebrow">Reserva online</div>
+  <h2>¿En qué centro te esperamos?</h2>
+  <p>Elige tu centro y reserva tu cita en un minuto, a cualquier hora.</p>
+  <div class="pick">
+   <a href="https://girondastudio.booksy.com"><b>La Minilla</b><span>Av. Federico García Lorca, Las Palmas</span><em>Reservar en La Minilla →</em></a>
+   <a href="https://booksy.com/es-es/102334_gironda-studio-arucas_cejas-y-pestanas_69300_arucas"><b>Arucas</b><span>Av. El Mirón, 17</span><em>Reservar en Arucas →</em></a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><b>GIRONDA STUDIO®</b>Láser · Nail Bar · Lashes · Facial<br>Solo con cita previa</div>
+  <div><b>Centros</b>Av. Federico García Lorca, local 2, Las Palmas · <a href="tel:+34651076626">651 07 66 26</a><br>Av. El Mirón, 17, Arucas · <a href="tel:+34675897626">675 89 76 26</a></div>
+  <div><b>Síguenos</b><a href="https://www.instagram.com/girondastudio/">Instagram @girondastudio</a></div>
+ </div>
+ <div class="demo">Demo preparada por Regan Consulting · Fotos y datos públicos de Gironda Studio</div>
+</footer>
+
+<a class="wa" href="https://wa.me/34651076626" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.5 11.5 0 0 1-4.5-4c-.6-.9-1-1.9-1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+
+<script>
+{
+const P='https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/';
+const BK='https://girondastudio.booksy.com';
+const S={
+ 'Nail Bar':[
+  ['Manicura rusa + semipermanente','Base Hard Gel que refuerza la uña. Dura de 15 a 21 días.','desde 23,99€','8a1e0f2f091e4599ace201c97a83243d'],
+  ['Manicura rusa + nivelación','Kapping nivelador para uñas cortas o largas.','desde 30,00€','9083841b32dd4313950b417815941b9d'],
+  ['Manicura rusa con hidratación','Acabado natural y brillante, sin esmalte.','20,00€','df3d6a6486934487ad78ffbb1de47579'],
+  ['Gel X','Alargamiento ligero y flexible, sin olor. Tallas S a XL.','desde 35,00€','76dee6d5c73143f09a2ef6d633b13405'],
+  ['Pedicura rusa completa','Durezas con PodoDisk, exfoliación, masaje e hidratación.','desde 25,00€','75221fa8294f432baf56c24e32e7f447'],
+  ['Combo manicura + pedicura','Las dos rusas con semipermanente, en una sola cita.','55,00€','f2275a057fd44b5196ba3dcaef51e7eb']],
+ 'Pestañas y cejas':[
+  ['Lash lifting + tinte','Con bótox y vitaminas, e hidratación de ojeras.','30,00€','bb8624e1b5b343fcad369692a098c97d'],
+  ['Extensiones clásicas','Te aconsejamos el efecto que mejor va con tu mirada.','50,00€','067a9767319e4e4b968e052555c35440'],
+  ['Extensiones de volumen','Volumen, 3D y 4D-5D.','desde 55,00€','63f1f37ce48a4c93aaafec7fbba82794'],
+  ['Laminado de cejas','Con exfoliación, visagismo y depilación.','desde 30,00€','de3c7168fd52462baaf784b7ad28b651'],
+  ['Depilación y tinte de cejas','Diseño y mantenimiento cada 3 o 4 semanas.','desde 11,00€','13ff7db1e61941428d1e762150ed306e']],
+ 'Facial':[
+  ['Higiene facial profunda','Elimina impurezas y deja la piel suave y fresca.','50,00€','98c5b0ab0de94301b53160a74cc164af'],
+  ['Hydralinfusión','Hidratación profunda con activos. También en bono de 3.','65,00€','ab903b86639949acb74a8a99330c34cd'],
+  ['Rejuvenecedor Kelaya','Luminosidad, colágeno y manchas. Bono de 5 sesiones.','55,00€','5994e1a164414e80bf5ef454ef79ceea'],
+  ['Tratamiento Glow','Mascarilla con oro de 24K para pieles apagadas.','50,00€','https://d375139ucebi94.cloudfront.net/region2/es/10654/inspiration/3c2f280cc3ab4e34b4a02e25c2ffe9-gironda-studio-las-palmas-inspiration-3c5be8e3d25e4d2f909fcf11807a0b-booksy.jpeg']],
+ 'Láser':[
+  ['Facial completo','Primera sesión a precio de bienvenida.','21,99€','696ac022bcc1455390072830a66192f1'],
+  ['Axilas + ingles + pubis + genitales','Por sesión.','24,99€','bffd9cc90fa147deb11d55fdec1291a5'],
+  ['Medias piernas + axilas + ingles + pies','Por sesión.','37,99€','3d0cded4870e4290a9f84284975e034c'],
+  ['Láser para hombre','Facial, espalda, pecho y cuerpo completo.','desde 25,99€','0db1e71ad8454636a385e08a88a5e911']]
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabs=document.getElementById('tabs'),box=document.getElementById('servs');
+const keys=Object.keys(S);
+tabs.innerHTML=keys.map((k,i)=>`<button type="button" class="${i?'':'on'}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+function show(k){box.innerHTML=S[k].map(s=>`<a class="serv" href="${BK}"><img loading="lazy" src="${s[3].startsWith('http')?s[3]:P+s[3]+'.jpeg'}" alt=""><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><span class="pr">${esc(s[2])}</span></div></a>`).join('');}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));show(b.dataset.k);});
+show(keys[0]);
+}
+</script>
+</body>
+</html>
