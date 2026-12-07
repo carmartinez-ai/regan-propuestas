@@ -1,0 +1,83 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><title>Cuestionario previo · Regan Consulting</title>
+<style>
+:root{--ink:#14213d;--teal:#086c68;--deep:#0f323d;--cream:#f4efe6;--line:#d7e0dd;--paper:#fffefa;--muted:#435467;--alert:#a22d36}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+.wrap{width:min(48rem,calc(100% - 2rem));margin-inline:auto}
+header{background:var(--ink);color:white;padding:2.1rem 0 2.5rem;background-image:radial-gradient(ellipse at 98% 0%,#176064 0%,transparent 55%)}
+.brand,.kicker{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.brand{display:flex;align-items:center;gap:.65rem;color:#c5f8ee}.mark{width:1.75rem;height:1.75rem;border-radius:.5rem;border:1px solid #65cdbd;display:grid;place-items:center;letter-spacing:0;font-size:1rem}
+h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.03;letter-spacing:-.05em;margin:.9rem 0 .65rem}header p{max-width:35rem;color:#e4eeef;margin:0}header .detail{display:inline-block;margin-top:1rem;padding:.3rem .66rem;border:1px solid #568c91;border-radius:20px;font-size:.81rem;color:#e5fff7}
+main{padding:1.15rem 0 2rem}.card{background:var(--paper);border:1px solid var(--line);border-radius:1.2rem;padding:clamp(1rem,4vw,2rem);box-shadow:0 12px 32px #14213d0b}
+.progress{display:grid;grid-template-columns:repeat(5,1fr);gap:.32rem;margin:0 0 1.15rem}.progress span{height:.35rem;background:#dce7e3;border-radius:12px}.progress .done{background:#087d75}
+.kicker{color:var(--teal);margin:.35rem 0}h2{font-size:clamp(1.55rem,4vw,2.1rem);line-height:1.16;letter-spacing:-.035em;margin:.25rem 0 .85rem}
+fieldset{border:0;padding:0;min-width:0;margin:1.3rem 0 0}legend,label.heading{font-weight:750;line-height:1.35}.help,.muted{color:var(--muted);font-size:.91rem;margin:.25rem 0 .55rem}.note{border-left:3px solid #2e9e95;background:#ecf6f1;padding:.55rem .75rem;margin:.6rem 0 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.55rem}.opts label{display:flex;align-items:flex-start;gap:.58rem;padding:.62rem .72rem;min-height:44px;border:1px solid var(--line);border-radius:.65rem;cursor:pointer;font-size:.92rem;line-height:1.35}.opts label:has(input:checked){border-color:var(--teal);background:#e8f7f1}.opts input{accent-color:var(--teal);margin:.12rem 0 0;flex:0 0 1.03rem;width:1.03rem;height:1.03rem}
+input[type=text],textarea{display:block;width:100%;margin-top:.55rem;border:1px solid #99aeac;border-radius:.59rem;padding:.66rem .72rem;color:var(--ink);background:white;font:inherit}textarea{min-height:7rem;resize:vertical}
+:focus-visible{outline:2px solid #007b74;outline-offset:3px}[hidden]{display:none!important}.off{position:absolute;left:-10000px}
+.actions{display:flex;gap:.6rem;justify-content:space-between;margin-top:1.35rem}.actions button{min-height:44px;padding:.65rem 1rem;border-radius:.72rem;border:1px solid var(--teal);font:inherit;font-weight:760;cursor:pointer}.primary{background:var(--teal);color:white;margin-left:auto}.secondary{background:transparent;color:var(--teal)}button:disabled{opacity:.6;cursor:wait}.error{color:var(--alert);font-weight:680;min-height:1.35rem;margin-top:.7rem}.invalid legend,.invalid .heading{color:var(--alert)}
+footer{color:var(--muted);padding:0 0 1.6rem;font-size:.83rem}footer a{color:var(--teal)}.sig{font-weight:750}
+@media(max-width:550px){.opts{grid-template-columns:1fr}header{padding:1.45rem 0 1.7rem}.wrap{width:calc(100% - 1.25rem)}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><span class="mark" aria-hidden="true">R</span> Regan Consulting</div><h1>Prepara tu formación en IA</h1><p>Cuéntame cómo trabajas y qué te gustaría hacer con IA. Usaré tus respuestas para preparar ejercicios que puedas aplicar a tu día a día.</p><span class="detail">Tressis y Reinfer · 15–17 diciembre 2026 · 5–7 min</span></div></header>
+<main class="wrap"><div class="card">
+<div id="closed" hidden><p class="kicker">Cuestionario previo</p><h2>Abre el enlace completo</h2><p>Usa el enlace que te han reenviado para tu formación. No necesitas iniciar sesión.</p></div>
+<form id="survey" hidden novalidate>
+<div class="progress" id="progress" aria-hidden="true"></div><p class="kicker" id="position"></p>
+<h2 id="heading" tabindex="-1"></h2>
+<p class="help" id="intro">No es un examen y no necesitas experiencia previa. Rellena una encuesta por participante, aunque compartáis portátil durante la formación.</p>
+<div id="fields"></div><div class="off" aria-hidden="true"><label>Deja este campo vacío <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="error" id="error" role="alert"></p>
+<div class="actions"><button type="button" class="secondary" id="back">Atrás</button><button type="submit" class="primary" id="next">Continuar</button></div></form>
+<div id="success" hidden><p class="kicker">Encuesta completada</p><h2 tabindex="-1" id="thanks">¡Gracias por tu respuesta!</h2><p>Ya la he recibido. Nos vemos en la formación.</p><p class="sig">Carla · Regan Consulting</p></div>
+</div></main><footer class="wrap">Regan Consulting usa tus respuestas para preparar la formación. No incluyas datos de clientes, contraseñas ni información interna. Para consultas sobre tus datos: <a href="mailto:carla@reganconsulting.es">carla@reganconsulting.es</a>.</footer>
+<iframe hidden name="receipt" id="receipt" title="Confirmación de respuesta"></iframe>
+<form hidden id="delivery" target="receipt" method="post"><input name="key"><input name="req"><input name="data"><input name="website"></form>
+<script>
+'use strict';
+const SCHEMA=[["Tu perfil",[["Nombre y apellido","name"],["¿A qué equipo perteneces?","r","Tressis|Reinfer"],["¿En qué áreas trabajas principalmente?","m","Dirección y gestión|Administración|Asesoramiento financiero y análisis|Contabilidad y finanzas|Atención al cliente|Comercial y ventas|Gestión de proyectos|Área técnica y operaciones","Otra área"]]],["Experiencia y herramientas",[["¿Qué experiencia tienes con la IA?","r","Nunca la he utilizado|La he probado alguna vez|La uso de vez en cuando|La uso habitualmente en el trabajo|Ya uso asistentes o automatizaciones"],["¿Qué herramientas de IA has utilizado?","m?","ChatGPT|Claude|Gemini|Microsoft Copilot|Perplexity","Otra herramienta","Si no has usado ninguna, déjalo en blanco."],["¿Con qué tipo de cuenta de IA puedes practicar?","r","Cuenta gratuita|Suscripción de pago personal|Cuenta corporativa autorizada|No tengo cuenta|No lo sé"],["¿Qué herramientas utilizas en el trabajo?","m","Outlook (correo)|Calendario de Outlook|Word o PowerPoint|Excel|OneDrive o SharePoint|Microsoft Teams|Gmail|Google Calendar|Documentos o Presentaciones de Google|Hojas de cálculo de Google|Google Drive|CRM o programa de gestión|Ninguna de estas","Otra herramienta","","Ninguna de estas"]]],["Prioridades para las prácticas",[["¿En qué tareas te gustaría aplicar la IA?","m","Redactar y responder correos|Resumir o comparar documentos|Elaborar informes|Analizar hojas de cálculo|Buscar información y normativa|Preparar reuniones|Elaborar propuestas|Crear presentaciones|Analizar información económica o financiera|Gestionar tareas administrativas|Organizar tareas o dar seguimiento a clientes","Otra tarea"],["¿Qué tarea repetitiva te gustaría simplificar?","t?","","","Descríbela en una o dos frases. Por ejemplo: «Ordenar notas de reuniones y preparar un resumen con próximos pasos». Usa un ejemplo genérico o ficticio."],["¿Cuánto tiempo dedicas a esa tarea a la semana?","r","Menos de 1 hora|De 1 a menos de 3 horas|De 3 a menos de 5 horas|De 5 a 10 horas|Más de 10 horas|No lo sé o no aplica"],["¿Qué te cuesta más al usar IA?","m","Elegir la herramienta|Escribir buenas instrucciones|Conseguir respuestas concretas|Revisar o verificar los resultados|Saber qué información puedo compartir|Conectar mis herramientas de trabajo|Solo hago consultas; no sé cómo pedirle a la IA que me entregue un trabajo listo (un correo, informe o presentación)|No sé cómo pasar de un borrador en el chat a una acción en mi correo, calendario o documentos|No sé qué puede hacer mi cuenta o si necesito otra herramienta o plan|Todavía no he usado IA|No encuentro dificultades por ahora","Otra dificultad","","Todavía no he usado IA|No encuentro dificultades por ahora"]]],["Asistentes, permisos y seguridad",[["¿Qué te gustaría delegar en un asistente de IA, siempre bajo tu supervisión?","m","Resumir correos y detectar pendientes|Preparar borradores de respuesta|Consultar mi calendario y proponer reuniones|Buscar información en documentos|Preparar informes periódicos|Dar seguimiento a tareas|Avisarme de novedades|No lo sé todavía","Otra tarea","Un asistente de IA te ayuda a completar tareas. Por ejemplo, puede priorizar correos y preparar un borrador para que lo revises. Solo puede entrar en tu buzón o actuar en él si has conectado una herramienta compatible y tiene los permisos necesarios.","No lo sé todavía"],["¿Cómo podrías practicar con el correo, calendario o documentos del trabajo?","r","Ya hay una herramienta aprobada y el acceso está habilitado|Puedo aprobar el uso interno, pero falta comprobar o habilitar el acceso técnico|Necesito consultarlo con dirección, TI o seguridad|Mi empresa no permite esta conexión|No lo sé o prefiero practicar con una cuenta de demostración","","Tu respuesta no conecta cuentas ni concede permisos. Para usar datos reales hacen falta dos cosas: que tu empresa apruebe esa herramienta para ese uso y que el acceso esté habilitado en tu cuenta. Dirección puede aprobar el uso; si Microsoft 365 o Google Workspace pide un permiso adicional, lo autoriza quien administra esas cuentas. Si no está confirmado, practicaremos con ejemplos ficticios."],["¿Qué te interesa aprender sobre uso seguro de IA?","m","Configurar la privacidad de la cuenta|Distinguir qué datos puedo compartir|Anonimizar textos o documentos|Verificar fuentes y resultados|Revisar permisos de acceso de un asistente|Aprobar acciones antes de que se ejecuten|No tengo una prioridad en este tema","","","No tengo una prioridad en este tema"]]],["Tu objetivo",[["¿Qué te gustaría ser capaz de hacer al terminar la formación?","t","","","Cuéntanos qué resultado concreto te gustaría conseguir. No incluyas información confidencial."]]]];
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwdjJF4jCn10jKFMbPje_CCLMapfK-gBSyDbxLCqsmU8I4IGqIkgJkP2j82VoR20_Zw/exec';
+const Q=id=>document.getElementById(id);
+const courseKey=location.hash.slice(1);
+const nonce=window.crypto.randomUUID();
+const groups=[], panels=[];
+let page=0, busy=false, timer;
+function el(tag,props={},text){const n=document.createElement(tag);Object.assign(n,props);if(text)n.textContent=text;return n}
+function showPage(focus){panels.forEach((s,i)=>s.hidden=i!==page);Q('heading').textContent=SCHEMA[page][0];Q('position').textContent='Paso '+(page+1)+' de '+SCHEMA.length;
+ Q('intro').hidden=page!==0;Q('back').hidden=page===0;Q('next').textContent=page===SCHEMA.length-1?'Enviar mis respuestas':'Continuar';Q('error').textContent='';
+ [...Q('progress').children].forEach((x,i)=>x.classList.toggle('done',i<=page));if(focus){Q('heading').focus({preventScroll:true});Q('position').scrollIntoView({block:'start'});}
+}
+function mount(){
+ SCHEMA.forEach(([title,items],step)=>{const s=el('section');panels.push(s);Q('progress').append(el('span'));Q('fields').append(s);
+ items.forEach(([label,kind,options,another,desc,exclusive])=>{
+ const index=groups.length, id='question'+index, q=el('fieldset',{id});const optional=kind.endsWith('?');const g={q,kind,optional,step,boxes:[]};groups.push(g);s.append(q);
+ const choices=(options||'').split('|').filter(Boolean), excluded=(exclusive||'').split('|').filter(Boolean);
+ const isText=kind==='name'||kind.startsWith('t');
+ if(isText){q.append(el('label',{className:'heading',htmlFor:id+'-answer'},label+(optional?' (opcional)':'')));}
+ else q.append(el('legend',{},label+(optional?' (opcional)':'')));
+ if(desc){q.append(el('p',{className:'help'+(index===12?' note':'')},desc));}
+ if(kind.startsWith('m')&&!optional)q.append(el('p',{className:'help'},'Selecciona al menos una opción. Puedes marcar todas las relevantes.'));
+ if(isText){const input=el(kind==='name'?'input':'textarea',{id:id+'-answer',maxLength:kind==='name'?90:700,required:!optional});if(kind==='name'){input.type='text';input.autocomplete='name';input.placeholder='Ej. Ana Pérez';}q.append(input);g.text=input;return;}
+ const opts=el('div',{className:'opts'});q.append(opts);
+ const add=(value,isOther)=>{const lbl=el('label');const input=el('input',{type:kind==='r'?'radio':'checkbox',name:id,value});g.boxes.push(input);lbl.append(input,el('span',{},value));opts.append(lbl);
+  input.addEventListener('change',()=>{if(input.checked&&excluded.includes(value)){g.boxes.forEach(x=>{if(x!==input)x.checked=false})}else if(input.checked){g.boxes.forEach(x=>{if(excluded.includes(x.value))x.checked=false})}if(g.other){g.other.hidden=!g.otherBox.checked;g.other.disabled=!g.otherBox.checked;g.other.required=g.otherBox.checked;if(!g.otherBox.checked)g.other.value='';if(isOther&&input.checked)g.other.focus();}q.classList.remove('invalid');});return input;};
+ choices.forEach(value=>add(value,false));
+ if(another){g.otherBox=add(another,true);g.other=el('input',{type:'text',placeholder:'Cuéntanos cuál',hidden:true,disabled:true,maxLength:130});g.other.setAttribute('aria-label','Especifica: '+another);q.append(g.other);}
+ });});showPage(false);
+}
+function getValue(g){if(g.text)return g.text.value.trim();return g.boxes.filter(x=>x.checked).map(x=>x===g.otherBox?('Otra: '+g.other.value.trim().replaceAll(',',';')):x.value).join(', ');}
+function check(){for(const g of groups.filter(x=>x.step===page)){g.q.classList.remove('invalid');const v=getValue(g);let error='';
+ if(g.kind==='name'&&!/^[\p{L}][\p{L}\p{M} .’'\-]{2,89}$/u.test(v)||g.kind==='name'&&!v.includes(' '))error='Escribe tu nombre y apellido.';
+ else if(g.otherBox?.checked&&!g.other.value.trim())error='Completa el cuadro de texto de la opción «Otra».';
+ else if(!g.optional&&!v)error='Completa esta pregunta para continuar.';
+ if(error){g.q.classList.add('invalid');Q('error').textContent=error;(g.otherBox?.checked&&!g.other.value.trim()?g.other:g.text||g.boxes[0]).focus();return false;}
+ }return true;}
+function recover(){busy=false;Q('next').disabled=false;Q('back').disabled=false;Q('next').textContent='Reintentar envío';Q('error').textContent='No he podido confirmar el envío. Tus respuestas siguen aquí: vuelve a intentarlo sin cerrar la página.';}
+if(/^[a-f0-9]{32,64}$/.test(courseKey)){
+ Q('survey').hidden=false;mount();
+ Q('back').addEventListener('click',()=>{if(!busy&&page>0){page--;showPage(true);}});
+ Q('survey').addEventListener('submit',e=>{e.preventDefault();if(busy||!check())return;if(page<SCHEMA.length-1){page++;showPage(true);return;}if(!ENDPOINT.startsWith('https://script.google.com/')){Q('error').textContent='Versión de prueba: el guardado aún no está conectado.';return;}
+ busy=true;Q('next').disabled=true;Q('back').disabled=true;Q('next').textContent='Enviando…';Q('error').textContent='';
+ const d=Q('delivery');d.action=ENDPOINT;d.elements.key.value=courseKey;d.elements.req.value=nonce;d.elements.data.value=JSON.stringify(groups.map(getValue));d.elements.website.value=Q('website').value;d.submit();timer=setTimeout(recover,23000);
+ });
+ addEventListener('message',e=>{if(!/^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin)&&e.origin!=='https://script.google.com')return;const m=e.data;if(m?.tag!=='regan-training-2026'||m.id!==nonce)return;clearTimeout(timer);if(!m.ok){recover();return;}Q('survey').hidden=true;Q('success').hidden=false;Q('delivery').reset();Q('survey').reset();Q('thanks').focus();});
+}else{Q('closed').hidden=false;}
+</script></body></html>
