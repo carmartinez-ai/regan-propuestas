@@ -14,7 +14,7 @@ fieldset{border:0;padding:0;min-width:0;margin:1.3rem 0 0}legend,label.heading{f
 input[type=text],textarea{display:block;width:100%;margin-top:.55rem;border:1px solid #99aeac;border-radius:.59rem;padding:.66rem .72rem;color:var(--ink);background:white;font:inherit}textarea{min-height:7rem;resize:vertical}
 :focus-visible{outline:2px solid #007b74;outline-offset:3px}[hidden]{display:none!important}.off{position:absolute;left:-10000px}
 .actions{display:flex;gap:.6rem;justify-content:space-between;margin-top:1.35rem}.actions button{min-height:44px;padding:.65rem 1rem;border-radius:.72rem;border:1px solid var(--teal);font:inherit;font-weight:760;cursor:pointer}.primary{background:var(--teal);color:white;margin-left:auto}.secondary{background:transparent;color:var(--teal)}button:disabled{opacity:.6;cursor:wait}.error{color:var(--alert);font-weight:680;min-height:1.35rem;margin-top:.7rem}.invalid legend,.invalid .heading{color:var(--alert)}
-footer{color:var(--muted);padding:0 0 1.6rem;font-size:.83rem}footer a{color:var(--teal)}.sig{font-weight:750}
+footer{color:var(--muted);padding:0 0 1.6rem;font-size:.83rem}footer a{color:var(--teal)}.sig{font-weight:750}.invite-tools{margin-top:.65rem;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}.invite-tools button{cursor:pointer;min-height:44px;background:transparent;color:var(--teal);font:inherit;font-weight:700;border:1px solid #aebfba;border-radius:.55rem;padding:.3rem .6rem}
 @media(max-width:550px){.opts{grid-template-columns:1fr}header{padding:1.45rem 0 1.7rem}.wrap{width:calc(100% - 1.25rem)}}
 </style></head><body>
 <header><div class="wrap"><div class="brand"><span class="mark" aria-hidden="true">R</span> Regan Consulting</div><h1>Prepara tu formación en IA</h1><p>Cuéntame cómo trabajas y qué te gustaría hacer con IA. Usaré tus respuestas para preparar ejercicios que puedas aplicar a tu día a día.</p><span class="detail">Tressis y Reinfer · 15–17 diciembre 2026 · 5–7 min</span></div></header>
@@ -28,7 +28,7 @@ footer{color:var(--muted);padding:0 0 1.6rem;font-size:.83rem}footer a{color:var
 <p class="error" id="error" role="alert"></p>
 <div class="actions"><button type="button" class="secondary" id="back">Atrás</button><button type="submit" class="primary" id="next">Continuar</button></div></form>
 <div id="success" hidden><p class="kicker">Encuesta completada</p><h2 tabindex="-1" id="thanks">¡Gracias por tu respuesta!</h2><p>Ya la he recibido. Nos vemos en la formación.</p><p class="sig">Carla · Regan Consulting</p></div>
-</div></main><footer class="wrap">Regan Consulting usa tus respuestas para preparar la formación. No incluyas datos de clientes, contraseñas ni información interna. Para consultas sobre tus datos: <a href="mailto:carla@reganconsulting.es">carla@reganconsulting.es</a>.</footer>
+</div></main><footer class="wrap">Regan Consulting usa tus respuestas para preparar la formación. No incluyas datos de clientes, contraseñas ni información interna. Para consultas sobre tus datos: <a href="mailto:carla@reganconsulting.es">carla@reganconsulting.es</a>.<div id="inviteTools" class="invite-tools" hidden><button type="button" id="copyInvite">Copiar enlace para reenviar</button><span id="copyStatus" role="status"></span></div></footer>
 <iframe hidden name="receipt" id="receipt" title="Confirmación de respuesta"></iframe>
 <form hidden id="delivery" target="receipt" method="post"><input name="key"><input name="req"><input name="data"><input name="website"></form>
 <script>
@@ -36,7 +36,25 @@ footer{color:var(--muted);padding:0 0 1.6rem;font-size:.83rem}footer a{color:var
 const SCHEMA=[["Tu perfil",[["Nombre y apellido","name"],["¿A qué equipo perteneces?","r","Tressis|Reinfer"],["¿En qué áreas trabajas principalmente?","m","Dirección y gestión|Administración|Asesoramiento financiero y análisis|Contabilidad y finanzas|Atención al cliente|Comercial y ventas|Gestión de proyectos|Área técnica y operaciones","Otra área"]]],["Experiencia y herramientas",[["¿Qué experiencia tienes con la IA?","r","Nunca la he utilizado|La he probado alguna vez|La uso de vez en cuando|La uso habitualmente en el trabajo|Ya uso asistentes o automatizaciones"],["¿Qué herramientas de IA has utilizado?","m?","ChatGPT|Claude|Gemini|Microsoft Copilot|Perplexity","Otra herramienta","Si no has usado ninguna, déjalo en blanco."],["¿Con qué tipo de cuenta de IA puedes practicar?","r","Cuenta gratuita|Suscripción de pago personal|Cuenta corporativa autorizada|No tengo cuenta|No lo sé"],["¿Qué herramientas utilizas en el trabajo?","m","Outlook (correo)|Calendario de Outlook|Word o PowerPoint|Excel|OneDrive o SharePoint|Microsoft Teams|Gmail|Google Calendar|Documentos o Presentaciones de Google|Hojas de cálculo de Google|Google Drive|CRM o programa de gestión|Ninguna de estas","Otra herramienta","","Ninguna de estas"]]],["Prioridades para las prácticas",[["¿En qué tareas te gustaría aplicar la IA?","m","Redactar y responder correos|Resumir o comparar documentos|Elaborar informes|Analizar hojas de cálculo|Buscar información y normativa|Preparar reuniones|Elaborar propuestas|Crear presentaciones|Analizar información económica o financiera|Gestionar tareas administrativas|Organizar tareas o dar seguimiento a clientes","Otra tarea"],["¿Qué tarea repetitiva te gustaría simplificar?","t?","","","Descríbela en una o dos frases. Por ejemplo: «Ordenar notas de reuniones y preparar un resumen con próximos pasos». Usa un ejemplo genérico o ficticio."],["¿Cuánto tiempo dedicas a esa tarea a la semana?","r","Menos de 1 hora|De 1 a menos de 3 horas|De 3 a menos de 5 horas|De 5 a 10 horas|Más de 10 horas|No lo sé o no aplica"],["¿Qué te cuesta más al usar IA?","m","Elegir la herramienta|Escribir buenas instrucciones|Conseguir respuestas concretas|Revisar o verificar los resultados|Saber qué información puedo compartir|Conectar mis herramientas de trabajo|Solo hago consultas; no sé cómo pedirle a la IA que me entregue un trabajo listo (un correo, informe o presentación)|No sé cómo pasar de un borrador en el chat a una acción en mi correo, calendario o documentos|No sé qué puede hacer mi cuenta o si necesito otra herramienta o plan|Todavía no he usado IA|No encuentro dificultades por ahora","Otra dificultad","","Todavía no he usado IA|No encuentro dificultades por ahora"]]],["Asistentes, permisos y seguridad",[["¿Qué te gustaría delegar en un asistente de IA, siempre bajo tu supervisión?","m","Resumir correos y detectar pendientes|Preparar borradores de respuesta|Consultar mi calendario y proponer reuniones|Buscar información en documentos|Preparar informes periódicos|Dar seguimiento a tareas|Avisarme de novedades|No lo sé todavía","Otra tarea","Un asistente de IA te ayuda a completar tareas. Por ejemplo, puede priorizar correos y preparar un borrador para que lo revises. Solo puede entrar en tu buzón o actuar en él si has conectado una herramienta compatible y tiene los permisos necesarios.","No lo sé todavía"],["¿Cómo podrías practicar con el correo, calendario o documentos del trabajo?","r","Ya hay una herramienta aprobada y el acceso está habilitado|Puedo aprobar el uso interno, pero falta comprobar o habilitar el acceso técnico|Necesito consultarlo con dirección, TI o seguridad|Mi empresa no permite esta conexión|No lo sé o prefiero practicar con una cuenta de demostración","","Tu respuesta no conecta cuentas ni concede permisos. Para usar datos reales hacen falta dos cosas: que tu empresa apruebe esa herramienta para ese uso y que el acceso esté habilitado en tu cuenta. Dirección puede aprobar el uso; si Microsoft 365 o Google Workspace pide un permiso adicional, lo autoriza quien administra esas cuentas. Si no está confirmado, practicaremos con ejemplos ficticios."],["¿Qué te interesa aprender sobre uso seguro de IA?","m","Configurar la privacidad de la cuenta|Distinguir qué datos puedo compartir|Anonimizar textos o documentos|Verificar fuentes y resultados|Revisar permisos de acceso de un asistente|Aprobar acciones antes de que se ejecuten|No tengo una prioridad en este tema","","","No tengo una prioridad en este tema"]]],["Tu objetivo",[["¿Qué te gustaría ser capaz de hacer al terminar la formación?","t","","","Cuéntanos qué resultado concreto te gustaría conseguir. No incluyas información confidencial."]]]];
 const ENDPOINT='https://script.google.com/macros/s/AKfycbwdjJF4jCn10jKFMbPje_CCLMapfK-gBSyDbxLCqsmU8I4IGqIkgJkP2j82VoR20_Zw/exec';
 const Q=id=>document.getElementById(id);
-const courseKey=location.hash.slice(1);
+const keyPattern=/^[a-f0-9]{32,64}$/;
+const fromLink=location.hash.slice(1);
+const savedKey=history.state?.reganInvitation||'';
+const courseKey=keyPattern.test(fromLink)?fromLink:savedKey;
+function cleanInvitationAddress(){
+ if(!keyPattern.test(fromLink))return;
+ try{history.replaceState({...history.state,reganInvitation:fromLink},'',location.pathname+location.search);}catch(_){}
+}
+async function copyInvitation(){
+ const link=new URL(location.href);link.hash=courseKey;
+ let copied=false;
+ try{await navigator.clipboard.writeText(link.href);copied=true;}catch(_){
+  const field=document.createElement('textarea');field.className='off';field.value=link.href;
+  document.body.append(field);field.select();
+  try{copied=document.execCommand('copy');}catch(_){}
+  field.remove();Q('copyInvite').focus();
+ }
+ Q('copyStatus').textContent=copied?'Enlace copiado.':'No se pudo copiar. Usa el enlace original que recibiste.';
+}
 const nonce=window.crypto.randomUUID();
 const groups=[], panels=[];
 let page=0, busy=false, timer;
@@ -71,7 +89,8 @@ function check(){for(const g of groups.filter(x=>x.step===page)){g.q.classList.r
  if(error){g.q.classList.add('invalid');Q('error').textContent=error;(g.otherBox?.checked&&!g.other.value.trim()?g.other:g.text||g.boxes[0]).focus();return false;}
  }return true;}
 function recover(){busy=false;Q('next').disabled=false;Q('back').disabled=false;Q('next').textContent='Reintentar envío';Q('error').textContent='No he podido confirmar el envío. Tus respuestas siguen aquí: vuelve a intentarlo sin cerrar la página.';}
-if(/^[a-f0-9]{32,64}$/.test(courseKey)){
+if(keyPattern.test(courseKey)){
+ cleanInvitationAddress();Q('inviteTools').hidden=false;Q('copyInvite').addEventListener('click',copyInvitation);
  Q('survey').hidden=false;mount();
  Q('back').addEventListener('click',()=>{if(!busy&&page>0){page--;showPage(true);}});
  Q('survey').addEventListener('submit',e=>{e.preventDefault();if(busy||!check())return;if(page<SCHEMA.length-1){page++;showPage(true);return;}if(!ENDPOINT.startsWith('https://script.google.com/')){Q('error').textContent='Versión de prueba: el guardado aún no está conectado.';return;}
