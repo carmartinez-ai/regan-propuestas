@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viveros El Rosal · Centro de jardinería en Gran Canaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1c8542;--gd:#146833;--gdd:#0d3d20;--r:#b01f16;--cream:#f6f8f2;--mint:#e7f2ea;--ink:#1d2a22;--soft:#5b6a60;--line:#dde7df;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-weight:800;line-height:1.08;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,64px)}h2{font-size:clamp(28px,3.8vw,44px)}h3{font-size:20px}
+p{margin:0 0 1em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:clamp(48px,6vw,96px) 0}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--r);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 22px;text-decoration:none;cursor:pointer;min-height:46px}
+.btn:hover{background:var(--gd)}
+.btn.red{background:var(--r)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn.lineg{background:transparent;color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+/* barra */
+.top{background:var(--gdd);color:#cfe6d6;font-size:13.5px}
+.top .wrap{display:flex;gap:18px;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.top b{color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
+.brand img{height:46px;width:auto}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--g)}
+.cartbtn{position:relative;background:var(--mint);color:var(--gd);border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.cartbtn i{font-style:normal;background:var(--r);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;margin-left:6px}
+/* hero */
+.hero{position:relative;color:#fff;padding:0;min-height:min(640px,82vh);display:grid;align-items:end;overflow:hidden;background:var(--gdd)}
+.hero .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s}
+.hero .slide.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,40,20,.86) 0%,rgba(9,40,20,.55) 45%,rgba(9,40,20,.05) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:70px;width:100%}
+.hero p{font-size:19px;max-width:560px;color:#e5f1e8}
+.hero .eyebrow{color:#ffd9d5}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.dots{display:flex;gap:8px;margin-top:34px}
+.dots button{width:34px;height:5px;border:0;border-radius:9px;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+.dots button.on{background:#fff}
+.badges{background:var(--cream);border-bottom:1px solid var(--line)}
+.badges .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:22px;padding-bottom:22px}
+.badges div{font-size:14px;color:var(--soft)}
+.badges b{display:block;font-size:17px;color:var(--gd)}
+/* categorías */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.cat{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3.4;background:var(--mint);text-decoration:none;color:#fff;border:0;padding:0;cursor:pointer;font:inherit;text-align:left}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cat:hover img{transform:scale(1.06)}
+.cat span{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(9,40,20,.85));font-weight:800;font-size:18px}
+.cat small{display:block;font-weight:500;font-size:13px;opacity:.85}
+/* tienda */
+.shop{background:var(--cream)}
+.shophead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.filters button{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--line);background:#fff;color:var(--gd);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+.filters button.on{background:var(--gd);border-color:var(--gd);color:#fff}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.prod{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.prod img{aspect-ratio:3/2;object-fit:cover;width:100%;background:var(--mint)}
+.prod div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod b{font-size:16.5px}
+.prod small{color:var(--soft);font-size:13.5px;flex:1}
+.prod .tagp{align-self:flex-start;font-size:12px;font-weight:800;color:var(--g);background:var(--mint);border-radius:99px;padding:2px 10px}
+.prod button{margin-top:6px;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:12px;padding:10px;background:var(--g);color:#fff;cursor:pointer;min-height:42px}
+.prod button.added{background:var(--gdd)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.how div{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--line)}
+.how b{display:block;color:var(--gd)}
+.how span{font-size:14.5px;color:var(--soft)}
+/* carrito */
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgba(8,30,15,.45)}
+.drawer .pane{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;padding:24px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.drawer h3{display:flex;justify-content:space-between;align-items:center;margin:0}
+.x{border:0;background:var(--mint);border-radius:99px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--gd)}
+.line{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.line img{width:60px;height:48px;object-fit:cover;border-radius:10px}
+.line div{flex:1;font-weight:700;font-size:14.5px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts label{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;cursor:pointer;display:block}
+.opts input{accent-color:var(--g)}
+.opts label:has(input:checked){border-color:var(--g);background:var(--mint)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.field input,.field select{font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.empty{color:var(--soft);font-size:15px}
+.ok{background:var(--mint);border-radius:16px;padding:16px;color:var(--gdd);font-size:15px}
+.demo-note{font-size:12.5px;color:var(--soft)}
+/* talleres */
+.talleres .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.tl{border-radius:22px;border:1px solid var(--line);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.tl img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.tl div{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tl .when{font-weight:800;color:var(--r);font-size:14px}
+.tl small{color:var(--soft);flex:1}
+.bar{height:8px;background:var(--mint);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g)}
+.tl .pl{font-size:13px;color:var(--soft)}
+/* servicios */
+.serv{background:var(--gdd);color:#e5f1e8}
+.serv h2{color:#fff}
+.sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.sv div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px}
+.sv b{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+.sv span{font-size:15px;color:#bcd6c4}
+.pro{margin-top:26px;background:#fff;color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.pro ul{margin:0;padding-left:20px;color:var(--soft)}
+/* historia */
+.hist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hist .ph{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hist .ph img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.hist .ph img:last-child{margin-top:40px}
+.tline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.tline div{border-left:3px solid var(--r);padding:4px 0 4px 12px;font-size:14px;color:var(--soft)}
+.tline b{display:block;font-size:22px;color:var(--gd);font-family:"Bricolage Grotesque",sans-serif}
+/* galería */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:12px;margin-top:26px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.gal img:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal img:nth-child(6){grid-column:span 2}
+/* reseñas */
+.revs{background:var(--mint)}
+.rv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:center}
+.score{background:#fff;border-radius:24px;padding:28px;text-align:center}
+.score b{display:block;font-size:64px;line-height:1;color:var(--gd);font-family:"Bricolage Grotesque",sans-serif}
+.stars{color:#e8a317;font-size:24px;letter-spacing:3px}
+.rv .ph{border:2px dashed #9fcbad;border-radius:20px;padding:22px;color:var(--soft);background:rgba(255,255,255,.6)}
+/* visita */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:stretch}
+.hours{background:var(--cream);border-radius:24px;padding:26px}
+.hours table{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours .special{margin-top:14px;background:#fff1ef;color:var(--r);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14.5px}
+.map{border-radius:24px;overflow:hidden;min-height:360px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+footer{background:var(--gdd);color:#bcd6c4;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center}
+.demobar{background:#fff7d6;color:#6b5600;text-align:center;font-size:13px;padding:7px 12px}
+@media(max-width:1000px){nav{display:none}.cats,.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.badges .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.talleres .grid,.sv,.how{grid-template-columns:1fr}.pro,.hist,.rv,.visit{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.tline{grid-template-columns:1fr}}
+@media(max-width:480px){.prods{grid-template-columns:1fr}.gal img:nth-child(6){grid-column:span 1}}
+</style>
+</head>
+<body>
+<div class="demobar">Demo preparada por Regan Consulting para Viveros El Rosal · fotos de su propia web</div>
+<div class="top"><div class="wrap"><span>📍 Ctra. Gral. Montaña Los Vélez · Agüimes, Gran Canaria</span><span>Lunes a sábado <b>8:00–20:00</b> · Domingos de diciembre <b>9:00–14:00</b></span><span>☎ <b>928 781 461</b></span></div></div>
+<header><div class="wrap">
+ <a class="brand" href="#inicio"><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/02/viveros-el-rosal.png" alt="Viveros El Rosal"></a>
+ <nav><a href="#tienda">Tienda</a><a href="#talleres">Talleres</a><a href="#servicios">Servicios</a><a href="#profesionales">Profesionales</a><a href="#nosotros">Nosotros</a><a href="#visita">Visítenos</a></nav>
+ <button class="cartbtn" id="openCart" type="button">Mi pedido<i id="count">0</i></button>
+</div></header>
+
+<section class="hero" id="inicio">
+ <div class="slide on" style="background-image:url(https://www.viveroselrosal.com/wp-content/uploads/2016/02/venta-orquideas-las-palmas-gran-canaria-1920x729.jpg)"></div>
+ <div class="slide" style="background-image:url(https://www.viveroselrosal.com/wp-content/uploads/2016/03/diseno-decoracion-jardines-las-palmas-gran-canaria-1920x729.jpg)"></div>
+ <div class="slide" style="background-image:url(https://www.viveroselrosal.com/wp-content/uploads/2019/04/regalar-plantas-gran-canaria-viveros-suculentas-1920x729.jpg)"></div>
+ <div class="slide" style="background-image:url(https://www.viveroselrosal.com/wp-content/uploads/2016/03/plantas-flores-jardines-las-palmas-decoracion-1920x729.jpg)"></div>
+ <div class="wrap">
+  <span class="eyebrow">Centro de jardinería · Agüimes</span>
+  <h1>Su rincón verde,<br>ahora también online</h1>
+  <p>Más de 20.000 m² de plantas, flores, árboles frutales y decoración en Montaña Los Vélez. Elija desde casa y recoja en el vivero o se lo llevamos.</p>
+  <div class="acts"><a class="btn red" href="#tienda">Hacer un pedido</a><a class="btn line" href="#talleres">Ver próximos talleres</a></div>
+  <div class="dots" id="dots"><button class="on" aria-label="Imagen 1"></button><button aria-label="Imagen 2"></button><button aria-label="Imagen 3"></button><button aria-label="Imagen 4"></button></div>
+ </div>
+</section>
+<div class="badges"><div class="wrap">
+ <div><b>Desde 1986</b>en Montaña Los Vélez</div>
+ <div><b>20.000 m²</b>de vivero para pasear</div>
+ <div><b>Entrega a domicilio</b>en toda Gran Canaria</div>
+ <div><b>Asesoramiento gratis</b>y aparcamiento propio</div>
+</div></div>
+
+<section id="categorias"><div class="wrap">
+ <span class="eyebrow">Qué encontrará</span>
+ <h2>Todo para su casa y su jardín</h2>
+ <div class="cats" id="cats">
+  <button class="cat" data-f="orquideas" type="button"><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/comprar-orquideas-las-palmas-gran-canaria-07-360x240.jpg" alt="Orquídeas" loading="lazy"><span>Orquídeas<small>Phalaenopsis, Cymbidium…</small></span></button>
+  <button class="cat" data-f="interior" type="button"><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/plantas-de-interior-african-violeta-las-palmas-360x240.jpg" alt="Plantas de interior" loading="lazy"><span>Interior<small>Para dar vida a casa</small></span></button>
+  <button class="cat" data-f="exterior" type="button"><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/plantas-de-exterior-pensamientos-las-palmas-360x240.jpg" alt="Plantas de exterior" loading="lazy"><span>Exterior<small>Flor de temporada</small></span></button>
+  <button class="cat" data-f="frutales" type="button"><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/arboles-frutales-papayeros-las-palmas-360x240.jpg" alt="Árboles frutales" loading="lazy"><span>Frutales<small>Tropicales y subtropicales</small></span></button>
+  <button class="cat" data-f="cactus" type="button"><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/cactus-las-palmas-01-360x240.jpg" alt="Cactus" loading="lazy"><span>Cactus y suculentas<small>Producción propia</small></span></button>
+  <button class="cat" data-f="bonsais" type="button"><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/bonsais-las-palmas-01-360x240.jpg" alt="Bonsáis" loading="lazy"><span>Bonsáis<small>Un arte de cultivo</small></span></button>
+  <button class="cat" data-f="deco" type="button"><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/macetas-jardineras-las-palmas-18-360x240.jpg" alt="Macetas y jardineras" loading="lazy"><span>Macetas y decoración<small>Jardineras, fuentes…</small></span></button>
+  <button class="cat" data-f="cuidado" type="button"><img src="https://www.viveroselrosal.com/wp-content/uploads/2018/05/corteza-de-pino-jardines-las-palmas.jpg" alt="Cuidado del jardín" loading="lazy"><span>Cuidado del jardín<small>Abonos, cortezas, semillas</small></span></button>
+ </div>
+</div></section>
+
+<section class="shop" id="tienda"><div class="wrap">
+ <div class="shophead"><div><span class="eyebrow">Tienda online</span><h2>Haga su pedido sin salir de casa</h2><p style="max-width:620px;color:var(--soft)">Añada lo que quiera, elija si lo recoge en el vivero o se lo llevamos, y le confirmamos disponibilidad y total por WhatsApp antes de prepararlo.</p></div></div>
+ <div class="filters" id="filters">
+  <button class="on" data-f="all" type="button">Todo</button><button data-f="orquideas" type="button">Orquídeas</button><button data-f="interior" type="button">Interior</button><button data-f="exterior" type="button">Exterior</button><button data-f="frutales" type="button">Frutales</button><button data-f="cactus" type="button">Cactus</button><button data-f="bonsais" type="button">Bonsáis</button><button data-f="deco" type="button">Decoración</button><button data-f="cuidado" type="button">Cuidado</button>
+ </div>
+ <div class="prods" id="prods"></div>
+ <div class="how">
+  <div><b>1 · Elija</b><span>Desde el móvil, a cualquier hora, con fotos de lo que hay en el vivero.</span></div>
+  <div><b>2 · Recogida o domicilio</b><span>Lo deja preparado para recoger o elige el día de entrega.</span></div>
+  <div><b>3 · Confirmación por WhatsApp</b><span>Le avisamos cuando su pedido está listo o en camino.</span></div>
+ </div>
+</div></section>
+
+<section class="talleres" id="talleres"><div class="wrap">
+ <span class="eyebrow">Talleres en el vivero</span>
+ <h2>Aprenda con nosotros</h2>
+ <p style="max-width:640px;color:var(--soft)">Reserve su plaza en un clic. Le enviamos recordatorio por WhatsApp el día antes y, si se libera una plaza, avisamos a la lista de espera.</p>
+ <div class="grid" id="tls"></div>
+ <p class="demo-note" style="margin-top:14px">Talleres y fechas de ejemplo para la demo.</p>
+</div></section>
+
+<section class="serv" id="servicios"><div class="wrap">
+ <span class="eyebrow" style="color:#ffb8b1">Servicios</span>
+ <h2>Más que un vivero</h2>
+ <div class="sv">
+  <div><b>Diseño de jardines</b><span>Proyectos y decoración de espacios exteriores, terrazas y jardines.</span></div>
+  <div><b>Mantenimiento</b><span>Cuidado periódico, podas y tratamientos para que su jardín esté siempre a punto.</span></div>
+  <div><b>Asesoramiento gratuito</b><span>Le ayudamos a elegir la planta adecuada para cada rincón y a cuidarla.</span></div>
+  <div><b>Transporte a domicilio</b><span>Si no puede llevarse la compra, se la llevamos el día que elija.</span></div>
+  <div><b>Aparcamiento gratuito</b><span>Aparque en el vivero y pasee con calma por las instalaciones.</span></div>
+  <div><b>Césped artificial</b><span>Instalación para terrazas, cubiertas y jardines por equipo certificado.</span></div>
+ </div>
+ <div class="pro" id="profesionales">
+  <div><span class="eyebrow">Floristerías y profesionales</span><h3 style="font-size:26px">Área profesional con sus tarifas</h3><p style="color:var(--soft);margin:0">Floristerías, jardineros y paisajistas entran con su usuario, ven sus precios especiales y repiten pedidos habituales en un momento.</p></div>
+  <ul><li>Tarifas profesionales solo visibles con acceso</li><li>Pedidos recurrentes guardados</li><li>Albaranes y facturas descargables</li><li>Aviso de novedades y llegada de género</li></ul>
+ </div>
+</div></section>
+
+<section id="nosotros"><div class="wrap hist">
+ <div>
+  <span class="eyebrow">Empresa familiar</span>
+  <h2>Cuatro décadas haciendo crecer Gran Canaria</h2>
+  <p>Empezamos con ilusión en 1979 con una floristería en Carrizal y en 1986 fundamos Viveros El Rosal en Montaña Los Vélez. Hoy la familia Ramírez Monzón sigue llevando personalmente el vivero, junto a un equipo especializado en jardinería.</p>
+  <div class="tline"><div><b>1979</b>Floristería en Carrizal</div><div><b>1986</b>Nace Viveros El Rosal</div><div><b>Hoy</b>20.000 m² de vivero</div></div>
+ </div>
+ <div class="ph"><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/02/viveros-el-rosal-garden-center-gran-canarias.jpg" alt="Instalaciones de Viveros El Rosal" loading="lazy"><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/02/viveros-el-rosal-garden-center-gran-canaria.jpg" alt="Garden center Viveros El Rosal" loading="lazy"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <span class="eyebrow">Galería</span>
+ <h2>Un paseo por el vivero</h2>
+ <div class="gal">
+  <img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/comprar-orquideas-las-palmas-gran-canaria-01.jpg" alt="Orquídeas" loading="lazy">
+  <img src="https://www.viveroselrosal.com/wp-content/uploads/2015/07/fuentes-de-jardin-las-palmas-05.jpg" alt="Fuentes de jardín" loading="lazy">
+  <img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/cactus-canarias-04.jpg" alt="Cactus" loading="lazy">
+  <img src="https://www.viveroselrosal.com/wp-content/uploads/2016/05/centros-de-flores-las-palmas-ingenio-gran-canaria.jpg" alt="Centros de flores" loading="lazy">
+  <img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/bonsais-las-palmas-gran-canaria-01.jpg" alt="Bonsáis" loading="lazy">
+  <img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/plantas-flores-jardines-las-palmas-decoracion-1920x729.jpg" alt="Plantas y flores" loading="lazy">
+  <img src="https://www.viveroselrosal.com/wp-content/uploads/2017/02/plantas-de-flores-de-exterior-las-palmas.jpg" alt="Flores de exterior" loading="lazy">
+  <img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/macetas-jardineras-las-palmas-18.jpg" alt="Macetas" loading="lazy">
+ </div>
+ <p class="demo-note" style="margin-top:12px">En la web real, esta galería se llena sola con lo que publican en Instagram.</p>
+</div></section>
+
+<section class="revs"><div class="wrap rv">
+ <div class="score"><b>4,1</b><div class="stars">★★★★☆</div><p style="margin:8px 0 0;color:var(--soft)">523 opiniones en Google</p></div>
+ <div><span class="eyebrow">Opiniones</span><h2>Lo que dicen nuestros clientes</h2><div class="ph">Aquí aparecerán automáticamente sus reseñas más recientes de Google, con un botón para dejar la suya.</div><p style="margin-top:14px"><a class="btn lineg" href="https://www.google.com/maps/place/Viveros+El+Rosal/@27.8991728,-15.411664,17z" target="_blank" rel="noopener">Ver todas en Google</a></p></div>
+</div></section>
+
+<section id="visita"><div class="wrap">
+ <span class="eyebrow">Visítenos</span>
+ <h2>Le esperamos en Montaña Los Vélez</h2>
+ <div class="visit">
+  <div class="hours">
+   <table>
+    <tr><td>Lunes a viernes</td><td>8:00 – 20:00</td></tr>
+    <tr><td>Sábados</td><td>8:00 – 20:00</td></tr>
+    <tr><td>Domingos</td><td>Cerrado</td></tr>
+   </table>
+   <div class="special">🎄 Diciembre: abrimos los domingos 6, 13, 20 y 27, de 9:00 a 14:00</div>
+   <p style="margin:18px 0 6px"><b>Ctra. Gral. Montaña Los Vélez, 35259 Agüimes</b></p>
+   <p style="color:var(--soft)">☎ 928 781 461 · administracion@viveroselrosal.com</p>
+   <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Viveros+El+Rosal+Montaña+los+Vélez" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+  <div class="map"><iframe title="Mapa de Viveros El Rosal" loading="lazy" src="https://maps.google.com/maps?q=Viveros%20El%20Rosal%2C%20Monta%C3%B1a%20los%20V%C3%A9lez%2C%20Ag%C3%BCimes&ll=27.8991728,-15.411664&z=15&output=embed"></iframe></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><span><b>Viveros El Rosal</b> · Centro de jardinería en Gran Canaria desde 1986</span><span>Instagram @viveroselrosal · Facebook · YouTube</span></div></footer>
+<a class="wa-float" href="#visita">💬 WhatsApp</a>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+ <div class="bg" id="closeBg"></div>
+ <div class="pane" role="dialog" aria-label="Mi pedido">
+  <h3>Mi pedido <button class="x" id="closeCart" type="button" aria-label="Cerrar">×</button></h3>
+  <div id="lines"></div>
+  <div id="checkout">
+   <div class="opts"><label><input type="radio" name="ent" value="r" checked> Recoger en el vivero</label><label><input type="radio" name="ent" value="d"> Entrega a domicilio</label></div>
+   <div class="field" style="margin-top:10px"><label for="dia">Día</label><select id="dia"><option>Mañana</option><option>Pasado mañana</option><option>Este sábado</option></select></div>
+   <div class="field" style="margin-top:10px"><label for="tel">Móvil para avisarle por WhatsApp</label><input id="tel" type="tel" placeholder="600 000 000"></div>
+   <button class="btn" id="send" type="button" style="width:100%;justify-content:center;margin-top:14px">Enviar pedido</button>
+   <p class="demo-note" style="margin-top:8px">Demo: el pedido no se envía.</p>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const U='https://www.viveroselrosal.com/wp-content/uploads/';
+const P=[
+ ['orquideas','Phalaenopsis','La orquídea más agradecida para casa. Varios colores.','2016/03/comprar-orquideas-las-palmas-gran-canaria-02.jpg','Ideal para regalar'],
+ ['orquideas','Cymbidium','Varas largas y flor duradera, para interior luminoso.','2016/03/comprar-orquideas-las-palmas-gran-canaria-03.jpg',''],
+ ['orquideas','Dendrobium','Flores en racimo a lo largo del tallo.','2016/03/comprar-orquideas-las-palmas-gran-canaria-04.jpg',''],
+ ['orquideas','Oncidium','La «orquídea bailarina», de flores pequeñas y vistosas.','2016/03/comprar-orquideas-las-palmas-gran-canaria-05.jpg',''],
+ ['interior','Violeta africana','Floración casi todo el año, perfecta para ventanas.','2016/03/plantas-de-interior-african-violeta-las-palmas-360x240.jpg',''],
+ ['exterior','Pensamientos','Color de temporada para macetas y parterres.','2016/03/plantas-de-exterior-pensamientos-las-palmas-360x240.jpg','Temporada'],
+ ['exterior','Plantas de flor de exterior','Geranios, petunias, kalanchoes, margaritas…','2017/02/plantas-de-flores-de-exterior-las-palmas-360x240.jpg',''],
+ ['frutales','Papayero','Frutal tropical que se da de maravilla en Canarias.','2016/03/arboles-frutales-papayeros-las-palmas-360x240.jpg',''],
+ ['cactus','Echinocactus grusonii','El «asiento de suegra», de producción propia.','2016/03/cactus-las-palmas-01-360x240.jpg','Producción propia'],
+ ['cactus','Cactus variados','Una gran variedad de cactus y suculentas.','2016/03/cactus-canarias-04-360x240.jpg',''],
+ ['bonsais','Bonsái','Para empezar o para coleccionistas.','2016/03/bonsais-las-palmas-gran-canaria-01-360x240.jpg',''],
+ ['deco','Macetas y jardineras','Barro, cerámica y resina, de todos los tamaños.','2016/03/macetas-jardineras-las-palmas-18-360x240.jpg',''],
+ ['deco','Fuentes de jardín','El sonido del agua en su terraza o jardín.','2015/07/fuentes-de-jardin-las-palmas-05-360x240.jpg',''],
+ ['deco','Centros de flores','Para regalar en fechas especiales.','2016/05/centros-de-flores-las-palmas-ingenio-gran-canaria-360x240.jpg',''],
+ ['cuidado','Corteza de pino','Para cubrir superficies, macetas y parterres.','2018/05/corteza-de-pino-jardines-las-palmas.jpg',''],
+ ['cuidado','Extracto de ortigas','Tres en uno para huertos ecológicos.','2018/04/extracto-de-ortigas-las-palmas.jpg','Ecológico']
+];
+const T=[
+ ['Cuidado de orquídeas: riego y trasplante','Sábado 17 de enero · 10:30','Aprenda a mantenerlas en flor año tras año.','2016/03/comprar-orquideas-las-palmas-gran-canaria-06.jpg',12,9],
+ ['Huerto en la terraza','Sábado 24 de enero · 10:30','Semilleros, sustratos y qué plantar en cada época.','2018/04/extracto-de-ortigas-las-palmas.jpg',15,6],
+ ['Composiciones con suculentas','Sábado 31 de enero · 11:00','Monte su propia jardinera y llévesela a casa.','2016/03/cactus-canarias-04.jpg',10,10]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cart={};
+const pg=document.getElementById('prods');
+function render(f){pg.innerHTML=P.map((p,i)=>(f==='all'||p[0]===f)?`<article class="prod"><img src="${U+p[3]}" alt="${esc(p[1])}" loading="lazy"><div>${p[4]?`<span class="tagp">${esc(p[4])}</span>`:''}<b>${esc(p[1])}</b><small>${esc(p[2])}</small><button type="button" data-i="${i}" class="${cart[i]?'added':''}">${cart[i]?'✓ En su pedido':'Añadir al pedido'}</button></div></article>`:'').join('');}
+function setF(f){document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));render(f);}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setF(b.dataset.f);});
+document.getElementById('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;setF(b.dataset.f);document.getElementById('tienda').scrollIntoView({behavior:'smooth'});});
+const cnt=document.getElementById('count');
+function cur(){return document.querySelector('#filters button.on').dataset.f}
+pg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;cart[i]=(cart[i]||0)+1;update();render(cur());});
+const dr=document.getElementById('drawer'),ln=document.getElementById('lines'),co=document.getElementById('checkout');
+function update(){const n=Object.values(cart).reduce((a,b)=>a+b,0);cnt.textContent=n;
+ ln.innerHTML=n?Object.entries(cart).map(([i,q])=>`<div class="line"><img src="${U+P[i][3]}" alt=""><div>${esc(P[i][1])}</div><div class="qty"><button type="button" data-d="${i}" aria-label="Quitar uno">−</button>${q}<button type="button" data-a="${i}" aria-label="Añadir uno">+</button></div></div>`).join(''):'<p class="empty">Todavía no ha añadido nada. Pruebe a añadir una orquídea desde la tienda.</p>';
+ co.style.display=n?'block':'none';}
+ln.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a)cart[b.dataset.a]++;if(b.dataset.d){cart[b.dataset.d]--;if(!cart[b.dataset.d])delete cart[b.dataset.d];}update();render(cur());});
+const open=()=>{dr.classList.add('open');dr.setAttribute('aria-hidden','false');},close=()=>{dr.classList.remove('open');dr.setAttribute('aria-hidden','true');};
+document.getElementById('openCart').onclick=open;document.getElementById('closeCart').onclick=close;document.getElementById('closeBg').onclick=close;
+document.getElementById('send').onclick=()=>{const d=document.querySelector('input[name=ent]:checked').value==='r'?'recoger en el vivero':'entrega a domicilio';co.style.display='none';ln.innerHTML=`<div class="ok"><b>¡Pedido recibido!</b><br>Le escribiremos por WhatsApp para confirmar disponibilidad y total, y le avisaremos cuando esté listo para ${d}.</div>`;for(const k in cart)delete cart[k];cnt.textContent=0;render(cur());};
+document.getElementById('tls').innerHTML=T.map((t,i)=>{const libres=t[4]-t[5];return `<article class="tl"><img src="${U+t[3]}" alt="" loading="lazy"><div><span class="when">${esc(t[1])}</span><b style="font-size:19px">${esc(t[0])}</b><small>${esc(t[2])}</small><div class="bar"><i style="width:${t[5]/t[4]*100}%"></i></div><span class="pl">${libres?libres+' plazas libres de '+t[4]:'Completo · lista de espera abierta'}</span><button type="button" class="btn ${libres?'':'lineg'}" data-t="${i}" style="justify-content:center">${libres?'Reservar plaza':'Apuntarme a la lista'}</button></div></article>`}).join('');
+document.getElementById('tls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.textContent='✓ Le hemos enviado la confirmación por WhatsApp';b.disabled=true;});
+const sl=[...document.querySelectorAll('.hero .slide')],dt=[...document.querySelectorAll('#dots button')];let k=0;
+function go(n){k=n;sl.forEach((s,i)=>s.classList.toggle('on',i===n));dt.forEach((d,i)=>d.classList.toggle('on',i===n));}
+dt.forEach((d,i)=>d.onclick=()=>go(i));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>go((k+1)%sl.length),5500);
+setF('all');update();
+}
+</script>
+</body>
+</html>

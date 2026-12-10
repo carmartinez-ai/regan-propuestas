@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta · Viveros El Rosal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y respetuoso, de tú a tú con una empresa familiar con 40 años de oficio
+   IDEA: el Instagram está vivo y la web se quedó en 2016; la web nueva recoge lo que ya hacen
+   PICTURE: móvil con la tienda y el pedido para recoger o a domicilio
+   COLOUR and TYPE: verde de su marca, verde bosque, rojo del logo; Bricolage Grotesque y Plus Jakarta Sans, trazo sólido
+   LAYOUT: portada a dos columnas, bandas a todo el ancho, maquetas protagonistas */
+:root{--bg:#fbfcf8;--ink:#1d2a22;--soft:#566559;--g:#1c8542;--gd:#146833;--forest:#0d3d20;--r:#b01f16;--mint:#e7f2ea;--card:#fff;--line:#dbe6dd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+.band{padding:clamp(40px,5.5vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}
+.tag{display:inline-block;background:var(--mint);color:var(--gd);font-weight:800;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.lead{font-size:18px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700;background:var(--card)}
+.btn{display:inline-block;background:var(--g);color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:13px 22px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--gd)}
+.btn.ghost{background:transparent;color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+.forest .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.logoimg{height:58px;width:auto;margin-bottom:16px;background:#fff;border-radius:12px;padding:6px 10px}
+.hero{background:linear-gradient(180deg,var(--mint),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+/* móvil */
+.phone{width:min(330px,100%);margin:0 auto;background:#10261a;border-radius:42px;padding:12px;box-shadow:0 30px 60px -20px rgba(13,61,32,.5)}
+.screen{background:#fff;border-radius:32px;overflow:hidden;color:#1d2a22}
+.s-hero{height:150px;background:url(https://www.viveroselrosal.com/wp-content/uploads/2016/02/venta-orquideas-las-palmas-gran-canaria-1920x729.jpg) center/cover;position:relative}
+.s-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(9,40,20,.85))}
+.s-hero b{position:absolute;left:14px;bottom:12px;z-index:1;color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-size:21px;line-height:1.1}
+.s-cats{display:flex;gap:6px;padding:12px 12px 4px;overflow:hidden}
+.s-cats span{flex:none;font-size:11.5px;font-weight:800;border-radius:99px;padding:5px 10px;background:#e7f2ea;color:#146833}
+.s-cats span.on{background:#146833;color:#fff}
+.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px}
+.s-grid div{border:1px solid #e3ece5;border-radius:12px;overflow:hidden;font-size:12px;font-weight:700}
+.s-grid img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.s-grid p{margin:0;padding:6px 8px 2px}
+.s-grid i{display:block;margin:4px 8px 8px;background:#1c8542;color:#fff;font-style:normal;text-align:center;border-radius:8px;padding:4px;font-size:11px}
+.s-cart{margin:6px 12px 14px;background:#0d3d20;color:#fff;border-radius:14px;padding:10px 12px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center}
+.s-cart b{background:#b01f16;border-radius:99px;padding:2px 9px}
+/* hallazgos */
+.found{background:var(--card);border:1.5px dashed var(--r);border-radius:16px;padding:14px 18px;font-weight:800;color:var(--r);margin-top:14px;font-size:15px;letter-spacing:.02em}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-size:42px;font-weight:800;color:var(--g);line-height:1;margin-bottom:10px}
+.big.r{color:var(--r)}
+.card p{font-size:15.5px;color:var(--soft);margin:0}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:24px}
+.vs .card h3{display:flex;gap:10px;align-items:center}
+.vs ul{margin:10px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--g);flex:none}
+.dot.r{background:var(--r)}
+/* web */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.shot{border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:#fff;box-shadow:0 24px 50px -28px rgba(13,61,32,.45)}
+.shot .barb{display:flex;gap:6px;padding:10px 12px;background:#eef3ef}
+.shot .barb i{width:10px;height:10px;border-radius:50%;background:#c9d6cc}
+.shot .barb span{margin-left:10px;font-size:12px;color:var(--soft);background:#fff;border-radius:99px;padding:1px 12px}
+.shot .heroimg{height:190px;background:url(https://www.viveroselrosal.com/wp-content/uploads/2016/03/diseno-decoracion-jardines-las-palmas-gran-canaria-1920x729.jpg) center/cover;position:relative}
+.shot .heroimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,40,20,.85),rgba(9,40,20,.1))}
+.shot .heroimg div{position:absolute;left:20px;top:50%;transform:translateY(-50%);z-index:1;color:#fff;max-width:60%}
+.shot .heroimg b{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;line-height:1.1;display:block}
+.shot .heroimg em{font-style:normal;display:inline-block;margin-top:10px;background:#b01f16;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800}
+.shot .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px}
+.shot .row img{aspect-ratio:1;object-fit:cover;border-radius:10px;width:100%}
+ol.pts{list-style:none;padding:0;margin:0;counter-reset:p}
+ol.pts li{counter-increment:p;position:relative;padding:0 0 18px 52px}
+ol.pts li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center}
+ol.pts b{display:block}
+ol.pts span{color:var(--soft);font-size:15.5px}
+/* talleres y profesionales */
+.forest{background:var(--forest);color:#e5f1e8}
+.forest p{color:#bcd6c4}
+.forest .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.forest .card p{color:#bcd6c4}
+.forest .big{color:#8fd3a5}
+.tlmock{background:#fff;color:#1d2a22;border-radius:22px;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.tlm{border:1px solid #e3ece5;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.tlm small{color:#b01f16;font-weight:800}
+.tlm .bar{height:7px;background:#e7f2ea;border-radius:9px;overflow:hidden}
+.tlm .bar i{display:block;height:100%;background:#1c8542}
+.tlm span{font-size:13px;color:#566559}
+.tlm em{font-style:normal;text-align:center;border-radius:10px;padding:7px;font-weight:800;font-size:13px;background:#1c8542;color:#fff}
+.tlm em.w{background:#fff;color:#1c8542;box-shadow:inset 0 0 0 1.5px #1c8542}
+.note{font-size:13px;color:#8fb59b;margin:10px 0 0}
+/* extras */
+.ex{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px}
+.ex .k{font-size:13px;font-weight:800;color:var(--r);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.ex ul{margin:12px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.wa{background:#eef7ee;color:#1d3a22;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;margin-top:14px;max-width:360px}
+.wa .b{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.wa .b span{background:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;color:#1f7a3a}
+.cta{text-align:center}
+.cta p{margin-left:auto;margin-right:auto}
+.ways{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ways span{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:700}
+footer{padding:28px max(5vw,16px);text-align:center;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--g);font-weight:800}
+@media(max-width:860px){.hero .wrap,.split,.vs{grid-template-columns:1fr}.tlmock{grid-template-columns:1fr}}
+@media(max-width:640px){.grid3,.grid2{grid-template-columns:1fr}.shot .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.phone{animation:up .8s ease-out both}@keyframes up{from{opacity:0;transform:translateY(24px)}}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <img class="logoimg" src="https://www.viveroselrosal.com/wp-content/uploads/2016/02/viveros-el-rosal.png" alt="Viveros El Rosal">
+   <span class="tag" style="display:table">Propuesta para Viveros El Rosal · Montaña Los Vélez, Agüimes</span>
+   <h1>Su Instagram está vivo. Su web se quedó en 2016</h1>
+   <p class="lead">Una web nueva con la imagen de siempre, con tienda para pedir desde casa y recoger en el vivero o recibirlo a domicilio, y con inscripción a sus talleres. Por detrás, avisos de WhatsApp y un área para floristerías y profesionales.</p>
+   <div class="chips"><span>Web nueva</span><span>Pedidos online</span><span>Recogida o domicilio</span><span>Talleres con reserva</span><span>Área profesional</span><span>WhatsApp automático</span><span>Reseñas en caja</span></div>
+   <div class="links"><a class="btn" href="demo/index.html">Ver la demo de su web</a><a class="btn ghost" href="demo/index.html#tienda">Probar la tienda</a></div>
+  </div>
+  <div class="phone" aria-label="Maqueta de la tienda en el móvil">
+   <div class="screen">
+    <div class="s-hero"><b>Su rincón verde,<br>ahora también online</b></div>
+    <div class="s-cats"><span class="on">Orquídeas</span><span>Interior</span><span>Frutales</span><span>Cactus</span></div>
+    <div class="s-grid">
+     <div><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/comprar-orquideas-las-palmas-gran-canaria-02.jpg" alt=""><p>Phalaenopsis</p><i>Añadir al pedido</i></div>
+     <div><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/comprar-orquideas-las-palmas-gran-canaria-03.jpg" alt=""><p>Cymbidium</p><i>Añadir al pedido</i></div>
+     <div><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/comprar-orquideas-las-palmas-gran-canaria-04.jpg" alt=""><p>Dendrobium</p><i>Añadir al pedido</i></div>
+     <div><img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/comprar-orquideas-las-palmas-gran-canaria-05.jpg" alt=""><p>Oncidium</p><i>Añadir al pedido</i></div>
+    </div>
+    <div class="s-cart">Mi pedido · recoger en el vivero <b>3</b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Lo que hemos visto al buscarles</h2>
+  <p>Tienen lo más difícil: más de 40 años de oficio, 20.000 m² de vivero, clientes de toda la isla y unas redes que trabajan muy bien. Lo que no acompaña es la web, que es lo primero que aparece al buscarles en Google.</p>
+  <div class="found">viveroselrosal.com — «Copyright 2016 Viveros El Rosal»</div>
+  <div class="vs">
+   <div class="card"><h3><i class="dot"></i>Instagram, hoy</h3><p>Más de 9.000 seguidores, publicaciones casi a diario, talleres, novedades de Navidad y apertura los domingos de diciembre.</p></div>
+   <div class="card"><h3><i class="dot r"></i>La web, hoy</h3><p>Las últimas noticias del blog son de 2018, la página de fotos remite a «fotos actualizadas de 2020» en Facebook y el horario dice «Domingo: cerrado».</p></div>
+  </div>
+  <div class="grid3">
+   <div class="card"><div class="big r">2019</div><p>Es el año de la versión de WordPress con la que funciona la web (5.2), sin actualizar desde entonces. Además del aspecto, eso supone un riesgo de seguridad y fallos de carga: al intentar abrirla desde fuera, a veces no responde.</p></div>
+   <div class="card"><div class="big r">3</div><p>Iconos de la ventana de «Llamar / Correo» que su web carga desde la página de un restaurante, no desde su propio servidor. Si esa página cambia o cae, esos iconos desaparecen de la suya.</p></div>
+   <div class="card"><div class="big">0</div><p>Formas de pedir online. Ofrecen entrega a domicilio, pero el pedido se hace por teléfono, correo o en el vivero, y solo en horario de apertura.</p></div>
+  </div>
+  <div class="grid2">
+   <div class="card"><div class="big">4,1</div><p>La nota de su ficha de Google, con 523 opiniones. Es una base muy buena, pero subir unas décimas cambia mucho cuánta gente elige ir. Su web tampoco muestra ninguna de esas opiniones.</p></div>
+   <div class="card"><div class="big">0</div><p>Sitios donde apuntarse a sus talleres desde la web. Hoy se anuncian en Instagram y la inscripción va por mensajes o llamadas, con plazas difíciles de controlar.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--mint)">
+ <div class="wrap">
+  <h2>Su web nueva: el vivero entero, en el móvil</h2>
+  <p>Moderna, rápida y con su imagen de siempre: el verde, el rojo de su logo y las fotos de sus propias plantas. Y que se actualice casi sola con lo que ya publican en Instagram.</p>
+  <div class="split">
+   <div class="shot" aria-label="Maqueta de la web en el ordenador">
+    <div class="barb"><i></i><i></i><i></i><span>viveroselrosal.com</span></div>
+    <div class="heroimg"><div><b>Todo para su casa y su jardín</b><em>Hacer un pedido</em></div></div>
+    <div class="row">
+     <img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/comprar-orquideas-las-palmas-gran-canaria-07-360x240.jpg" alt="">
+     <img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/arboles-frutales-papayeros-las-palmas-360x240.jpg" alt="">
+     <img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/cactus-las-palmas-01-360x240.jpg" alt="">
+     <img src="https://www.viveroselrosal.com/wp-content/uploads/2016/03/macetas-jardineras-las-palmas-18-360x240.jpg" alt="">
+    </div>
+   </div>
+   <ol class="pts">
+    <li><b>Tienda con recogida o domicilio</b><span>El cliente elige orquídeas, frutales o macetas desde el sofá, decide si lo recoge o se lo llevan, y ustedes confirman disponibilidad por WhatsApp.</span></li>
+    <li><b>Talleres con plazas y lista de espera</b><span>Cada taller con su fecha, plazas libres y reserva en un toque.</span></li>
+    <li><b>Horarios siempre al día</b><span>Domingos de diciembre, festivos y cambios de temporada, igual en la web, en Google y en Instagram.</span></li>
+    <li><b>Instagram dentro de la web</b><span>Lo que publican aparece solo en la galería, sin tener que actualizar nada.</span></li>
+    <li><b>Bien posicionada en Google</b><span>Para «vivero Gran Canaria», «comprar orquídeas Las Palmas», «árboles frutales Canarias» y similares.</span></li>
+   </ol>
+  </div>
+  <div class="links"><a class="btn" href="demo/index.html">Abrir la demo completa de la web</a></div>
+ </div>
+</section>
+
+<section class="band forest">
+ <div class="wrap">
+  <h2>Talleres y profesionales, cada uno en su sitio</h2>
+  <p>Dos cosas que ya hacen y que hoy dependen del teléfono y de los mensajes: los talleres en el vivero y los precios especiales para floristerías y profesionales de la jardinería.</p>
+  <div class="tlmock">
+   <div class="tlm"><small>Sáb 17 ene · 10:30</small><b>Cuidado de orquídeas</b><div class="bar"><i style="width:75%"></i></div><span>3 plazas libres de 12</span><em>Reservar plaza</em></div>
+   <div class="tlm"><small>Sáb 24 ene · 10:30</small><b>Huerto en la terraza</b><div class="bar"><i style="width:40%"></i></div><span>9 plazas libres de 15</span><em>Reservar plaza</em></div>
+   <div class="tlm"><small>Sáb 31 ene · 11:00</small><b>Composiciones con suculentas</b><div class="bar"><i style="width:100%"></i></div><span>Completo · lista de espera</span><em class="w">Apuntarme a la lista</em></div>
+  </div>
+  <p class="note">Talleres y fechas de ejemplo.</p>
+  <div class="grid3">
+   <div class="card"><h3>Inscripción online</h3><p>La gente se apunta sola desde la web o desde el enlace de Instagram, y ustedes ven la lista de asistentes al momento.</p></div>
+   <div class="card"><h3>Área profesional</h3><p>Floristerías y jardineros entran con su usuario, ven sus tarifas especiales y repiten pedidos habituales sin llamar.</p></div>
+   <div class="card"><h3>Pedidos ordenados</h3><p>Todos los pedidos, de particulares y profesionales, en un mismo panel: pendientes, preparados, entregados.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Y por detrás, lo que les quita trabajo</h2>
+  <p>Con el vivero abierto doce horas al día y el equipo entre plantas, cada llamada y cada mensaje cuenta. Esto es lo que podríamos implantar, por fases.</p>
+  <div class="grid2">
+   <div class="ex"><div class="k">WhatsApp</div><h3>Avisos automáticos</h3><p>El cliente recibe un mensaje cuando su pedido está listo para recoger o sale hacia su casa, y un recordatorio el día antes de su taller. Si alguien cancela, la plaza se ofrece sola a la lista de espera.</p>
+    <div class="wa">Viveros El Rosal · Hola, Carmen. Su pedido (2 orquídeas Phalaenopsis y una maceta) ya está preparado. Puede recogerlo hoy hasta las 20:00.<div class="b"><span>Voy hoy</span><span>Mejor mañana</span></div></div></div>
+   <div class="ex"><div class="k">Caja</div><h3>Display de reseñas QR/NFC</h3><p>Una placa con su imagen junto a la caja para que el cliente contento deje su opinión en Google en segundos, al pagar. Es la forma más directa de subir ese 4,1. Y ponemos su ficha de Google al día: web, horarios especiales y fotos.</p><ul><li>El cliente acerca el móvil y escribe su reseña</li><li>Sin aplicaciones ni registros</li></ul></div>
+   <div class="ex"><div class="k">Teléfono</div><h3>Asistente que coge las llamadas</h3><p>Atiende el 928 781 461 cuando el equipo está ocupado: horarios, cómo llegar, si hay un tipo de planta, estado de un pedido o plazas de un taller. Lo que no sepa, lo deja anotado.</p><ul><li>En español, a cualquier hora</li><li>Mantienen su número de siempre</li></ul></div>
+   <div class="ex"><div class="k">Clientes</div><h3>Club del jardín</h3><p>Una ficha de cada cliente con lo que compra y una tarjeta de fidelización: puntos por compra y avisos de temporada, como la llegada de la flor de Pascua o el mejor momento para plantar frutales.</p><ul><li>Mensajes a quien hace tiempo que no viene</li><li>Tarjetas regalo para Navidad y Día de la Madre</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--mint)">
+ <div class="wrap cta">
+  <h2>Cómo trabajamos</h2>
+  <p>Empezamos con una auditoría gratuita de su presencia online y de cómo gestionan hoy pedidos, talleres y llamadas. A partir de ahí les proponemos solo lo que tenga sentido para Viveros El Rosal, por fases y sin tocar lo que ya les funciona, como su Instagram.</p>
+  <h3 style="margin-top:28px">¿Lo vemos en el vivero?</h3>
+  <p>Podemos pasar por Montaña Los Vélez en una hora tranquila, de lunes a viernes de 10:00 a 13:00 o de 16:00 a 19:00. También por videollamada o WhatsApp.</p>
+  <div class="ways"><span>Reunión en el vivero</span><span>Videollamada</span><span>WhatsApp · 614 26 25 45</span></div>
+ </div>
+</section>
+
+<footer>Regan Consulting · Soluciones digitales para negocios de Canarias · <a href="https://reganconsulting.es">reganconsulting.es</a></footer>
+</body>
+</html>
