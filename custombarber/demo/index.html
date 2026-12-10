@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Barber Studio · Private barber studio en Carrizal</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: seguro, de barrio pero premium; frases cortas, como habla un barbero.
+   IDEA: la web es el propio estudio: suelo de mármol oscuro, luz blanca de LED, el rojo del poste.
+   PICTURE: la foto real del local a toda anchura, con la reserva al alcance del pulgar.
+   COLOUR and TYPE: negro #0b0b0c, gris mármol, blanco, rojo #e0242c del logo; Oswald en mayúsculas sólidas + Inter.
+   LAYOUT: portada a pantalla completa con reserva rápida, servicios, reserva, housecall, galería, mapa. */
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#141416;--bg3:#1d1d20;--ink:#f3f3f1;--mut:#a7a7ab;--line:#2a2a2e;--red:#e0242c;--red2:#ff4a51}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);text-transform:uppercase;letter-spacing:.01em}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red2)}.btn:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn.ghost{background:transparent;border:1.5px solid #fff3;color:var(--ink)}.btn.ghost:hover{border-color:#fff}
+.lead{color:var(--mut);font-size:17px;max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:#0b0b0ce6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.nav img{width:46px;height:46px;border-radius:50%}
+.nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav .links a{text-decoration:none;color:var(--mut)}.nav .links a:hover{color:#fff}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:820px){.nav .links{display:none}.nav .btn{margin-left:auto}}
+</style>
+<nav class="nav"><div class="wrap">
+  <img src="img/logo.webp" alt="Custom Barber Studio">
+  <div class="links"><a href="#servicios">Servicios</a><a href="#reserva">Reservar</a><a href="#housecall">Housecall VIP</a><a href="#galeria">Trabajos</a><a href="#ubicacion">Dónde estamos</a></div>
+  <a class="btn" href="#reserva">Reservar cita</a>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(92vh,820px);display:grid;grid-template-rows:1fr auto;background:#000;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:-2;filter:saturate(1.05) contrast(1.05);animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 85% 30%,#0000 35%,#000a 75%),linear-gradient(90deg,#000d 0%,#0008 38%,#0000 65%),linear-gradient(0deg,#0b0b0c 0%,#0000 30%)}
+.hero .in{max-width:1240px;margin:0 auto;width:100%;padding:clamp(36px,6vw,88px) max(5vw,16px) 28px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .badge{width:clamp(76px,8vw,104px);height:auto;border-radius:50%;box-shadow:0 0 0 1px #ffffff22,0 20px 50px #000c;margin-bottom:16px}
+.hero .over{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:#ddd;margin-bottom:14px}
+.hero .over::before{content:"";width:34px;height:2px;background:var(--red)}
+.hero h1{font-size:clamp(44px,6.4vw,84px);text-transform:uppercase;line-height:.95;letter-spacing:.01em;text-shadow:0 6px 30px #0009}
+.hero h1 span{display:block;color:var(--red)}
+.hero p{font-size:clamp(17px,1.5vw,19px);max-width:44ch;color:#e6e6e6;margin:20px 0 26px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.glass{justify-self:end;width:min(360px,100%);background:#0b0b0c99;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid #ffffff1f;border-radius:22px;padding:22px;display:grid;gap:14px;box-shadow:0 30px 60px -20px #000}
+.glass .r{display:flex;align-items:center;gap:12px}
+.glass .r b{font:600 40px/1 Oswald,sans-serif}
+.glass .r i{font-style:normal;color:#ffc93c;letter-spacing:2px;display:block}
+.glass .r small{color:#bbb;font-size:14px}
+.glass hr{border:0;border-top:1px solid #ffffff1a;margin:0}
+.glass h3{font-size:17px;text-transform:uppercase;letter-spacing:.02em;color:#ddd}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots a{min-height:42px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;border:1.5px solid #ffffff2e;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.slots a:hover{border-color:var(--red);background:#e0242c22}
+.facts{border-top:1px solid #ffffff1a;background:#0b0b0cb3;backdrop-filter:blur(8px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px max(5vw,16px);max-width:1240px;gap:12px}
+.facts div{display:flex;gap:10px;align-items:center;font-size:15px;color:#ddd}
+.facts b{font:600 18px Oswald,sans-serif;color:#fff;text-transform:uppercase;white-space:nowrap}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.glass{justify-self:start}.facts .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+  <img src="img/local.webp" alt="Interior de Custom Barber Studio en Carrizal">
+  <div class="in">
+    <div>
+      <img class="badge" src="img/logo.webp" alt="Custom Barber Studio">
+      <div class="over">Carrizal · Gran Canaria · Desde 2026</div>
+      <h1>Private barber<span>studio</span></h1>
+      <p>Un estudio privado, un barbero y tu cita a la hora exacta. Corte, barba y detalle, sin esperas ni prisas.</p>
+      <div class="row"><a class="btn" href="#reserva">Reservar cita</a><a class="btn ghost" href="#housecall">Housecall VIP</a></div>
+    </div>
+    <aside class="glass" aria-label="Valoración y próximos huecos">
+      <div class="r"><b>5,0</b><div><i>★★★★★</i><small>207 valoraciones de clientes</small></div></div>
+      <hr>
+      <h3>Próximos huecos</h3>
+      <div class="slots" id="heroSlots"></div>
+    </aside>
+  </div>
+  <div class="facts"><div class="wrap">
+    <div><b>1 barbero</b> atención solo para ti</div>
+    <div><b>Housecall VIP</b> el estudio va a tu casa</div>
+    <div><b>Reserva 24 h</b> confirmación por WhatsApp</div>
+  </div></div>
+</header>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:34px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+.card .b{padding:16px 18px 18px;display:grid;gap:6px;flex:1}
+.card h3{font-size:22px;text-transform:uppercase}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;color:var(--mut);font-size:15px}
+.card .meta b{color:#fff;font:600 22px Oswald,sans-serif;white-space:nowrap}
+.card button{margin-top:8px;justify-self:start;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #fff3;background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.card button:hover{border-color:var(--red);color:var(--red2)}
+</style>
+<section class="band" id="servicios"><div class="wrap">
+  <h2>Servicios</h2>
+  <p class="lead">Elige el servicio y reserva en menos de un minuto.</p>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<style>
+#reserva{background:var(--bg2);border-block:1px solid var(--line)}
+.bk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:30px}
+@media(max-width:860px){.bk{grid-template-columns:1fr}}
+.step{margin-bottom:16px}.step>span{display:block;font-size:14px;color:var(--mut);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg3);color:#fff;font:500 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--red);background:#e0242c22}
+.chip:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.day{display:grid;line-height:1.15;padding:8px 12px;min-width:62px;text-align:center}.day small{font-size:12px;color:var(--mut)}
+.sum{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:14px;align-content:start}
+.sum h3{font-size:24px;text-transform:uppercase}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:15px}.sum dt{color:var(--mut)}.sum dd{margin:0;text-align:right}
+.sum input{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg3);color:#fff;padding:0 14px;font:16px Inter,sans-serif}
+.ok{display:none;background:#0f2a17;border:1px solid #1f6b37;border-radius:14px;padding:14px;font-size:15px}
+.wa{display:flex;gap:10px;align-items:flex-start}.wa b{display:block}
+</style>
+<section class="band" id="reserva"><div class="wrap">
+  <h2>Reserva tu cita</h2>
+  <p class="lead">Sin descargar ninguna app. Eliges, confirmas y te llega el aviso por WhatsApp.</p>
+  <div class="bk">
+    <div>
+      <div class="step"><span>1 · Servicio</span><div class="chips" id="bSvc"></div></div>
+      <div class="step"><span>2 · Día</span><div class="chips" id="bDay"></div></div>
+      <div class="step"><span>3 · Hora</span><div class="chips" id="bHour"></div></div>
+    </div>
+    <form class="sum" id="bForm">
+      <h3>Tu cita</h3>
+      <dl><dt>Servicio</dt><dd id="sS">—</dd><dt>Día</dt><dd id="sD">—</dd><dt>Hora</dt><dd id="sH">—</dd><dt>Duración</dt><dd id="sT">—</dd><dt>Precio</dt><dd id="sP">—</dd></dl>
+      <input id="bName" placeholder="Tu nombre" autocomplete="name" required>
+      <input id="bTel" placeholder="Tu móvil (WhatsApp)" inputmode="tel" autocomplete="tel" required>
+      <button class="btn" type="submit">Confirmar cita</button>
+      <div class="ok" id="bOk"></div>
+    </form>
+  </div>
+  <p style="font-size:13px;color:var(--mut);margin:18px 0 0">Demostración: los huecos ocupados son de ejemplo.</p>
+</div></section>
+
+<style>
+.hc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hc{grid-template-columns:1fr}}
+.hc img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.hc ul{padding:0;margin:20px 0 26px;list-style:none;display:grid;gap:10px}
+.hc li{padding-left:28px;position:relative}.hc li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:2px;background:var(--red)}
+.hc form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hc input,.hc select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:#fff;padding:0 14px;font:16px Inter,sans-serif;width:100%}
+.hc form .full{grid-column:1/-1}
+@media(max-width:480px){.hc form{grid-template-columns:1fr}}
+</style>
+<section class="band" id="housecall"><div class="wrap hc">
+  <img src="img/g2.webp" alt="Corte realizado por Custom Barber Studio">
+  <div>
+    <h2>Housecall VIP</h2>
+    <p class="lead">El estudio va a ti: en casa, en el hotel o antes de un evento. Hoy se pide por mensaje; aquí se solicita en un formulario y queda registrado.</p>
+    <ul><li>Para eventos, sesiones de fotos o clientes con poco tiempo</li><li>Corte, barba y detalle con el mismo acabado que en el estudio</li><li>Se confirma por WhatsApp con hora y dirección</li></ul>
+    <form id="hcF">
+      <input placeholder="Nombre" required><input placeholder="Móvil" inputmode="tel" required>
+      <select class="full" aria-label="Servicio"><option>Corte</option><option>Corte + Barba</option><option>Barba</option><option>Para un evento (varias personas)</option></select>
+      <input class="full" placeholder="Zona o municipio" required>
+      <button class="btn full" type="submit">Solicitar Housecall</button>
+      <div class="ok full" id="hcOk">Solicitud recibida. Te escribimos por WhatsApp para cerrar hora y dirección.</div>
+    </form>
+  </div>
+</div></section>
+
+<style>
+#galeria{background:var(--bg2);border-block:1px solid var(--line)}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:8px;scrollbar-width:thin}
+.gal img{flex:none;width:min(300px,72vw);aspect-ratio:4/5;object-fit:cover;border-radius:16px;scroll-snap-align:start}
+.gh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arr{display:flex;gap:8px}.arr button{width:46px;height:46px;border-radius:50%;border:1.5px solid #fff3;background:none;color:#fff;font-size:20px;cursor:pointer}
+</style>
+<section class="band" id="galeria"><div class="wrap">
+  <div class="gh"><div><h2>Trabajos</h2><p class="lead">Fades, texturizados y barbas del estudio, sincronizados con Instagram.</p></div>
+  <div class="arr"><button id="gP" aria-label="Anterior">←</button><button id="gN" aria-label="Siguiente">→</button></div></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<style>
+.loc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+.map{position:relative;display:block;min-height:340px;border-radius:20px;overflow:hidden;background:#1a1a1d;text-decoration:none;border:1px solid var(--line)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.15)}
+.map .go{position:absolute;left:16px;bottom:16px}
+.info{display:grid;gap:18px;align-content:start}
+.info h3{font-size:20px;text-transform:uppercase;color:var(--mut)}
+.info p{margin:4px 0 0;font-size:17px}
+</style>
+<section class="band" id="ubicacion"><div class="wrap">
+  <h2>Dónde estamos</h2>
+  <div class="loc" style="margin-top:28px">
+    <div class="map"><iframe loading="lazy" title="Mapa de Custom Barber Studio" src="https://maps.google.com/maps?q=Calle%20Juan%20de%20Bethencourt%2032%2C%2035240%20Carrizal%2C%20Ingenio%2C%20Las%20Palmas&z=17&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="btn go" href="https://www.google.com/maps/dir/?api=1&destination=Calle+Juan+de+Bethencourt+32%2C+35240+Carrizal%2C+Ingenio" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <div class="info">
+      <div><h3>Dirección</h3><p>C/ Juan de Bethencourt, 32 · Local 3A<br>35240 Carrizal, Ingenio</p></div>
+      <div><h3>Horario</h3><p>9:30 – 13:00 y 15:00 – 21:00</p></div>
+      <div><h3>Reservas</h3><p>Online las 24 horas, aquí mismo.</p></div>
+      <div><a class="btn" href="#reserva">Reservar cita</a></div>
+    </div>
+  </div>
+  
+</div></section>
+
+<style>
+.foot{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.foot img{width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-right:10px}
+</style>
+<footer class="foot"><div class="wrap">
+  <span><img src="img/logo.webp" alt="">Custom Barber Studio · Carrizal, Gran Canaria</span>
+  <span>Demo preparada por Regan Consulting · Fotos y datos públicos de Custom Barber Studio</span>
+  <a href="https://www.instagram.com/custombarberr/" target="_blank" rel="noopener">Instagram @custombarberr</a>
+</div></footer>
+
+
+<script>
+{
+const S=[
+ {id:'corte',n:'Corte',d:'A partir de 12 años. Fade, clásico o texturizado.',t:40,p:'14,00€',img:'corte'},
+ {id:'cb',n:'Corte + Barba',d:'El servicio completo: corte y perfilado de barba.',t:40,p:'20,00€',img:'cortebarba'},
+ {id:'barba',n:'Barba',d:'Arreglo y perfilado con navaja.',t:10,p:'6,00€',img:'barba'},
+ {id:'cejas',n:'Cejas',d:'Limpieza y diseño de cejas.',t:5,p:'5,00€',img:'cejas'},
+ {id:'rec',n:'Recortes barba/cabeza',d:'Repaso entre cortes para mantener la línea.',t:30,p:'10,00€',img:'recorte'}
+];
+const $=id=>document.getElementById(id);
+$('svc').innerHTML=S.map(s=>`<article class="card"><img src="img/${s.img}.webp" alt="${s.n}" loading="lazy"><div class="b"><h3>${s.n}</h3><p style="margin:0;color:var(--mut);font-size:15px">${s.d}</p><div class="meta"><span>${s.t} min</span><b>${s.p}</b></div><button data-s="${s.id}">Reservar</button></div></article>`).join('');
+const G=['g1','g3','cortebarba','g5','g7','recorte','corte','barba'];
+$('gal').innerHTML=G.map(g=>`<img src="img/${g}.webp" alt="Trabajo de Custom Barber Studio" loading="lazy">`).join('');
+const step=d=>$('gal').scrollBy({left:d*($('gal').firstElementChild.offsetWidth+12),behavior:'smooth'});
+$('gP').onclick=()=>step(-1);$('gN').onclick=()=>step(1);
+$('gal').tabIndex=0;$('gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const st={s:null,d:null,h:null};
+const DN=['dom','lun','mar','mié','jue','vie','sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const days=[];{const t=new Date();for(let i=0;days.length<7;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);if(d.getDay()!==0)days.push(d)}}
+const hrs=[];for(const [a,b] of [[570,780],[900,1260]])for(let m=a;m+40<=b;m+=40)hrs.push(m);
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const busy=(di,m)=>((di*7+m/40)%5)<2;
+function render(){
+ $('bSvc').innerHTML=S.map(s=>`<button type="button" class="chip" data-s="${s.id}" aria-pressed="${st.s===s.id}">${s.n}</button>`).join('');
+ $('bDay').innerHTML=days.map((d,i)=>`<button type="button" class="chip day" data-d="${i}" aria-pressed="${st.d===i}"><small>${DN[d.getDay()]}</small>${d.getDate()} ${MN[d.getMonth()]}</button>`).join('');
+ $('bHour').innerHTML=st.d===null?'<span style="color:var(--mut);font-size:15px">Elige primero un día</span>':hrs.map(m=>`<button type="button" class="chip" data-h="${m}" aria-pressed="${st.h===m}" ${busy(st.d,m)?'disabled':''}>${fmt(m)}</button>`).join('');
+ const s=S.find(x=>x.id===st.s);
+ $('sS').textContent=s?s.n:'—';$('sT').textContent=s?s.t+' min':'—';$('sP').textContent=s?s.p:'—';
+ $('sD').textContent=st.d!==null?`${DN[days[st.d].getDay()]} ${days[st.d].getDate()} ${MN[days[st.d].getMonth()]}`:'—';
+ $('sH').textContent=st.h!==null?fmt(st.h):'—';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.s){st.s=b.dataset.s;render();if(b.closest('#svc'))$('reserva').scrollIntoView()}
+ else if(b.dataset.d){st.d=+b.dataset.d;st.h=null;render()}
+ else if(b.dataset.h){st.h=+b.dataset.h;render()}});
+$('bForm').addEventListener('submit',e=>{e.preventDefault();const ok=$('bOk');
+ if(!st.s||st.d===null||st.h===null){ok.style.display='block';ok.style.background='#2a1414';ok.style.borderColor='#6b1f1f';ok.textContent='Elige servicio, día y hora para confirmar.';return}
+ const name=$('bName').value.trim().split(' ')[0];ok.style.cssText='display:block';
+ ok.innerHTML='<div class="wa"><span style="font-size:22px">✓</span><div><b></b><span></span></div></div>';
+ ok.querySelector('b').textContent=`¡Cita confirmada, ${name}!`;
+ ok.querySelector('span').textContent=` ${$('sS').textContent}, ${$('sD').textContent} a las ${$('sH').textContent}. Te llega ahora la confirmación por WhatsApp y un recordatorio el día antes.`;});
+$('hcF').addEventListener('submit',e=>{e.preventDefault();$('hcOk').style.display='block'});
+render();
+const hs=[];for(let di=0;di<days.length&&hs.length<4;di++)for(const m of hrs){if(hs.length>=4)break;if(di===0&&m<=new Date().getHours()*60+new Date().getMinutes())continue;if(!busy(di,m))hs.push([di,m])}
+$('heroSlots').innerHTML=hs.map(([di,m])=>`<a href="#reserva" data-hd="${di}" data-hm="${m}">${di===0?'Hoy':DN[days[di].getDay()]} ${fmt(m)}</a>`).join('');
+$('heroSlots').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;st.d=+a.dataset.hd;st.h=+a.dataset.hm;if(!st.s)st.s='corte';render()});
+}
+</script>
+</body>
+</html>
