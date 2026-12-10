@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta · The Garrison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--bg2:#151517;--line:#2c2c30;--mut:#b4b4b8;--acc:#c9a76a;--acc2:#dcbd83;--on:#111;--hf:'Alfa Slab One',Georgia,serif}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:#f3f3f1;font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,5.5vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--hf);font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .5em}h1{font-size:clamp(32px,4.6vw,54px);text-transform:none}h2{font-size:clamp(28px,3.6vw,42px);text-transform:none}h3{font-size:19px;text-transform:none}
+p{margin:0 0 1em;max-width:66ch}.lead{font-size:18px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--acc);color:var(--on);font-weight:700;border-radius:99px;padding:0 22px;text-decoration:none}.btn:hover{background:var(--acc2)}
+.btn.ghost{background:transparent;border:2px solid #fff4;color:#fff}.light .btn.ghost{color:#111;border-color:#1114}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.tag{display:inline-flex;align-items:center;gap:10px;color:#ddd;font-weight:600;font-size:14px;margin-bottom:18px}.tag::before{content:"";width:30px;height:2px;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;background:var(--bg2)}
+.phase{display:inline-block;background:var(--acc);color:var(--on);font-weight:700;border-radius:99px;padding:5px 14px;font-size:13px;letter-spacing:.06em;margin-bottom:16px}
+.light{background:#f3f3f1;color:#111}.light p,.light .lead{color:#444}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px}.card p{font-size:15.5px;color:var(--mut);margin:0}.light .card{background:#fff;border-color:#ddd}.light .card p{color:#444}
+.grid2,.grid3{display:grid;gap:16px;margin-top:28px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.hero{position:relative;background:#000;isolation:isolate;overflow:hidden}.hero>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000e 10%,#0008 60%,#0000),linear-gradient(0deg,var(--bg),#0000 40%)}
+.hero .split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}@media(max-width:860px){.hero .split{grid-template-columns:1fr}}
+.logo{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin-bottom:20px;box-shadow:0 0 0 1px #fff2,0 16px 40px #000}
+.phone{width:min(320px,100%);margin:0 auto;background:#1a1a1c;border-radius:44px;padding:11px;box-shadow:0 0 0 1px #ffffff1a,0 40px 80px -20px #000;animation:up .8s ease-out both}@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.screen{background:#0b0b0c;border-radius:34px;overflow:hidden}.s-hero{height:250px;position:relative;background:#000}.s-hero img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.s-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0c 5%,#0000 60%)}.s-hero div{position:absolute;left:16px;right:16px;bottom:12px;z-index:1;font:400 26px/1 var(--hf);text-transform:none}
+.s-body{padding:12px 14px 16px;display:grid;gap:10px}.s-body .btn{justify-content:center;min-height:42px;font-size:14px}.s-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.s-mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}.vs div{border-radius:20px;padding:24px}.vs .a{background:var(--acc);color:var(--on)}.vs .b{background:var(--bg2);border:1px solid var(--line)}
+.vs b{display:block;font:700 clamp(44px,6.5vw,72px)/1 var(--hf)}.vs small{font-size:15px}.vs .b small{color:var(--mut)}@media(max-width:700px){.vs{grid-template-columns:1fr}}
+.big{font:700 34px/1 var(--hf);color:var(--acc2);margin-bottom:12px}
+.shot{border-radius:22px;overflow:hidden;border:1px solid #ddd;background:#0b0b0c}.shot .bar{display:flex;gap:6px;padding:10px 14px;background:#e7e7e4;font-size:12.5px;color:#555;align-items:center}.shot .bar i{width:10px;height:10px;border-radius:50%;background:#c9c9c5}.shot .bar span{margin-left:8px;background:#fff;border-radius:99px;padding:2px 12px}.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+ol.pts{list-style:none;padding:0;margin:0;counter-reset:p}ol.pts li{counter-increment:p;position:relative;padding:0 0 18px 52px}ol.pts li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#111;color:#fff;font:700 17px var(--hf);display:grid;place-items:center}ol.pts b{display:block;font-size:17px}ol.pts span{color:#444;font-size:15.5px}
+.gads{background:#fff;color:#202124;border-radius:16px;padding:18px 20px;font-family:Arial,Inter,sans-serif}.gads .q{border:1px solid #dfe1e5;border-radius:24px;padding:10px 16px;font-size:15px;margin-bottom:16px}.gads small{font-size:12.5px}.gads .t{color:#1a0dab;font-size:19px;line-height:1.3;margin:2px 0 4px}.gads .d{font-size:14px;color:#4d5156;margin:0}
+.gprof{background:#fff;color:#202124;border-radius:16px;overflow:hidden;font-family:Arial,Inter,sans-serif;margin-top:14px}.gprof img{width:100%;height:120px;object-fit:cover;display:block}.gprof div{padding:14px 18px}.gprof b{font-size:18px;display:block}.gprof .st{color:#70757a;font-size:14px}.gprof .st i{font-style:normal;color:#fbbc04}
+.gprof .bt{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.gprof .bt span{border:1px solid #dadce0;border-radius:99px;padding:6px 12px;font-size:13px;color:#1a73e8;font-weight:600}.gprof .bt .new{background:#e8f0fe;border-color:#1a73e8}
+.placa-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}@media(max-width:860px){.placa-wrap{grid-template-columns:1fr}}
+.placa{width:min(280px,100%);margin:0 auto;aspect-ratio:3/4;background:#0b0b0c;color:#fff;border:2px solid var(--acc);border-radius:26px;padding:26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.placa img{width:78px;height:78px;border-radius:50%;object-fit:cover}.placa b{font:400 21px/1.1 var(--hf);text-transform:none}
+.qr{width:124px;height:124px;border-radius:14px;background:#fff;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:10px}.qr i{background:#0b0b0c;border-radius:2px}.qr i.o{background:transparent}.placa small{color:#bbb;font-size:13px}.placa .nfc{font-size:12px;font-weight:700;color:var(--acc2)}
+.f2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin:24px 0}.f2 div{background:#fff;border:1px solid #ddd;border-radius:18px;padding:20px}.f2 b{display:block;font:400 18px var(--hf);text-transform:none;margin-bottom:6px}.f2 span{font-size:15px;color:#444}
+.wa{background:#e7f6ea;color:#1d3a22;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:14.5px;max-width:440px;margin-top:8px}.wa .b{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.wa .b span{background:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;color:#1f7a3a}
+.note{font-size:14.5px;color:#444;background:#fff;border-radius:16px;padding:14px 18px;border:1.5px dashed var(--acc);max-width:none}
+.cta{text-align:center}.cta p{margin-left:auto;margin-right:auto}.ways{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}.ways span{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:600}
+footer{padding:28px max(5vw,16px);text-align:center;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}footer a{color:var(--acc2);font-weight:700}
+</style>
+</head>
+<body>
+<section class="band hero"><img class="bg" src="demo/img/ga-i3.webp" alt=""><div class="wrap split"><div>
+ <img class="logo" src="demo/img/ga-logo.webp" alt="The Garrison"><span class="tag">Propuesta para The Garrison · Telde</span>
+ <h1>739 reseñas de cinco estrellas. Y ninguna web donde enseñarlas</h1><p class="lead">Una web propia con la estética del club, la reserva a un clic y una placa para que cada cliente contento lo cuente también en Google. Booksy puede seguir funcionando como hasta ahora.</p>
+ <div class="chips"><span>Web propia</span><span>Perfil de Google</span><span>Anuncios en Google (SEM)</span><span>Placa de reseñas QR/NFC</span></div>
+ <div class="links"><a class="btn" href="demo/">Ver la demo de su web</a><a class="btn ghost" href="#google">Google y reseñas</a></div></div>
+ <div class="phone"><div class="screen"><div class="s-hero"><img src="demo/img/ga-i3.webp" alt=""><div>The Garrison</div></div><div class="s-body"><a class="btn" href="demo/#reserva">Reservar cita</a><div class="s-mini"><img src="demo/img/ga-i2.webp" alt=""><img src="demo/img/ga-i3.webp" alt=""><img src="demo/img/ga-cb.webp" alt=""></div></div></div></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>Lo que hemos visto al buscarle</h2><p>The Garrison tiene lo más difícil: una imagen muy cuidada, un equipo con nombre propio y clientes que repiten. Pero todo eso vive en Booksy y en Instagram.</p>
+ <div class="vs"><div class="a"><b>739</b><small>valoraciones en Booksy, con una media de 5,0</small></div><div class="b"><b>254</b><small>reseñas en Google. Su ficha todavía no enlaza a ninguna web propia</small></div></div>
+ <div class="grid3"><div class="card"><div class="big">0</div><p>Webs propias. Quien busca «The Garrison» llega a Booksy o a Instagram, pero no a un sitio con el club, el equipo y los servicios bajo su nombre.</p></div><div class="card"><div class="big">Booksy</div><p>En su ficha de Booksy aparecen otras barberías de la zona. El cliente está a un toque de reservar en otra.</p></div><div class="card"><div class="big">Premium</div><p>El servicio premium y el afeitado tradicional merecen explicarse con fotos y calma, no en una línea de una lista.</p></div></div></div></section>
+<section class="band light"><div class="wrap"><span class="phase">FASE 1</span><h2>Su web: el estudio, tal y como es</h2><p>Una web rápida en el móvil con los colores del club y sus fotos reales. Los clientes reservan desde ella; al principio puede seguir conectada a Booksy.</p>
+ <div class="split" style="margin-top:28px"><div class="shot"><div class="bar"><i></i><i></i><i></i><span>The Garrison · web propia</span></div><img src="demo/img/ga-i3.webp" alt=""></div><ol class="pts"><li><b>Su club, sin competencia al lado</b><span>Las fotos, el equipo y las reseñas bajo su nombre, sin otras barberías en la misma pantalla.</span></li><li><b>Servicios con foto y precio</b><span>Del corte adulto al servicio premium, visibles sin entrar en ninguna app.</span></li><li><b>Yonay y Antonio, con nombre propio</b><span>El cliente elige con quién quiere reservar.</span></li><li><b>Encontrable en Google</b><span>Para búsquedas como «barbería Telde» o «afeitado tradicional Telde».</span></li></ol></div>
+ <div class="links"><a class="btn" href="demo/">Abrir la demo completa de la web</a></div></div></section>
+<section class="band" id="google"><div class="wrap split"><div><span class="phase">FASE 1</span><h2>Más visible en Google</h2><p>Ya tiene una buena ficha en Google; con una web propia y algo de trabajo se convierte en su mejor escaparate.</p>
+ <div class="grid2" style="margin-top:20px"><div class="card"><h3>Perfil de Google</h3><p>Optimizamos su ficha: enlace a la web, servicios con precio, fotos nuevas, botón de reservar y publicaciones periódicas.</p></div><div class="card"><h3>Anuncios en Google (SEM)</h3><p>Campañas pequeñas para salir arriba cuando alguien busca «barbería Telde» o «afeitado tradicional». Usted decide el presupuesto y ve cada mes qué ha traído.</p></div></div></div>
+ <div><div class="gads"><div class="q">barbería Telde</div><small><b>Patrocinado</b> · su dominio</small><div class="t">The Garrison · Gentleman&#x27;s Club en Telde</div><p class="d">Corte, barba, afeitado tradicional y servicio premium. 5,0 de valoración. Reserva online en un minuto.</p></div>
+ <div class="gprof"><img src="demo/img/ga-i3.webp" alt=""><div><b>The Garrison</b><span class="st">4,9 <i>★★★★★</i> · Barbería en Telde</span><div class="bt"><span>Reservar</span><span>Cómo llegar</span><span class="new">Sitio web</span><span>Llamar</span></div></div></div>
+ <p style="font-size:13px;color:var(--mut);margin-top:10px">Ejemplo ilustrativo.</p></div></div></section>
+<section class="band" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap placa-wrap">
+ <div class="placa"><img src="demo/img/ga-logo.webp" alt=""><b>¿Te ha gustado?<br>Cuéntalo en Google</b><div class="qr" id="qr" aria-hidden="true"></div><small>Escanea o acerca el móvil</small><span class="nfc">NFC · 1 toque</span></div>
+ <div><span class="phase">FASE 1</span><h2>Que las reseñas también lleguen a Google</h2><p>Con 739 valoraciones en Booksy y 254 en Google, buena parte de sus clientes contentos todavía no deja su opinión donde más se busca. Una placa en el espejo o en la caja lo cambia: el cliente acerca el móvil al pagar y deja su reseña en segundos.</p>
+ <div class="grid2" style="margin-top:20px"><div class="card"><h3>Con su diseño</h3><p>Con los colores y el logo del estudio, para que parezca parte del local y no un cartel más.</p></div><div class="card"><h3>QR y NFC</h3><p>Funciona con cualquier móvil, con la cámara o simplemente acercándolo.</p></div></div></div></div></section>
+<section class="band light"><div class="wrap"><span class="phase" style="background:#111;color:#fff">FASE 2 · CUANDO QUIERA</span><h2>Su propia plataforma de gestión</h2><p>Booksy le funciona y no hace falta tocarlo ahora. Si más adelante prefiere tener la agenda y los datos de sus clientes en casa, le montamos la misma plataforma que usa Nirvana Nail Studio en Las Palmas, adaptada a una barbería.</p>
+ <div class="f2"><div><b>Agenda por barbero</b><span>Cada uno con su agenda; el cliente elige con quién y a qué hora.</span></div><div><b>Avisos por WhatsApp</b><span>Confirmación al reservar y recordatorio el día antes, automáticos.</span></div><div><b>Huecos que se rellenan solos</b><span>Si alguien cancela, el aviso sale a quien estaba esperando hueco.</span></div><div><b>Recepcionista con IA</b><span>Atiende llamadas y mensajes mientras usted corta: da, cambia o anula citas.</span></div><div><b>Fidelización</b><span>Tarjeta digital de puntos o un corte de regalo cada cierto número de visitas.</span></div></div>
+ <div class="wa">The Garrison · Hola, Álex. Mañana a las 17:30 ha quedado libre un hueco con Antonio. ¿Te lo guardo?<div class="b"><span>Sí, lo quiero</span><span>No, gracias</span></div></div>
+ <div class="links"><a class="btn" href="https://nirvananailstudio.es">Ver la plataforma de Nirvana en funcionamiento</a></div></div></section>
+<section class="band"><div class="wrap cta"><h2>Cómo trabajamos</h2><p>Empezamos con una auditoría gratuita de su presencia online y de cómo le llegan hoy los clientes y las reservas. A partir de ahí le proponemos solo lo que tenga sentido para el negocio, por fases y sin tocar lo que ya le funciona.</p>
+ <h3 style="margin-top:28px">¿Lo vemos en persona?</h3><p>Podemos pasar por el local en Telde en una hora tranquila, de lunes a viernes de 10:00 a 13:00 o de 16:00 a 19:00. También por videollamada o WhatsApp.</p>
+ <div class="ways"><span>Reunión en el local</span><span>Videollamada</span><span>WhatsApp · 614 26 25 45</span></div></div></section>
+<footer>Regan Consulting · Soluciones digitales para negocios de Canarias · <a href="https://reganconsulting.es">reganconsulting.es</a></footer>
+<script>{const q=document.getElementById('qr');const m="1110111100100110111011010101011100011101011011001111100111011100101011101110111";let h='';for(let i=0;i<49;i++)h+=m[i]==='1'?'<i></i>':'<i class="o"></i>';q.innerHTML=h;}</script>
+</body>
+</html>
