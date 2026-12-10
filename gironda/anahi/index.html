@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gironda · Propuesta para Anahí</title>
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#fffaf8;--rose:#fbece6;--rose2:#f4dcd2;--terra:#c48871;--terra2:#a86b55;--ink:#3a2420;--soft:#7a5f58;--line:#efd9cf;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:66ch}
+.btn{display:inline-block;background:var(--terra);color:#fff;font-weight:700;border-radius:99px;padding:12px 20px;text-decoration:none;border:0;font:inherit;font-weight:700}
+.btn.ghost{background:transparent;color:var(--terra2);border:2px solid var(--terra)}
+.dark .btn.ghost{color:#fff;border-color:#fff}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.tag{display:inline-block;background:#fff;color:var(--terra2);font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;background:var(--card)}
+.hero{background:linear-gradient(180deg,var(--rose),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .logo{width:88px;height:88px;border-radius:50%;display:block;margin-bottom:16px;box-shadow:0 8px 20px -10px rgba(58,36,32,.35)}
+.lead{font-size:18px;color:var(--soft)}
+/* teléfono */
+.phone{width:min(330px,100%);margin:0 auto;background:#241513;border-radius:42px;padding:12px;box-shadow:0 30px 60px -20px rgba(58,36,32,.5)}
+.screen{background:#fffaf8;color:#3a2420;border-radius:32px;overflow:hidden}
+.scr-img{height:170px;background:#f4dcd2 center/cover no-repeat;position:relative}
+.scr-img span{position:absolute;left:14px;bottom:12px;background:#fff;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+.scr-top{padding:16px 16px 12px;text-align:center}
+.scr-top b{font-family:Outfit;font-size:21px;display:block;line-height:1.15}
+.scr-top p{font-size:12.5px;color:#7a5f58;margin:4px auto 12px}
+.scr-top .btn{width:100%;padding:11px}
+.sedes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 12px}
+.sede{border:1.5px solid #efd9cf;border-radius:14px;padding:9px;font-size:12px;line-height:1.35;cursor:pointer;background:#fff;text-align:left;color:inherit;font-family:inherit}
+.sede b{display:block;font-size:13.5px}
+.sede.on{border-color:var(--terra);background:#fbece6}
+.mini{display:flex;gap:8px;padding:0 14px 16px}
+.mini div{flex:1;height:64px;border-radius:12px;background:#f4dcd2 center/cover}
+/* hallazgos */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px}
+.big{font-family:Outfit;font-size:44px;font-weight:800;color:var(--terra2);line-height:1;margin-bottom:10px}
+.card p{font-size:15.5px;color:var(--soft);margin:0}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.vs div{border-radius:22px;padding:22px}
+.vs .a{background:var(--ink);color:#fbece6}
+.vs .b{background:var(--card);border:1.5px solid var(--line)}
+.vs b{display:block;font-family:Outfit;font-size:clamp(40px,6vw,64px);line-height:1}
+.vs small{font-size:15px}
+.vs .a small{color:#e3cbc2}.vs .b small{color:var(--soft)}
+/* fases */
+.phase{display:inline-block;background:var(--ink);color:#fff;font-family:Outfit;font-weight:700;border-radius:99px;padding:5px 14px;font-size:13px;letter-spacing:.08em;margin-bottom:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+ol.pts{list-style:none;padding:0;margin:0;counter-reset:p}
+ol.pts li{counter-increment:p;position:relative;padding:0 0 18px 52px}
+ol.pts li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--terra);color:#fff;font-weight:800;display:grid;place-items:center;font-family:Outfit}
+ol.pts b{display:block}
+ol.pts span{color:var(--soft);font-size:15.5px}
+.shot{border-radius:24px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.shot .bar{display:flex;gap:6px;padding:10px 14px;background:var(--rose);font-size:12.5px;color:var(--soft);align-items:center}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#e8c4b6;display:inline-block}
+.shot .bar span{margin-left:8px;background:#fff;border-radius:99px;padding:2px 12px}
+.shot .pic{display:grid;grid-template-columns:1.2fr 1fr;gap:6px;padding:6px}
+.shot .pic div{background:#f4dcd2 center/cover;border-radius:14px;aspect-ratio:1}
+.shot .txt{padding:16px 18px}
+.shot .txt b{font-family:Outfit;font-size:20px;display:block}
+.shot .txt small{color:var(--soft)}
+/* placa */
+.dark{background:var(--ink);color:#fbece6}
+.dark p{color:#e3cbc2}
+.dark .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.dark .card p{color:#e3cbc2}
+.placa-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:10px}
+.placa{width:min(280px,100%);margin:0 auto;aspect-ratio:3/4;background:#fbece6;color:#3a2420;border-radius:26px;padding:26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.placa img{width:72px;height:72px;border-radius:50%}
+.placa b{font-family:Outfit;font-size:20px;line-height:1.15}
+.qr{width:120px;height:120px;border-radius:14px;background:#fff;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:10px}
+.qr i{background:#3a2420;border-radius:2px}.qr i.o{background:transparent}
+.placa small{color:#7a5f58;font-size:13px}
+.placa .nfc{font-size:12px;font-weight:700;color:var(--terra2)}
+/* whatsapp */
+.ex{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px}
+.ex .k{font-size:13px;font-weight:700;color:var(--terra2);margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase}
+.ex p{color:var(--soft);font-size:15.5px}
+.ex ul{margin:12px 0 0;padding-left:20px;color:var(--soft);font-size:15px}
+.wa{background:#eef7ee;color:#1d3a22;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;margin-top:14px;max-width:360px}
+.wa .b{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.wa .b span{background:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;color:#1f7a3a}
+.fase2{background:var(--rose);border-radius:30px;padding:clamp(24px,4vw,48px)}
+.f2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.f2 div{background:#fff;border-radius:18px;padding:16px}
+.f2 b{display:block;font-family:Outfit;margin-bottom:4px}
+.f2 span{font-size:14px;color:var(--soft)}
+.note{font-size:14.5px;color:var(--soft);background:#fff;border-radius:16px;padding:14px 18px;border:1.5px dashed var(--terra)}
+.cta{text-align:center}
+.cta p{margin-left:auto;margin-right:auto}
+.ways{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ways span{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:600}
+footer{padding:28px max(5vw,16px);text-align:center;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--terra2);font-weight:700}
+@media(max-width:900px){.f2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.split,.placa-wrap{grid-template-columns:1fr}}
+@media(max-width:640px){.grid3,.grid2,.vs{grid-template-columns:1fr}.f2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.phone{animation:up .8s ease-out both}@keyframes up{from{opacity:0;transform:translateY(24px)}}}
+
+.sedes3{grid-template-columns:1fr 1fr 1fr}
+.flag{font-size:11px;font-weight:700;color:var(--terra2);letter-spacing:.06em}
+.map3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.map3 .card b.n{font-family:Outfit;font-size:22px;display:block;margin-bottom:2px}
+.map3 .card .t{display:inline-block;font-size:12px;font-weight:700;background:var(--rose);color:var(--terra2);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.map3 ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.oferta{background:var(--ink);color:#fbece6;border-radius:30px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:start}
+.oferta p{color:#e3cbc2}
+.oferta h2{color:#fff}
+.ticket{background:#fffaf8;color:var(--ink);border-radius:24px;padding:24px}
+.ticket .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.ticket .row span{color:var(--soft)}
+.ticket .row b{white-space:nowrap}
+.ticket .row s{color:#b39a92;font-weight:500;margin-right:6px}
+.ticket .tot{border-bottom:0;padding-top:16px;font-size:18px}
+.ticket .tot span{color:var(--ink);font-weight:700}
+.ticket .tot b{font-family:Outfit;font-size:28px;color:var(--terra2)}
+.badge{display:inline-block;background:var(--terra);color:#fff;font-weight:700;border-radius:99px;padding:6px 14px;font-size:14px;margin-bottom:12px}
+.incl{list-style:none;padding:0;margin:18px 0 0}
+.incl li{padding:8px 0 8px 30px;position:relative;color:#fbece6;border-bottom:1px solid rgba(255,255,255,.1)}
+.incl li::before{content:"✓";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:var(--terra);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:800}
+.oferta .ticket .fine{font-size:13.5px;color:var(--soft);margin:14px 0 0}
+@media(max-width:860px){.oferta{grid-template-columns:1fr}}
+@media(max-width:760px){.map3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <img class="logo" src="logo.webp" alt="Gironda Studio">
+   <span class="tag">Propuesta para Anahí Gironda · Gran Canaria y Miami</span>
+   <h1>Gironda ya es una marca en dos países. Le falta una casa propia</h1>
+   <p class="lead">La Minilla, Arucas y Miami, con más de 950 valoraciones entre todas las plataformas. Hoy cada centro vive en una app distinta y nada lleva el nombre de Gironda. Te proponemos juntarlo todo en una sola web, que tus clientas contentas se noten también en Google y que las citas canceladas se vuelvan a llenar solas.</p>
+   <div class="chips"><span>Web de marca en español e inglés</span><span>Reseñas en Google</span><span>Placas QR/NFC</span><span>Hueco libre por WhatsApp</span></div>
+   <div class="links"><a class="btn" href="#oferta">Ver la oferta</a><a class="btn ghost" href="../demo/index.html">Ver la demo de la web</a></div>
+  </div>
+  <div class="phone" aria-label="Así se vería la web en el móvil">
+   <div class="screen">
+    <div class="scr-img" style="background-image:url(https://d375139ucebi94.cloudfront.net/region2/es/10654/inspiration/0c107e46cf9d457fac28ac81d2010c-gironda-studio-las-palmas-inspiration-132909e1d4cf418392fe689b1a443f-booksy.jpeg)"><span>★ 4,9 · Gironda</span></div>
+    <div class="scr-top">
+     <b>Brows, nails &amp; skin.<br>Gran Canaria · Miami</b>
+     <p>Láser · Nail Bar · Lashes · Facial</p>
+     <a class="btn" href="../demo/index.html#reservar">Pedir cita</a>
+    </div>
+    <div class="sedes sedes3" id="sedes">
+     <button class="sede on" type="button"><b>La Minilla</b>Las Palmas</button>
+     <button class="sede" type="button"><b>Arucas</b>Av. El Mirón</button>
+     <button class="sede" type="button"><b>Miami</b><span class="flag">ES · EN</span></button>
+    </div>
+    <div class="mini"><div style="background-image:url(https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/63f1f37ce48a4c93aaafec7fbba82794.jpeg)"></div><div style="background-image:url(https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/8a1e0f2f091e4599ace201c97a83243d.jpeg)"></div><div style="background-image:url(https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/98c5b0ab0de94301b53160a74cc164af.jpeg)"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Lo que hemos visto al buscar Gironda</h2>
+  <p>Lo más difícil ya lo has conseguido: clientas que repiten y te ponen nota altísima a los dos lados del Atlántico. El problema es que todo ese prestigio está repartido y, en parte, escondido.</p>
+  <div class="map3">
+   <div class="card"><span class="t">Gran Canaria</span><b class="n">La Minilla</b><p>4,9 ★ con 706 reseñas en Booksy. En Google, la ficha lleva a Instagram y el jueves dice que cierra a las 20:00, mientras Booksy dice 18:00.</p></div>
+   <div class="card"><span class="t">Gran Canaria</span><b class="n">Arucas</b><p>4,7 ★ con 215 reseñas en Booksy, pero 4,0 ★ en Google. Es donde una placa de reseñas se notaría antes.</p></div>
+   <div class="card"><span class="t">Miami</span><b class="n">Coral Way</b><p>5,0 en ClassPass y reservas en GlossGenius, sin una web en inglés que cuente quién está detrás de Gironda ni enlace a los centros de España.</p></div>
+  </div>
+  <div class="vs">
+   <div class="a"><b>921</b><small>reseñas en Booksy en los dos centros de Gran Canaria</small></div>
+   <div class="b"><b>105</b><small>reseñas en Google entre las dos fichas, que es donde busca primero quien todavía no os conoce</small></div>
+  </div>
+  <div class="grid3">
+   <div class="card"><div class="big">3</div><p>Sistemas de reserva distintos: dos Booksy y un GlossGenius. Para la clienta, tres sitios; para ti, tres sitios que vigilar.</p></div>
+   <div class="card"><div class="big">0</div><p>Webs con el nombre Gironda. Quien busca la marca acaba en Instagram, en Booksy o en ClassPass, según por dónde entre.</p></div>
+   <div class="card"><div class="big">2</div><p>Idiomas que la marca ya necesita. Miami en inglés y español; Gran Canaria en español, con mucha clienta extranjera en verano.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--rose)">
+ <div class="wrap">
+  <span class="phase">1 · WEB DE MARCA</span>
+  <h2>Una sola web para Gironda, con sus tres centros</h2>
+  <div class="split">
+   <ol class="pts">
+    <li><b>Una portada de marca, no de centro</b><span>Quién es Gironda, tus fotos reales y tu forma de trabajar. Y desde ahí, cada clienta elige su centro.</span></li>
+    <li><b>Español e inglés</b><span>Miami con su propia página en inglés; Gran Canaria en español y también en inglés para el turismo.</span></li>
+    <li><b>Se reserva donde ya reservas</b><span>Cada botón lleva a Booksy o a GlossGenius, según el centro. No cambias nada en tu agenda ni en la de tu equipo.</span></li>
+    <li><b>Las reseñas, a la vista</b><span>Las más de 950 valoraciones de todas las plataformas, en portada. Es tu mejor argumento de venta.</span></li>
+    <li><b>Que te encuentren en Google</b><span>Para «láser diodo» o «manicura rusa» en Las Palmas y Arucas, y para «brow lamination» o «facial» en Coral Way.</span></li>
+   </ol>
+   <div class="shot">
+    <div class="bar"><i></i><i></i><i></i><span>Gironda · La Minilla · Arucas · Miami</span></div>
+    <div class="pic"><div style="background-image:url(https://d375139ucebi94.cloudfront.net/region2/es/10654/inspiration/c61f901011014e128ea183301644fa-gironda-studio-las-palmas-inspiration-a3d30f96060d45899a2dcbdc72c532-booksy.jpeg)"></div><div style="background-image:url(https://d375139ucebi94.cloudfront.net/region2/es/10654/service_photos/bb8624e1b5b343fcad369692a098c97d.jpeg)"></div></div>
+    <div class="txt"><b>Gironda · Brows, nails &amp; skin</b><small>Ya tenemos preparada la demo de la parte de Gran Canaria. La de Miami la montamos igual, en inglés.</small></div>
+   </div>
+  </div>
+  <div class="links"><a class="btn" href="../demo/index.html">Abrir la demo de la web</a></div>
+ </div>
+</section>
+
+<section class="band dark">
+ <div class="wrap placa-wrap">
+  <div class="placa">
+   <img src="logo.webp" alt="">
+   <b>¿Te ha gustado?<br>Cuéntalo en Google</b>
+   <div class="qr" aria-hidden="true" id="qr"></div>
+   <small>Escanea o acerca el móvil</small>
+   <span class="nfc">NFC · 1 toque</span>
+  </div>
+  <div>
+   <span class="phase" style="background:var(--terra)">2 · RESEÑAS</span>
+   <h2>Que Google refleje lo que ya dicen tus clientas</h2>
+   <p>Una placa con la imagen de Gironda en cada recepción, también en Miami. La clienta acerca el móvil al pagar y deja su reseña en la ficha de Google de ese centro en unos segundos. Así la nota de Google se acerca a la de Booksy, sobre todo en Arucas.</p>
+   <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3>Tres placas, tres fichas</h3><p>Cada placa lleva a su centro. En Miami, el texto va en inglés.</p></div>
+    <div class="card"><h3>Fichas al día</h3><p>Horarios correctos, enlace a la web, botón de reserva y fotos propias en las tres fichas de Google.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <span class="phase">3 · HUECO LIBRE</span>
+  <h2>Las cancelaciones de última hora, otra vez ocupadas</h2>
+  <p>Con dos centros llenos y tantos servicios, cada hueco que se queda vacío es dinero que se pierde. Funciona junto a Booksy, sin cambiar de agenda.</p>
+  <div class="grid2">
+   <div class="ex">
+    <div class="k">Cómo funciona</div>
+    <p>Cuando se cancela una cita, recepción marca el hueco desde el móvil en un par de toques. El aviso sale por WhatsApp a las clientas en lista de espera de ese centro, y la primera que responde se lo queda.</p>
+    <div class="wa">Gironda · Hola, Lucía. Mañana a las 11:00 se ha quedado libre un hueco en La Minilla para lifting de pestañas. ¿Te lo guardamos?<div class="b"><span>Sí, lo quiero</span><span>No, gracias</span></div></div>
+   </div>
+   <div class="ex">
+    <div class="k">Y si no hay lista de espera</div>
+    <p>El aviso puede ir a clientas que hace semanas que no vienen, con un detalle si lo ves oportuno o solo con el hueco.</p>
+    <ul><li>Cada centro con su lista y sus mensajes</li><li>Solo a clientas que han aceptado recibirlos</li><li>Con el tono de Gironda, sin parecer publicidad</li><li>Si te interesa, lo extendemos a Miami en inglés</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="oferta">
+ <div class="wrap">
+  <div class="oferta">
+   <div>
+    <span class="badge">Oferta Gironda · válida hasta el 31 de enero de 2027</span>
+    <h2>Todo junto, a un precio cerrado</h2>
+    <p>Como he sido clienta de Gironda y conozco cómo trabajáis, quiero que este proyecto salga bien desde el primer día. Por eso te propongo las tres partes juntas, con un precio especial y los primeros meses de mantenimiento incluidos.</p>
+    <ul class="incl">
+     <li>Web de marca en español e inglés con La Minilla, Arucas y Miami</li>
+     <li>Dominio, alojamiento y textos para Google en los dos idiomas</li>
+     <li>Tres placas QR/NFC de reseñas, una por centro</li>
+     <li>Puesta al día de las tres fichas de Google</li>
+     <li>Hueco libre por WhatsApp en La Minilla y Arucas</li>
+     <li>Tres meses de mantenimiento gratis</li>
+    </ul>
+   </div>
+   <div class="ticket">
+    <div class="row"><span>Web de marca bilingüe, tres centros</span><b>1.200,00€</b></div>
+    <div class="row"><span>Placas de reseñas y fichas de Google (×3)</span><b>270,00€</b></div>
+    <div class="row"><span>Hueco libre por WhatsApp (2 centros)</span><b>390,00€</b></div>
+    <div class="row"><span>Precio por separado</span><b><s>1.860,00€</s></b></div>
+    <div class="row"><span>Precio Gironda (sin IGIC)</span><b>1.290,00€</b></div>
+    <div class="row"><span>Retención IRPF (7 %)</span><b>−90,30€</b></div>
+    <div class="row tot"><span>Total a pagar</span><b>1.199,70€</b></div>
+    <p class="fine"><b>Ahorro de 570,00€.</b> Pago: 50 % al empezar y 50 % a la entrega. Mantenimiento a partir del cuarto mes: 49,00€/mes (alojamiento, cambios en la web y soporte del WhatsApp). El coste de los mensajes de WhatsApp se paga aparte, según uso.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="fase2">
+ <div class="wrap fase2">
+  <span class="phase">MÁS ADELANTE, CUANDO QUIERAS</span>
+  <h2>Una plataforma propia para todos los centros, como la de Nirvana</h2>
+  <p>Booksy y GlossGenius funcionan y no hace falta tocarlos ahora. Si más adelante prefieres tener la agenda con el nombre de Gironda, sin otros centros al lado y con los datos de tus clientas en casa, te montamos la misma plataforma que usa Nirvana Nail Studio en Las Palmas, adaptada a tus centros. Este paso lo presupuestamos aparte, después de la auditoría.</p>
+  <div class="f2">
+   <div><b>Reservas propias</b><span>Desde tu web, con todos los centros en un solo panel.</span></div>
+   <div><b>CRM interno</b><span>Historial de cada clienta: servicio, técnica y sesiones de láser.</span></div>
+   <div><b>Asistente telefónico</b><span>Coge las llamadas mientras estáis con una clienta y da, cambia o anula citas.</span></div>
+   <div><b>WhatsApp automático</b><span>Recordatorio el día antes con botones y lista de espera que se avisa sola.</span></div>
+  </div>
+  <div class="links"><a class="btn" href="https://nirvananailstudio.es">Ver la plataforma de Nirvana en funcionamiento</a></div>
+ </div>
+</section>
+
+<section class="band cta">
+ <div class="wrap">
+  <h2>¿Lo vemos juntas?</h2>
+  <p>Empezamos con una auditoría gratuita de cómo os llegan hoy las clientas y las reservas en cada centro, y ajustamos la propuesta a lo que tenga sentido para Gironda. Lo podemos hablar por videollamada a la hora que mejor te venga en Miami, o por WhatsApp. Y si coincides en Gran Canaria, en persona.</p>
+  <div class="ways"><span>Videollamada</span><span>WhatsApp · +34 614 26 25 45</span><span>carla@reganconsulting.es</span></div>
+ </div>
+</section>
+
+<footer>Regan Consulting · Soluciones digitales para negocios, desde Gran Canaria · <a href="https://reganconsulting.es">reganconsulting.es</a></footer>
+
+<script>
+{
+const q=document.getElementById('qr');
+const m="1110111100100110111011010101011100011101011011001111100111011100101011101110111";
+let h='';for(let i=0;i<49;i++){h+=m[i%m.length]==='1'?'<i></i>':'<i class="o"></i>';}
+q.innerHTML=h;
+document.getElementById('sedes').addEventListener('click',e=>{const b=e.target.closest('.sede');if(!b)return;document.querySelectorAll('#sedes .sede').forEach(x=>x.classList.toggle('on',x===b));});
+}
+</script>
+</body>
+</html>
