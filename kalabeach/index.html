@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kala Beach · Reserva tu mesa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, playero, seguro; un local real de Playa del Cura al atardecer
+   IDEA: la tarjeta de reserva de un beach club, la mesa en la arena como protagonista
+   PICTURE: foto real del atardecer en Playa del Cura con el widget de reserva encima
+   COLOUR and TYPE: verde profundo #07221D, arena #E1DED4, salvia #9ECAB7; Montserrat 800/500
+   LAYOUT: cabecera, hero con widget, carta en fotos, eventos, ubicación, pie */
+:root{color-scheme:light dark;--deep:#07221D;--pine:#264743;--green:#4C7963;--sage:#9ECAB7;--sand:#E1DED4;
+--bg:light-dark(#F4F1EA,#0B1A17);--card:light-dark(#fff,#12271F);--ink:light-dark(#0C1F1B,#ECE9E1);--mute:light-dark(#566660,#9DB2AA);--line:light-dark(#DCD7CB,#24403A);--acc:light-dark(#264743,#9ECAB7);--accInk:light-dark(#fff,#07221D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 15px Montserrat,sans-serif;cursor:pointer;background:var(--acc);color:var(--accInk);text-decoration:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.demo{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px);color:#fff}
+.top img{height:46px;width:auto}
+.top nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:600;font-size:14px}
+.top nav a{text-decoration:none;opacity:.92}.top nav a:hover{opacity:1;text-decoration:underline}
+.lang{border:1px solid #ffffff80;border-radius:999px;padding:6px 12px;font-size:13px}
+@media(max-width:760px){.top nav a:not(.lang){display:none}}
+</style>
+<header class="top">
+  <img src="img/logo.png" alt="Kala Beach">
+  <nav><a href="#carta">Carta</a><a href="#eventos">Eventos privados</a><a href="#ubicacion">Cómo llegar</a><a class="lang" href="#reservar">ES · EN</a></nav>
+</header>
+
+<style>
+.hero{position:relative;min-height:760px;display:grid;align-items:center;padding:120px max(5vw,16px) 60px;color:#fff;background:#07221D url(img/hero.jpg) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#07221Dee 0%,#07221Daa 42%,#07221D22 75%)}
+.hgrid{position:relative;max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,58px)}
+.hero p.lead{font-size:18px;max-width:30em;opacity:.92;margin:18px 0 26px}
+.facts{display:flex;flex-wrap:wrap;gap:10px}
+.facts span{background:#ffffff1f;border:1px solid #ffffff38;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.hero{min-height:0}}
+/* widget */
+.bk{background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 30px 80px #0006;overflow:hidden}
+.bk header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:var(--deep);color:#fff}
+.bk header b{font-size:18px}
+.steps{display:flex;gap:6px}.steps i{width:26px;height:5px;border-radius:3px;background:#ffffff40}.steps i.on{background:var(--sage)}
+.bk .in{padding:20px 22px 22px}
+.lab{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 8px;display:flex;justify-content:space-between}
+.lab:first-child{margin-top:0}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;width:62px;min-height:70px;border:1.5px solid var(--line);border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer;display:grid;place-items:center;padding:6px 0;line-height:1.2}
+.day small{font-size:12px;color:var(--mute);text-transform:capitalize}.day b{font-size:20px}
+.day.sel{background:var(--acc);border-color:var(--acc);color:var(--accInk)}.day.sel small{color:inherit;opacity:.85}
+.day.full{opacity:.4;text-decoration:line-through}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stepper{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:14px;min-height:50px;padding:0 6px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font:700 20px Montserrat;cursor:pointer}
+.stepper output{font-weight:800;font-size:17px}
+select,input,textarea{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:500 16px Montserrat,sans-serif;padding:10px 14px}
+textarea{min-height:76px;resize:vertical}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zone{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.zone b{display:block;font-size:14px}.zone small{font-size:12px;color:var(--mute)}
+.zone.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:none;color:inherit;font:600 15px Montserrat;cursor:pointer;white-space:nowrap}
+.slot.sel{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.slot[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slot small{display:block;font-size:11px;font-weight:500;opacity:.8}
+.note{font-size:13px;color:var(--mute);background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px}
+.go{width:100%;margin-top:18px}
+.go[disabled]{opacity:.45;cursor:not-allowed}
+.sum{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:600;background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);margin-top:12px}.chk input{width:20px;min-height:20px;margin:2px 0 0;flex:none}
+.back{background:none;border:0;color:var(--mute);font:600 14px Montserrat;cursor:pointer;min-height:44px;padding:0}
+.ok{text-align:center}.ok .tick{width:64px;height:64px;border-radius:50%;background:var(--sage);color:var(--deep);display:grid;place-items:center;margin:4px auto 12px;font-size:30px;font-weight:800}
+.wa{background:#E7F7EE;color:#0d2a1f;border-radius:14px;padding:12px 14px;font-size:14px;text-align:left;margin:14px 0;position:relative}
+.wa b{display:block;font-size:12px;color:#1c7a4a;margin-bottom:4px}
+.err{color:#c0392b;font-size:13px;margin-top:6px;min-height:1em}
+</style>
+<section class="hero" id="reservar">
+ <div class="hgrid">
+  <div>
+   <h1>Tu mesa frente al mar en Playa del Cura</h1>
+   <p class="lead">Cocina de autor con producto de kilómetro cero, coctelería y los mejores atardeceres de Mogán. Reserva en menos de un minuto y recibe la confirmación por WhatsApp.</p>
+   <div class="facts"><span>Primera línea de playa</span><span>Terraza y coctelería</span><span>Eventos hasta 150 personas</span></div>
+  </div>
+  <div class="bk" aria-live="polite">
+   <header><b id="bkTitle">Reserva tu mesa</b><div class="steps"><i class="on"></i><i></i><i></i></div></header>
+   <div class="in" id="bkBody"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.intro h2{font-size:clamp(30px,3.6vw,44px)}
+.intro p{color:var(--mute);font-size:17px;max-width:34em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%;height:100%}
+.duo img:last-child{margin-top:40px}
+@media(max-width:800px){.intro{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap intro">
+ <div>
+  <h2>Comer con los pies en la arena</h2>
+  <p>Kala Beach es restaurante, coctelería y rincón de relax en la Playa del Cura. Platos para compartir, carnes, pescado fresco y cócteles de autor, con el sol cayendo detrás de la montaña.</p>
+  <a class="btn" href="#reservar">Reservar mesa</a>
+ </div>
+ <div class="duo"><img src="img/sunset.jpg" alt="Clientes en la terraza de Kala Beach al atardecer"><img src="img/arena.jpg" alt="Mesa con platos y cerveza junto a la arena"></div>
+</div></section>
+
+<style>
+.carta{background:var(--deep);color:#fff}
+.carta h2{font-size:clamp(30px,3.6vw,44px)}
+.carta .sub{color:#c5d6cf;margin:10px 0 28px;max-width:40em}
+.dishes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.dish{flex:0 0 clamp(220px,24vw,280px);scroll-snap-align:start;background:#0e2e28;border-radius:20px;overflow:hidden}
+.dish img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.dish div{padding:14px 16px 18px}.dish b{font-size:17px;display:block}.dish span{font-size:14px;color:#b9ccc5}
+.cnav{display:flex;gap:10px;margin-top:14px}
+.cnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid #ffffff55;background:none;color:#fff;font:700 20px Montserrat;cursor:pointer}
+.cartas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cartas a{border:1.5px solid #ffffff55;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;text-decoration:none}
+</style>
+<section class="band carta" id="carta"><div class="wrap">
+ <h2>De la carta</h2>
+ <p class="sub">Algunos de los platos que más se piden. Al reservar puedes avisarnos de alergias o de si celebras algo.</p>
+ <div class="dishes" id="dishes"></div>
+ <div class="cnav"><button type="button" id="prev" aria-label="Anterior">‹</button><button type="button" id="next" aria-label="Siguiente">›</button></div>
+ <div class="cartas"><a href="#carta">Carta de terraza</a><a href="#carta">Carta de comida</a><a href="#carta">Coctelería</a><a href="#carta">Vinos y bebidas</a></div>
+</div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ev>img{border-radius:22px;width:100%;aspect-ratio:16/10;object-fit:cover}
+.ev h2{font-size:clamp(28px,3.2vw,40px)}
+.ev p{color:var(--mute)}
+.evf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;margin-top:16px}
+.evf .row2 input,.evf .row2 select{min-width:0}
+@media(max-width:860px){.ev{grid-template-columns:1fr}}
+</style>
+<section class="band" id="eventos"><div class="wrap ev">
+ <img src="img/rrss.jpg" alt="Grupo celebrando en la terraza de Kala Beach">
+ <div>
+  <h2>Eventos privados y comidas de empresa</h2>
+  <p>Cumpleaños, despedidas, comidas de equipo o la playa entera para ti: hasta 80 personas sentadas o 150 de pie. Cuéntanos qué tienes en mente y te enviamos una propuesta.</p>
+  <form class="evf" id="evf" novalidate>
+   <div class="row2"><select id="evType" aria-label="Tipo de evento"><option>Comida de empresa</option><option>Cumpleaños</option><option>Despedida</option><option>Boda o preboda</option><option>Otro</option></select><input id="evPax" type="number" min="10" max="150" placeholder="Personas" aria-label="Personas"></div>
+   <div class="row2"><input id="evDate" type="date" aria-label="Fecha"><input id="evPhone" type="tel" placeholder="Teléfono" aria-label="Teléfono"></div>
+   <button class="btn" type="submit">Pedir propuesta</button>
+   <div class="err" id="evMsg" role="status"></div>
+  </form>
+ </div>
+</div></section>
+
+<style>
+.loc{background:var(--sand);color:#0C1F1B}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.loc h2{font-size:clamp(28px,3.2vw,40px)}
+.loc dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:20px 0 24px}.loc dt{font-weight:700}.loc dd{margin:0}
+.map{position:relative;display:block;border-radius:22px;overflow:hidden;min-height:320px;background:#07221D url(img/hero.jpg) center/cover;text-decoration:none;color:#fff}
+.map::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07221Dcc,#07221D10 60%)}
+.map span{position:absolute;left:20px;bottom:18px;z-index:2;font-weight:700;font-size:18px}
+.pin{position:absolute;left:50%;top:42%;z-index:2;width:46px;height:46px;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);background:var(--sage);box-shadow:0 10px 24px #0007}
+.pin::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#07221D}
+.loc .btn{background:#264743;color:#fff}
+@media(max-width:800px){.lgrid{grid-template-columns:1fr}}
+</style>
+<section class="band loc" id="ubicacion"><div class="wrap lgrid">
+ <div>
+  <h2>Cómo llegar</h2>
+  <dl><dt>Dirección</dt><dd>Av. Playa del Cura, Mogán, Gran Canaria</dd><dt>Teléfono</dt><dd>+34 687 28 02 99</dd><dt>Email</dt><dd>hola@kalabeach.es</dd><dt>Instagram</dt><dd>@kalabeach</dd></dl>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kala+Beach+Playa+del+Cura+Mog%C3%A1n">Abrir en Google Maps</a>
+ </div>
+ <a class="map" href="https://www.google.com/maps/search/?api=1&query=Kala+Beach+Playa+del+Cura+Mog%C3%A1n"><i class="pin"></i><span>Kala Beach · Playa del Cura</span></a>
+</div></section>
+
+<style>
+.foot{background:var(--deep);color:#c5d6cf;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.foot img{height:40px;width:auto}
+</style>
+<footer class="band foot"><div class="wrap">
+ <img src="img/logo.png" alt="Kala Beach">
+ <div>Kala Beach · una empresa de Grupo Run Run</div>
+ <div>Demo preparada por Regan Consulting · reservas de ejemplo</div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dishes=[['burger','Kala burger','Pan brioche, queso curado y papas'],['pulpo','Rejo de pulpo','A la brasa, con pimentón'],['calamares','Calamares saharianos','Con alioli de la casa'],['jamon','Jamón serrano','Con pan tumaca'],['tacos','Tacos Kala','Para compartir en la arena'],['gastro','Plato del día','Producto fresco de la isla']];
+$('#dishes').innerHTML=dishes.map(d=>`<article class="dish"><img src="img/${d[0]}.jpg" alt="${d[1]}" loading="lazy"><div><b>${d[1]}</b><span>${d[2]}</span></div></article>`).join('');
+const sc=$('#dishes'),stepW=()=>sc.firstElementChild.getBoundingClientRect().width+16;
+$('#prev').onclick=()=>sc.scrollBy({left:-stepW(),behavior:'smooth'});
+$('#next').onclick=()=>sc.scrollBy({left:stepW(),behavior:'smooth'});
+sc.tabIndex=0;sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
+
+const zones=[['terraza','Terraza','Vistas al mar'],['arena','Primera línea','Mesas en la arena'],['interior','Restaurante','A la sombra'],['barra','Coctelería','Barra y sofás']];
+const today=new Date();today.setHours(0,0,0,0);
+const days=[...Array(21)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const wk=d=>d.getDay()===0||d.getDay()===6;
+const fmt=d=>d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+// disponibilidad de ejemplo, estable por fecha
+const seed=(d,s)=>{let h=d.getDate()*31+d.getMonth()*7+s.length*13;for(const c of s)h=(h*17+c.charCodeAt(0))%997;return h%10};
+const st={step:1,day:days[0],pax:2,zone:'terraza',slot:null,name:'',phone:'',email:'',notes:'',occ:'Ninguna'};
+function slots(){
+ if(wk(st.day))return[['12:00','Turno 1 · hasta 15:00'],['15:00','Turno 2 · hasta 19:00']];
+ return['12:30','13:00','13:30','14:00','14:30','15:00','19:30','20:00','20:30','21:00'].map(t=>[t,'']);
+}
+const free=s=>seed(st.day,s+st.zone)>(st.pax>6?4:1);
+const bars=()=>document.querySelectorAll('.steps i').forEach((b,i)=>b.classList.toggle('on',i<st.step));
+function render(){
+ bars();const b=$('#bkBody');
+ if(st.step===1){
+  $('#bkTitle').textContent='Reserva tu mesa';
+  b.innerHTML=`<div class="lab"><span>Día</span><span>${esc(fmt(st.day))}</span></div>
+  <div class="days" id="days">${days.map((d,i)=>`<button type="button" class="day${+d===+st.day?' sel':''}" data-i="${i}"><small>${d.toLocaleDateString('es-ES',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('es-ES',{month:'short'})}</small></button>`).join('')}</div>
+  <div class="lab">Personas</div>
+  <div class="stepper"><button type="button" id="minus" aria-label="Menos personas">−</button><output id="pax">${st.pax} ${st.pax===1?'persona':'personas'}</output><button type="button" id="plus" aria-label="Más personas">+</button></div>
+  <div class="lab">Zona</div>
+  <div class="zones">${zones.map(z=>`<button type="button" class="zone${z[0]===st.zone?' sel':''}" data-z="${z[0]}"><b>${z[1]}</b><small>${z[2]}</small></button>`).join('')}</div>
+  <div class="lab">Hora</div>
+  <div class="slots">${slots().map(([t,s])=>{const f=free(t);return`<button type="button" class="slot${st.slot===t?' sel':''}" data-t="${t}" ${f?'':'disabled'}>${t}${s?`<small>${s}</small>`:''}</button>`}).join('')}</div>
+  ${wk(st.day)?'<div class="note">Fines de semana y festivos trabajamos por turnos: la mesa debe quedar libre al terminar el tuyo.</div>':''}
+  ${st.pax>8?'<div class="note">Para más de 8 personas te llamamos para confirmar el menú de grupo.</div>':''}
+  <button class="btn go" id="toStep2" ${st.slot?'':'disabled'}>Continuar</button>
+  <p class="demo">Disponibilidad de ejemplo para la demo.</p>`;
+  b.querySelectorAll('.day').forEach(x=>x.onclick=()=>{st.day=days[+x.dataset.i];st.slot=null;render()});
+  b.querySelectorAll('.zone').forEach(x=>x.onclick=()=>{st.zone=x.dataset.z;st.slot=null;render()});
+  b.querySelectorAll('.slot').forEach(x=>x.onclick=()=>{st.slot=x.dataset.t;render()});
+  $('#minus').onclick=()=>{if(st.pax>1){st.pax--;st.slot=null;render()}};
+  $('#plus').onclick=()=>{if(st.pax<20){st.pax++;st.slot=null;render()}};
+  $('#toStep2').onclick=()=>{st.step=2;render()};
+  const sel=b.querySelector('.day.sel');if(sel)sel.scrollIntoView({block:'nearest',inline:'nearest'});
+ }else if(st.step===2){
+  $('#bkTitle').textContent='Tus datos';
+  const z=zones.find(z=>z[0]===st.zone)[1];
+  b.innerHTML=`<div class="sum"><span>${esc(fmt(st.day))}</span><span>${esc(st.slot)}</span><span>${st.pax} pers.</span><span>${esc(z)}</span></div>
+  <div class="lab">Nombre</div><input id="fName" autocomplete="name" value="${esc(st.name)}">
+  <div class="row2" style="margin-top:4px"><div><div class="lab">Teléfono (WhatsApp)</div><input id="fPhone" type="tel" autocomplete="tel" value="${esc(st.phone)}" placeholder="+34"></div><div><div class="lab">Email</div><input id="fEmail" type="email" autocomplete="email" value="${esc(st.email)}"></div></div>
+  <div class="lab">¿Celebras algo?</div><select id="fOcc">${['Ninguna','Cumpleaños','Aniversario','Comida de empresa','Despedida'].map(o=>`<option${o===st.occ?' selected':''}>${o}</option>`).join('')}</select>
+  <div class="lab">Alergias o comentarios</div><textarea id="fNotes" placeholder="Ej.: una persona celíaca, venimos con carrito de bebé…">${esc(st.notes)}</textarea>
+  <label class="chk"><input type="checkbox" id="fOk"> Acepto la política de privacidad y que Kala Beach me escriba por WhatsApp sobre mi reserva.</label>
+  <label class="chk"><input type="checkbox" id="fNews"> Quiero recibir novedades y eventos de Kala Beach.</label>
+  <div class="err" id="fErr"></div>
+  <button class="btn go" id="confirm">Confirmar reserva</button>
+  <button class="back" id="back">← Cambiar día u hora</button>`;
+  $('#back').onclick=()=>{save();st.step=1;render()};
+  $('#confirm').onclick=()=>{save();
+   const e=!st.name.trim()?'Escribe tu nombre.':!/^[+\d][\d\s]{8,}$/.test(st.phone.trim())?'Revisa el teléfono.':!$('#fOk').checked?'Acepta la política de privacidad para continuar.':'';
+   $('#fErr').textContent=e;if(!e){st.step=3;render()}};
+ }else{
+  $('#bkTitle').textContent='¡Reserva confirmada!';
+  const z=zones.find(z=>z[0]===st.zone)[1];const first=esc(st.name.trim().split(' ')[0]);
+  b.innerHTML=`<div class="ok"><div class="tick">✓</div><h3 style="font-size:22px">Te esperamos, ${first}</h3>
+  <div class="sum" style="justify-content:center;margin-top:14px"><span>${esc(fmt(st.day))}</span><span>${esc(st.slot)}</span><span>${st.pax} pers.</span><span>${esc(z)}</span></div>
+  <div class="wa"><b>WhatsApp · Kala Beach</b>Hola ${first} 👋 Tu mesa para ${st.pax} el ${esc(fmt(st.day))} a las ${esc(st.slot)} está confirmada. El día antes te escribimos para recordártelo. Si necesitas cambiarla, responde a este mensaje.</div>
+  <button class="btn go" id="again">Hacer otra reserva</button></div>`;
+  $('#again').onclick=()=>{Object.assign(st,{step:1,slot:null,notes:''});render()};
+ }
+}
+function save(){st.name=$('#fName').value;st.phone=$('#fPhone').value;st.email=$('#fEmail').value;st.notes=$('#fNotes').value;st.occ=$('#fOcc').value}
+render();
+$('#evf').addEventListener('submit',e=>{e.preventDefault();const ok=$('#evPax').value&&$('#evPhone').value.trim().length>8;
+ $('#evMsg').style.color=ok?'var(--green)':'#c0392b';
+ $('#evMsg').textContent=ok?'¡Recibido! Te llamamos en menos de 24 h con una propuesta.':'Indica cuántas personas sois y un teléfono.'});
+}
+</script>
+</body>
+</html>

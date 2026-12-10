@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta Kala Beach · Regan Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium, sereno y seguro; de tú pero a nivel de grupo empresarial
+   IDEA: la sala de control de Grupo Run Run: todas las marcas en una sola mesa
+   PICTURE: el panel de dirección del grupo sobre la terraza de Kala al atardecer
+   COLOUR and TYPE: casi negro verdoso #061A16, arena #E1DED4, salvia #9ECAB7; Montserrat 800/500
+   LAYOUT: hero, punto de partida, cómo fluye, ficha única, panel, Kala primero, control, fases, inversión, contacto */
+:root{color-scheme:light dark;--deep:#061A16;--deep2:#0C2722;--pine:#264743;--green:#4C7963;--sage:#9ECAB7;--sand:#E1DED4;
+--bg:light-dark(#F4F1EA,#08150F);--card:light-dark(#fff,#10241D);--ink:light-dark(#0C1F1B,#ECE9E1);--mute:light-dark(#55645F,#9DB2AA);--line:light-dark(#DCD7CB,#22403A);--acc:light-dark(#264743,#9ECAB7);--accInk:light-dark(#fff,#061A16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.6vw,46px)}
+a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(48px,7vw,112px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--mute);font-size:17px;max-width:42em;margin:14px 0 0}
+.dark{background:var(--deep);color:#fff}.dark .sub{color:#b9ccc5}
+.sandb{background:var(--sand);color:#0C1F1B}.sandb .sub{color:#46564f}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:700 15px Montserrat,sans-serif;background:var(--sage);color:#061A16;text-decoration:none}
+.btn.ghost{background:none;color:inherit;border:1.5px solid currentColor}
+a:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}.dark .note{color:#8fa79e}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;color:#fff;background:#061A16 url(img/sunset.jpg) center 30%/cover;padding:28px max(5vw,16px) clamp(56px,7vw,110px)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#061A16d9 0%,#061A16f2 55%,#061A16 100%)}
+.hero>*{position:relative}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:0 auto clamp(40px,6vw,72px);font-size:14px;font-weight:600;color:#c5d6cf}
+.brandrow b{color:#fff;font-size:16px}
+.htxt{max-width:1240px;margin:0 auto;text-align:center}
+.hero h1{font-size:clamp(38px,5.6vw,68px);max-width:14em;margin:0 auto}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:#d3e1db;max-width:40em;margin:20px auto 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+/* panel de grupo */
+.dash{max-width:1100px;margin:clamp(40px,5vw,64px) auto 0;background:#F7F5EF;color:#0C1F1B;border-radius:22px;box-shadow:0 40px 120px #000a,0 0 0 1px #ffffff22;overflow:hidden;font-size:13px}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#061A16;color:#fff;padding:14px 18px;flex-wrap:wrap}
+.dtop b{font-size:15px}.dtop span{color:#9fb7ae;font-size:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 14px;border-bottom:1px solid #E6E1D6;background:#fff}
+.tabs span{flex:none;padding:7px 12px;border-radius:999px;background:#F1EEE6;font-weight:600;white-space:nowrap}
+.tabs span.on{background:#264743;color:#fff}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;padding:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpis div{background:#fff;border-radius:14px;padding:12px 14px}.kpis small{display:block;color:#55645F}.kpis b{font-size:clamp(18px,2.2vw,26px)}
+.bars{background:#fff;border-radius:14px;padding:14px}
+.bars h4,.feed h4{margin:0 0 10px;font-size:13px}
+.br{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:7px 0}
+.br i{display:block;height:10px;border-radius:6px;background:#E8E4DA;position:relative;overflow:hidden}
+.br i::after{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,#264743,#4C7963);border-radius:6px}
+.br em{font-style:normal;text-align:right;font-weight:700}
+.feed{background:#fff;border-radius:14px;padding:14px}
+.fi{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px 0;border-top:1px solid #EFEBE2}.fi:first-of-type{border-top:0}
+.fi b{display:block}.fi span{color:#55645F}
+.dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff}
+@media(max-width:820px){.dgrid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.br{grid-template-columns:86px 1fr 40px}}
+</style>
+<header class="hero">
+ <div class="brandrow"><b>Regan Consulting</b><span>Propuesta para Grupo Run Run · diciembre 2026</span></div>
+ <div class="htxt">
+  <h1>Todo Grupo Run Run en una sola plataforma, con inteligencia artificial</h1>
+  <p>Reservas, pedidos, eventos y clientes de todas vuestras marcas en un mismo sistema propio, con asistentes de IA y automatizaciones que se encargan del trabajo repetitivo. Empezamos por donde más se nota: las reservas de Kala Beach.</p>
+  <div class="btns"><a class="btn" href="https://propuestas.reganconsulting.es/kalabeach">Ver la demo de Kala Beach</a><a class="btn ghost" href="#ia">Qué hace la IA</a></div>
+ </div>
+ <div class="dash" aria-label="Maqueta del panel de dirección del grupo">
+  <div class="dtop"><b>Grupo Run Run · Panel de dirección</b><span>Sábado 13 de diciembre · datos de ejemplo</span></div>
+  <div class="tabs"><span class="on">Todo el grupo</span><span>Kala Beach</span><span>Date Pizza</span><span>Catering</span><span>Out Now</span><span>Ticketlop</span><span>La Raqueta de McEnroe</span><span>Carrozas</span></div>
+  <div class="dgrid">
+   <div>
+    <div class="kpis"><div><small>Clientes del grupo</small><b>14.820</b></div><div><small>Reservas hoy</small><b>186</b></div><div><small>Eventos este mes</small><b>23</b></div><div><small>Repiten en otra marca</small><b>31 %</b></div></div>
+    <div class="bars"><h4>Actividad de hoy por marca</h4>
+     <div class="br"><span>Kala Beach</span><i style="--w:86%"></i><em>112</em></div>
+     <div class="br"><span>Date Pizza</span><i style="--w:58%"></i><em>74</em></div>
+     <div class="br"><span>Out Now</span><i style="--w:40%"></i><em>51</em></div>
+     <div class="br"><span>Ticketlop</span><i style="--w:66%"></i><em>84</em></div>
+     <div class="br"><span>Catering</span><i style="--w:14%"></i><em>3</em></div>
+    </div>
+   </div>
+   <div class="feed"><h4>Ahora mismo</h4>
+    <div class="fi"><span class="dot" style="background:#264743">KB</span><div><b>Mesa para 6 · Primera línea</b><span>Sofía G., cumpleaños. Cliente de Out Now.</span></div></div>
+    <div class="fi"><span class="dot" style="background:#B5562C">DP</span><div><b>Pedido para recoger · 21:15</b><span>Marco R., 4.º pedido este año.</span></div></div>
+    <div class="fi"><span class="dot" style="background:#4C7963">CT</span><div><b>Presupuesto de catering</b><span>Empresa Atlántica, 80 personas. Viene de Kala.</span></div></div>
+    <div class="fi"><span class="dot" style="background:#1D3B6B">ON</span><div><b>32 entradas vendidas</b><span>Fiesta del sábado. 9 son clientes de Kala.</span></div></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.ia{background:var(--sand);color:#0C1F1B}
+.ia .sub{color:#46564f}
+.iag{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:36px}
+.chat{background:#0b141a;border-radius:26px;padding:14px;box-shadow:0 30px 70px #061A1640;max-width:400px;width:100%;justify-self:center}
+.chat .ct{display:flex;align-items:center;gap:10px;color:#fff;padding:6px 6px 12px;border-bottom:1px solid #ffffff1a}
+.chat .ct i{width:36px;height:36px;border-radius:50%;background:#9ECAB7;color:#061A16;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.chat .ct b{display:block;font-size:14px}.chat .ct span{font-size:12px;color:#8fa79e}
+.msgs{display:grid;gap:8px;padding:14px 4px 6px;font-size:14px;line-height:1.45}
+.m{max-width:85%;padding:8px 11px;border-radius:12px}
+.m.u{justify-self:end;background:#1f6f54;color:#fff;border-bottom-right-radius:4px}
+.m.a{justify-self:start;background:#1f2c33;color:#e9edef;border-bottom-left-radius:4px}
+.m small{display:block;font-size:11px;opacity:.6;margin-top:3px;text-align:right}
+.aig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ai{background:#fff;border-radius:20px;padding:20px;border:1px solid #0c1f1b14}
+.ai em{font-style:normal;display:inline-block;font-size:12px;font-weight:700;color:#264743;background:#E1EFE8;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.ai b{display:block;font-size:17px;margin-bottom:4px}.ai p{margin:0;color:#46564f;font-size:15px}
+@media(max-width:900px){.iag{grid-template-columns:1fr}}@media(max-width:560px){.aig{grid-template-columns:1fr}}
+</style>
+<section class="band ia" id="ia"><div class="wrap">
+ <h2>Inteligencia artificial que trabaja para el grupo</h2>
+ <p class="sub">Lo que de verdad cambia la gestión no es solo tener los datos juntos, es que el sistema trabaje solo. Con IA y automatizaciones, las tareas repetitivas de cada negocio se hacen sin que nadie tenga que estar pendiente, y el equipo se dedica a atender.</p>
+ <div class="iag">
+  <div class="chat" aria-label="Ejemplo de conversación con el asistente de IA por WhatsApp">
+   <div class="ct"><i>KB</i><div><b>Kala Beach</b><span>Asistente · responde al momento</span></div></div>
+   <div class="msgs">
+    <div class="m u">Hola! ¿Tenéis mesa el sábado para 6 a la hora de comer? Una es celíaca<small>23:41</small></div>
+    <div class="m a">¡Hola! Sí, el sábado tenemos el turno de 12:00 a 15:00. Te puedo dar mesa en primera línea o en la terraza. ¿Cuál prefieres?<small>23:41</small></div>
+    <div class="m u">Primera línea 🌊<small>23:42</small></div>
+    <div class="m a">Hecho: sábado 13, 12:00, 6 personas, primera línea. He anotado lo de la persona celíaca para cocina. ¿A nombre de quién?<small>23:42</small></div>
+    <div class="m u">Sofía García<small>23:42</small></div>
+    <div class="m a">¡Perfecto, Sofía! Reserva confirmada. Por cierto, el sábado por la noche hay fiesta de Out Now. ¿Te paso la info? 🎉<small>23:43</small></div>
+   </div>
+  </div>
+  <div class="aig">
+   <div class="ai"><em>Clientes</em><b>Asistente de WhatsApp e Instagram</b><p>Responde dudas, toma reservas y vende entradas a cualquier hora, en español y en inglés, con la información real de cada marca.</p></div>
+   <div class="ai"><em>Clientes</em><b>Asistente telefónico</b><p>Coge las llamadas cuando el local está a tope o cerrado, gestiona la reserva y deja todo apuntado en el sistema.</p></div>
+   <div class="ai"><em>Dirección</em><b>Resumen diario automático</b><p>Cada mañana, un mensaje con lo importante del grupo: reservas, eventos, ventas e incidencias de cada marca.</p></div>
+   <div class="ai"><em>Ventas</em><b>Presupuestos en minutos</b><p>Las solicitudes de catering y eventos privados llegan con un borrador de presupuesto ya preparado para revisar y enviar.</p></div>
+   <div class="ai"><em>Reputación</em><b>Reseñas bajo control</b><p>Pide reseñas tras cada visita y propone respuestas a las de Google, con el tono de cada marca.</p></div>
+   <div class="ai"><em>Marketing</em><b>Campañas que se lanzan solas</b><p>Cumpleaños, clientes que hace tiempo que no vienen o el próximo evento: cada cliente recibe lo que le interesa, en el momento justo.</p></div>
+  </div>
+ </div>
+ <p class="note" style="color:#55645F;margin-top:18px">Conversación de ejemplo.</p>
+</div></section>
+
+<style>
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.list{display:grid;gap:18px;margin-top:6px}
+.it{display:grid;grid-template-columns:44px 1fr;gap:14px}
+.it i{font-style:normal;width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--green)}
+.it b{display:block;font-size:17px}.it p{margin:2px 0 0;color:var(--mute)}
+@media(max-width:820px){.prob{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap prob">
+ <div>
+  <h2>Un grupo grande con la información repartida</h2>
+  <p class="sub">Cada marca de Run Run trabaja con su propia herramienta. Cada una por separado funciona, pero el grupo no puede ver ni aprovechar el conjunto.</p>
+ </div>
+ <div class="list">
+  <div class="it"><i>1</i><div><b>Los clientes, repartidos</b><p>Quien cena en Kala, pide en Date Pizza y compra entradas de Out Now aparece como tres personas distintas, en tres sitios distintos.</p></div></div>
+  <div class="it"><i>2</i><div><b>Una cuota por cada herramienta</b><p>Plataformas externas que se pagan cada mes, marca a marca, y que crecen a medida que crece el grupo.</p></div></div>
+  <div class="it"><i>3</i><div><b>Los datos no son vuestros</b><p>Están guardados en sistemas de terceros. Para sacarlos, o si un día cambiáis, dependéis de ellos.</p></div></div>
+  <div class="it"><i>4</i><div><b>Sin una foto global</b><p>Para saber cómo va el grupo hay que mirar cada plataforma y juntar los números a mano.</p></div></div>
+ </div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,2.5vw,32px);align-items:center;margin-top:40px}
+.colh{font-size:13px;font-weight:700;color:#9ECAB7;margin-bottom:12px}
+.in,.outs{display:grid;gap:10px}
+.in div,.outs div{border:1.5px solid #ffffff2e;border-radius:16px;padding:12px 16px;background:#0C2722}
+.in b,.outs b{display:block}.in span,.outs span{font-size:14px;color:#b9ccc5}
+.core{position:relative;border-radius:28px;padding:clamp(22px,3vw,34px);background:radial-gradient(120% 90% at 30% 0%,#2a5f52,#0C2722 70%);border:1.5px solid #9ECAB7;box-shadow:0 0 0 10px #9ECAB712,0 0 0 22px #9ECAB708}
+.core h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:14px}
+.core ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.core li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;color:#dce8e3}
+.core li::before{content:"";width:10px;height:10px;border-radius:50%;background:#9ECAB7;margin-top:7px}
+.arrow{display:none}
+@media(min-width:861px){.flow{position:relative}.in div,.outs div{position:relative}
+ .in div::after,.outs div::before{content:"";position:absolute;top:50%;width:clamp(14px,2.5vw,32px);border-top:1.5px dashed #9ECAB788}
+ .in div::after{left:100%}.outs div::before{right:100%}}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.arrow{display:block;text-align:center;color:#9ECAB7;font-size:26px;line-height:1}}
+</style>
+<section class="band dark" id="como"><div class="wrap">
+ <h2>Cómo se coordina todo por dentro</h2>
+ <p class="sub">Cada marca mantiene su web y su forma de trabajar. Lo que cambia es lo de detrás: toda la información va a parar al mismo sitio y desde ahí se aprovecha para todo el grupo.</p>
+ <div class="flow">
+  <div><div class="colh">Lo que entra, desde cada marca</div><div class="in">
+   <div><b>Kala Beach</b><span>Reservas de mesa y eventos privados</span></div>
+   <div><b>Date Pizza</b><span>Reservas y pedidos</span></div>
+   <div><b>Catering</b><span>Solicitudes y presupuestos</span></div>
+   <div><b>Out Now y Ticketlop</b><span>Eventos y venta de entradas</span></div>
+   <div><b>La Raqueta y Carrozas</b><span>Reservas y contrataciones</span></div>
+  </div></div>
+  <div class="arrow" aria-hidden="true">↓</div>
+  <div class="core"><h3>Plataforma Run Run</h3><ul>
+   <li>Una ficha única por cliente, con todo lo que ha hecho en cualquier marca</li>
+   <li>Agenda común de reservas, eventos y servicios</li>
+   <li>Permisos por marca y por puesto</li>
+   <li>Consentimientos y privacidad gestionados en un solo sitio</li>
+   <li>Automatizaciones e IA trabajando sobre los mismos datos</li>
+   <li>Servidor y base de datos a nombre del grupo</li>
+  </ul></div>
+  <div class="arrow" aria-hidden="true">↓</div>
+  <div><div class="colh">Lo que sale, para todo el grupo</div><div class="outs">
+   <div><b>WhatsApp automático</b><span>Confirmaciones, recordatorios y lista de espera</span></div>
+   <div><b>Campañas entre marcas</b><span>Al cliente de Kala le llega el próximo evento de Out Now</span></div>
+   <div><b>Panel de dirección</b><span>Todas las marcas, en directo y en una pantalla</span></div>
+   <div><b>Informes por marca</b><span>Ocupación, eventos y clientes que repiten</span></div>
+   <div><b>Reseñas en Google</b><span>Petición amable después de cada visita</span></div>
+  </div></div>
+ </div>
+</div></section>
+
+<style>
+.cli{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px light-dark(#0c1f1b1c,#0006);overflow:hidden}
+.ch{display:flex;gap:14px;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.av{width:52px;height:52px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.ch b{display:block;font-size:18px}.ch span{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:14px 18px;border-inline-start:1px solid var(--line)}.stats div:first-child{border:0}
+.stats small{display:block;color:var(--mute);font-size:12px}.stats b{font-size:20px}
+.tl{padding:16px 22px;display:grid;gap:12px}
+.tl div{display:grid;grid-template-columns:86px 1fr;gap:12px;font-size:14px}
+.tl em{font-style:normal;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 20px}
+.chips span{font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;background:light-dark(#E7F1EC,#1b3a31);color:light-dark(#264743,#cfe6dc)}
+.cli ul{padding-left:20px;margin:18px 0 0;color:var(--mute)}.cli li{margin:8px 0}.cli li b{color:var(--ink)}
+@media(max-width:860px){.cli{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap cli">
+ <div>
+  <h2>Un cliente, una ficha, todas las marcas</h2>
+  <p class="sub">Es el corazón de la plataforma. Cada persona que pasa por cualquier negocio del grupo tiene una sola ficha, y cada equipo ve lo que necesita.</p>
+  <ul>
+   <li><b>En sala:</b> el encargado de Kala ve que Sofía viene por quinta vez y que celebra su cumpleaños.</li>
+   <li><b>En eventos:</b> Out Now sabe qué clientes de los restaurantes suelen ir a sus fiestas.</li>
+   <li><b>En dirección:</b> se ve cuánto vale un cliente para el grupo entero, no para una sola marca.</li>
+  </ul>
+ </div>
+ <div class="card" aria-label="Maqueta de ficha de cliente">
+  <div class="ch"><div class="av">SG</div><div><b>Sofía García</b><span>Clienta desde marzo 2025 · WhatsApp y email autorizados</span></div></div>
+  <div class="stats"><div><small>Visitas a Kala</small><b>5</b></div><div><small>Pedidos Date Pizza</small><b>7</b></div><div><small>Eventos Out Now</small><b>3</b></div></div>
+  <div class="tl">
+   <div><em>Sáb 13 dic</em><span>Kala Beach · mesa para 6, primera línea, cumpleaños</span></div>
+   <div><em>29 nov</em><span>Out Now · 2 entradas, fiesta de fin de mes</span></div>
+   <div><em>14 nov</em><span>Date Pizza · pedido para recoger</span></div>
+   <div><em>Ago</em><span>Kala Beach · reseña de 5 estrellas en Google</span></div>
+  </div>
+  <div class="chips"><span>Sin gluten</span><span>Prefiere terraza</span><span>Cumpleaños: 13 dic</span><span>Le interesan los eventos</span></div>
+ </div>
+</div></section>
+<p class="note" style="text-align:center;margin:-60px 0 40px;padding:0 16px">Nombres, cifras y fechas de las maquetas son de ejemplo.</p>
+
+<style>
+.kala{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kala .ph{position:relative;border-radius:24px;overflow:hidden}
+.kala .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.kala .ph span{position:absolute;left:16px;bottom:16px;background:#061A16d9;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.cmp{width:100%;border-collapse:collapse;margin:22px 0 26px;font-size:15px}
+.cmp th{text-align:left;font-size:13px;color:#46564f;padding:0 10px 10px 0}
+.cmp td{padding:12px 10px 12px 0;border-top:1px solid #0c1f1b22;vertical-align:top}
+.cmp td:first-child{font-weight:700;width:30%}
+.cmp td:last-child{color:#264743;font-weight:600}
+.sandb .btn{background:#264743;color:#fff}
+@media(max-width:860px){.kala{grid-template-columns:1fr}}
+@media(max-width:600px){.cmp thead{display:none}.cmp tr{display:grid;padding:10px 0;border-top:1px solid #0c1f1b22}.cmp td{border:0;padding:2px 0;width:auto!important}.cmp td:not(:first-child)::before{content:attr(data-l) ": ";font-weight:500;color:#46564f}}
+</style>
+<section class="band sandb"><div class="wrap kala">
+ <div class="ph"><img src="img/hero.jpg" alt="Atardecer en Playa del Cura"><span>Fase 1 · Kala Beach</span></div>
+ <div>
+  <h2>Empezamos por las reservas de Kala</h2>
+  <p class="sub">Hoy las reservas de Kala Beach van por CoverManager. Es el primer paso natural: el que más se nota y el que antes se amortiza.</p>
+  <table class="cmp stack">
+   <thead><tr><th></th><th>Con CoverManager</th><th>Plataforma propia</th></tr></thead>
+   <tbody>
+   <tr><td>Coste</td><td>Una cuota todos los meses</td><td>Inversión única y mantenimiento</td></tr>
+   <tr><td>Clientes</td><td>Guardados en su plataforma</td><td>En vuestro servidor, a vuestro nombre</td></tr>
+   <tr><td>Imagen</td><td>Un formulario genérico</td><td>Con la imagen y las zonas de Kala</td></tr>
+   <tr><td>Grupo</td><td>Kala va por su cuenta</td><td>La base de todo Run Run</td></tr>
+   </tbody>
+  </table>
+  <a class="btn" href="https://propuestas.reganconsulting.es/kalabeach">Probar la demo de reservas</a>
+ </div>
+</div></section>
+
+<style>
+.ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.ctrl div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.ctrl b{display:block;font-size:18px;margin-bottom:6px}.ctrl p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:960px){.ctrl{grid-template-columns:1fr 1fr}}@media(max-width:560px){.ctrl{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+ <h2>Vuestro sistema, vuestras reglas</h2>
+ <p class="sub">A este tamaño, lo importante no es solo que funcione: es quién controla los datos y quién ve qué.</p>
+ <div class="ctrl">
+  <div><b>Propiedad total</b><p>Servidor, base de datos y dominios a nombre del grupo. Se puede exportar todo cuando queráis.</p></div>
+  <div><b>Permisos por puesto</b><p>El encargado de sala ve su local; el equipo de eventos, los suyos; dirección, todo.</p></div>
+  <div><b>Privacidad en orden</b><p>Consentimientos de cada cliente guardados por marca y por canal, como pide la protección de datos.</p></div>
+  <div><b>Copias y soporte</b><p>Copias de seguridad, actualizaciones y una persona de referencia que conoce vuestro sistema.</p></div>
+ </div>
+</div></section>
+
+<style>
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:22px;border-top:2px solid #ffffff2a}
+.ph2{position:relative;padding-right:20px}
+.ph2 i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#0C2722;border:2px solid #9ECAB7;font-style:normal;font-weight:800;color:#9ECAB7;margin-bottom:16px;position:relative}
+.ph2.on i{background:#9ECAB7;color:#061A16}
+.ph2 b{display:block;font-size:19px}.ph2 small{display:block;color:#9ECAB7;font-weight:700;margin:2px 0 8px}
+.ph2 p{margin:0;color:#b9ccc5;font-size:15px}
+@media(max-width:860px){.road{grid-template-columns:1fr;gap:26px}.road::before{left:21px;right:auto;top:0;bottom:0;border-top:0;border-left:2px solid #ffffff2a}.ph2{display:grid;grid-template-columns:44px 1fr;column-gap:16px}.ph2 i{grid-row:span 3;margin:0}}
+</style>
+<section class="band dark"><div class="wrap">
+ <h2>Paso a paso, sin parar nada</h2>
+ <p class="sub">Cada fase funciona por sí sola desde el primer día. El grupo decide cuándo se suma cada marca.</p>
+ <div class="road">
+  <div class="ph2 on"><i>1</i><b>Kala Beach</b><small>Reservas</small><p>Web de reservas, panel de sala, fichas de cliente y asistente de IA en WhatsApp. Pasamos los clientes de CoverManager.</p></div>
+  <div class="ph2"><i>2</i><b>Restauración</b><small>Date Pizza y catering</small><p>Reservas, pedidos y presupuestos, con la misma base de clientes.</p></div>
+  <div class="ph2"><i>3</i><b>Ocio y eventos</b><small>Out Now, Ticketlop, La Raqueta, Carrozas</small><p>Eventos, entradas y contrataciones conectados a la ficha de cada cliente.</p></div>
+  <div class="ph2"><i>4</i><b>Dirección</b><small>Todo el grupo</small><p>Panel global, resumen diario con IA, campañas automáticas entre marcas y programa de fidelización.</p></div>
+ </div>
+</div></section>
+
+<style>
+.inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pill{display:grid;gap:14px}
+.pill>div{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.pill i{font-style:normal;width:48px;height:48px;border-radius:14px;background:var(--pine);color:#fff;display:grid;place-items:center;font-weight:800}
+.pill b{display:block;font-size:18px}.pill span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.inv{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap inv">
+ <div>
+  <h2>Una inversión, no una cuota más</h2>
+  <p class="sub">El sistema se paga una vez y pasa a ser del grupo. Después solo hay un mantenimiento para tenerlo siempre al día. Cada marca que se suma aprovecha lo que ya está hecho.</p>
+  <p class="sub">La propuesta económica la ajustamos tras la auditoría, según las marcas y las fases que queráis abordar.</p>
+ </div>
+ <div class="pill">
+  <div><i>1</i><div><b>Auditoría gratuita</b><span>Vemos cómo trabaja cada marca y qué herramientas pagáis hoy.</span></div></div>
+  <div><i>2</i><div><b>Desarrollo por fases</b><span>Inversión única por cada fase. Sin cuotas por marca.</span></div></div>
+  <div><i>3</i><div><b>Mantenimiento</b><span>Alojamiento, copias, soporte y mejoras continuas.</span></div></div>
+ </div>
+</div></section>
+
+<style>
+.cta{position:relative;color:#fff;background:#061A16 url(img/rrss.jpg) center/cover}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061A16f5 0%,#061A16d0 50%,#061A1655 100%)}
+.cta .wrap{position:relative;max-width:1240px}
+.cta h2{max-width:12em}
+.cta p{color:#d3e1db;font-size:18px;max-width:32em}
+.cta dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:22px 0 28px;max-width:28em}.cta dt{font-weight:700}.cta dd{margin:0;color:#d3e1db}
+.foot{background:#061A16;color:#8fa79e;font-size:14px;padding:22px max(5vw,16px);text-align:center;border-top:1px solid #ffffff14}
+</style>
+<section class="band cta" id="contacto"><div class="wrap">
+ <h2>Te lo enseño funcionando</h2>
+ <p>Me paso por Kala o por vuestras oficinas cuando os venga bien y lo vemos con calma, con la demo delante. Sin compromiso.</p>
+ <dl><dt>Carla Martínez</dt><dd>Regan Consulting</dd><dt>WhatsApp</dt><dd>+34 614 26 25 45</dd><dt>Email</dt><dd>carla@reganconsulting.es</dd><dt>Web</dt><dd>reganconsulting.es</dd></dl>
+ <a class="btn" href="https://wa.me/34614262545">Escribir por WhatsApp</a>
+</div></section>
+<footer class="foot">Regan Consulting · soluciones digitales para empresas de Canarias · <a href="https://reganconsulting.es">reganconsulting.es</a></footer>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
