@@ -73,8 +73,9 @@ dialog::backdrop{background:rgba(15,26,33,.75)}
 .dark{background:var(--night);color:#fff}
 .dark .lead{color:#b6c3cb}
 .vr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.pano{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;cursor:grab;background-size:auto 100%;background-repeat:no-repeat;background-color:#000;touch-action:pan-y;user-select:none}
-.pano:active{cursor:grabbing}
+.pano{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#000}
+.pano .badge,.pano .hint{z-index:5;pointer-events:none}
+.pnlm-container{background:#000}
 .pano .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(15,26,33,.8);font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;white-space:nowrap}
 .pano .badge{position:absolute;top:14px;left:14px;background:var(--blue);font-size:12px;font-weight:800;padding:6px 10px;border-radius:4px;letter-spacing:.05em}
 .vr ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
@@ -137,6 +138,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  header .btn{padding:9px 12px;font-size:13px;white-space:nowrap}
 }
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 </head>
 <body>
 <div class="demobar">Demo preparada por Regan Consulting para VOGArquitectos · fotos y fichas de su propia web</div>
@@ -186,9 +189,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </dialog>
 
 <section class="band dark" id="3d"><div class="wrap vr">
-  <div class="pano" id="pano" style="background-image:url('https://vogarquitectos.com/wp-content/uploads/2023/07/P3_Clinica_CarlaIbanez_BANNER.jpg')">
+  <div class="pano" id="pano">
     <span class="badge">VISTA 360º</span>
-    <span class="hint">← Arrastre para mirar alrededor →</span>
+    <span class="hint">Arrastre para mirar en cualquier dirección</span>
   </div>
   <div>
     <span class="eyebrow">Realidad virtual</span>
@@ -199,7 +202,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <li>Imágenes y vídeos 360º para comparar acabados y materiales.</li>
       <li>Cambios sobre el modelo en la misma reunión, sin esperar a nuevos planos.</li>
     </ul>
-    <p class="photo-note">Vista de ejemplo montada con una imagen panorámica de la Clínica Carla Ibáñez, de su web. Aquí irían sus propios recorridos 360º.</p>
+    <p class="photo-note">Imagen 360º de ejemplo, de internet (Poly Haven, uso libre). Aquí irían los recorridos 360º de sus propios proyectos.</p>
   </div>
 </div></section>
 
@@ -320,13 +323,7 @@ function openP(id){const p=P.find(x=>x.id===id);const imgs=p.gp?[p.gp].concat(p.
  fxThumbs.innerHTML='';imgs.forEach((s,i)=>{const t=document.createElement('img');t.src=U+s;t.alt='';t.loading='lazy';t.onclick=()=>set(i);fxThumbs.appendChild(t)});set(0);ficha.showModal()}
 ficha.addEventListener('click',e=>{if(e.target===ficha)ficha.close()});
 /* 360 */
-const pano=document.getElementById('pano');let px=0,down=false,sx=0,dir=-1;
-const lim=()=>Math.min(0,pano.clientWidth-pano.clientHeight*1000/341);
-const mv=x=>{px=Math.max(lim(),Math.min(0,x));pano.style.backgroundPosition=px+'px 0'};
-pano.addEventListener('pointerdown',e=>{down=true;sx=e.clientX-px;pano.setPointerCapture(e.pointerId)});
-pano.addEventListener('pointermove',e=>{if(down)mv(e.clientX-sx)});
-pano.addEventListener('pointerup',()=>down=false);
-setInterval(()=>{if(down)return;if(px<=lim())dir=1;if(px>=0)dir=-1;mv(px+dir*0.5)},30);
+pannellum.viewer('pano',{type:'equirectangular',panorama:'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lebombo.jpg',autoLoad:true,autoRotate:-2,autoRotateInactivityDelay:4000,showControls:false,mouseZoom:false,hfov:105,yaw:-20,pitch:-5,crossOrigin:'anonymous'});
 /* formulario */
 const data={};let step=0;const qs=[...document.querySelectorAll('.q')],bars=[...document.querySelectorAll('.prog i')];
 document.querySelectorAll('.opts').forEach(o=>o.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;[...o.children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on');data[o.dataset.k]=e.target.textContent}));
