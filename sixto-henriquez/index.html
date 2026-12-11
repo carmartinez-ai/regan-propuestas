@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta para Centro Veterinario Sixto Henríquez</title>
+<meta name="claude:search" content="Propuesta digital de Regan Consulting para un centro veterinario de Tafira Baja: maqueta de web propia con fotos, servicios, equipo, reseñas y mapa real; cita online conectada a la agenda; recordatorios automáticos por WhatsApp; ficha de Google y display de reseñas NFC. Página en azul mar y naranja con fotos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y claro, para veterinarios sin perfil técnico: cada cosa explicada con calma
+   IDEA: la web que la clínica todavía no tiene, enseñada como si ya estuviera publicada, y después cada mejora explicada paso a paso
+   PICTURE: fotos reales (paciente de su ficha de Google, su fachada) y fotos de ejemplo marcadas como tales
+   COLOUR and TYPE: azul mar #12324a, naranja atardecer #e8732c, blanco; Figtree de trazo sólido
+   LAYOUT: barra, portada, hallazgos, web de muestra en navegador, cuatro soluciones explicadas, cierre */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a24);--ink:light-dark(#14212b,#eef3f6);--soft:light-dark(#55667a,#a9b9c4);--sea:#12324a;--sea2:light-dark(#eaf1f6,#162a38);--sun:#e8732c;--sun2:light-dark(#fdf0e7,#3a2416);--line:light-dark(#dde6ec,#24394a);--card:light-dark(#ffffff,#132431)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;font-weight:500;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0;font-weight:800}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+p{margin:0}img{display:block;max-width:100%}.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font:700 16px Figtree,sans-serif;cursor:pointer;text-decoration:none;background:var(--sun);color:#fff}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.cap{font-size:13px;color:var(--soft);margin-top:6px}.lead{font-size:18px;color:var(--soft);margin-top:12px;max-width:46em}
+.steps{counter-reset:s;list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block;font-size:17px}.steps span{color:var(--soft)}
+.gains{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.gains div{background:var(--sun2);border-radius:16px;padding:16px}.gains b{display:block;font-size:16.5px;margin-bottom:4px}.gains span{font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);color:#fff;padding:14px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}.top span{opacity:.8;font-size:14px}
+.intro{background:var(--sea);color:#fff;padding-top:12px}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.intro h1{font-size:clamp(34px,4.6vw,52px)}.intro .lead{color:#fff;opacity:.88}
+.intro .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px -30px #000}
+.hero-ph .cap{color:#fff;opacity:.7}
+@media(max-width:820px){.intro .wrap{grid-template-columns:1fr}.hero-ph img{aspect-ratio:4/3}}
+</style>
+<div class="top"><div class="wrap"><b>Regan Consulting</b><span>Propuesta para Centro Veterinario Sixto Henríquez · Tafira Baja</span></div></div>
+<section class="band intro">
+  <div class="wrap">
+    <div>
+      <h1>Sus clientes ya hablan muy bien de ustedes. Ahora toca que la clínica tenga su propia casa en internet.</h1>
+      <p class="lead">Un 4,8 con 213 reseñas en Google es una reputación que cuesta años construir. En esta página les enseñamos cómo quedaría su web y cuatro mejoras pensadas para que el día a día de la clínica sea más cómodo: citas por internet, avisos automáticos a los clientes, su ficha de Google y un display para conseguir más reseñas.</p>
+      <div class="acts"><a class="btn" href="#demo">Ver su web de muestra</a><a class="btn ghost" href="#soluciones">Ver las mejoras</a></div>
+    </div>
+    <figure class="hero-ph" style="margin:0"><img src="img_perro.jpg" alt="Labrador sonriendo en la orilla al atardecer"><figcaption class="cap">Foto de un paciente, publicada por un cliente en su ficha de Google.</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
+.find{background:var(--sea2);border-radius:18px;padding:22px}.find strong{display:block;font-size:18px;margin-bottom:6px}.find p{color:var(--soft);font-size:15.5px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Lo que hemos visto al buscarles en internet</h2>
+    <p class="lead">La reputación ya la tienen. Lo que falta es que lo que la gente ve de la clínica en internet lo controlen ustedes.</p>
+    <div class="grid3">
+      <div class="find"><strong>Su ficha de Google no está a nombre de la clínica</strong><p>En la ficha aparece el aviso «Reclamar esta empresa». Eso significa que nadie de la clínica la gestiona: no pueden responder reseñas, poner sus fotos ni corregir el horario. Hoy la foto de portada la ha subido un cliente.</p></div>
+      <div class="find"><strong>No tienen página web</strong><p>Google muestra «Añadir sitio web». Quien les busca termina en guías y directorios de terceros, con datos que ustedes no han escrito y que no siempre son correctos.</p></div>
+      <div class="find"><strong>Horarios distintos según dónde se mire</strong><p>En unos sitios aparece que cierran a las 20:00 y en otros a las 20:30. Un cliente que va justo de hora no sabe a cuál hacer caso.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.demo{background:var(--sun2)}
+.browser{margin-top:28px;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 30px 70px -40px #0008;border:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:light-dark(#eef1f3,#1b2f3d)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#cfd6db}
+.url{flex:1;background:var(--card);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site nav{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;padding:16px clamp(16px,3vw,36px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;line-height:1.1}.logo small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
+.paw{width:40px;height:40px;border-radius:12px;background:var(--sea);display:grid;place-items:center;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:15px}.links a{color:inherit;text-decoration:none}
+.shero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:clamp(20px,3vw,40px) clamp(16px,3vw,36px);align-items:center}
+.shero h3{font-size:clamp(28px,3.4vw,42px)}.shero p{margin-top:12px;color:var(--soft);font-size:17px}
+.rate{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:700}.stars{color:#f2b01e;letter-spacing:2px;font-size:18px}
+.shero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.shero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.sec{padding:clamp(20px,3vw,40px) clamp(16px,3vw,36px);border-top:1px solid var(--line)}
+.sec h3{font-size:clamp(24px,2.8vw,32px)}
+@media(max-width:720px){.shero{grid-template-columns:1fr}}
+</style>
+<section class="band demo" id="demo">
+  <div class="wrap">
+    <h2>Así podría verse su web</h2>
+    <p class="lead">Una página sencilla, que se ve bien en el móvil y responde a lo que los clientes suelen preguntar por teléfono: qué hacen, quiénes son, cuándo abren, dónde están y cómo pedir cita.</p>
+    <div class="browser">
+      <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">veterinariosixtohenriquez.es</div></div>
+      <div class="site">
+        <nav>
+          <div class="logo"><div class="paw"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg></div><div>Centro Veterinario<br>Sixto Henríquez<small>Tafira Baja · Las Palmas</small></div></div>
+          <div class="links"><a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#cita">Pedir cita</a><a href="#donde">Dónde estamos</a></div>
+        </nav>
+        <div class="shero">
+          <div>
+            <h3>Su veterinario de confianza en Tafira, para perros, gatos, aves y conejos</h3>
+            <p>Consulta, vacunas, cirugía y hospitalización con el trato cercano de siempre. Llame o reserve su cita desde aquí, a cualquier hora.</p>
+            <div class="rate"><span class="stars">★★★★★</span> 4,8 · 213 reseñas en Google</div>
+            <div class="acts"><a class="btn" href="#cita">Reservar cita</a><a class="btn ghost" href="#donde">928 35 43 09</a></div>
+          </div>
+          <figure style="margin:0"><img src="img_fachada.jpg" alt="Fachada amarilla de la clínica con el cartel Tafira Clínica Veterinaria"><figcaption class="cap">Su fachada, retocada para la muestra. En la web real iría una foto actual.</figcaption></figure>
+        </div>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.svc article{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.svc img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.svc div{padding:14px 16px 16px}.svc strong{display:block;font-size:17px}.svc p{font-size:14.5px;color:var(--soft);margin-top:4px}
+</style>
+        <div class="sec" id="servicios">
+          <h3>Servicios</h3>
+          <div class="svc" id="svc"></div>
+          <p class="cap">Imágenes de ejemplo. La lista de servicios la cerraríamos con ustedes.</p>
+        </div>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+.team figure{margin:0;background:var(--sea2);border-radius:18px;overflow:hidden}
+.team img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.team figcaption{padding:14px 16px 16px}.team b{display:block;font-size:17.5px}.team .role{color:var(--sun);font-weight:700;font-size:14.5px}
+.team p{font-size:14.5px;color:var(--soft);margin-top:6px}.team .cap{font-style:italic}
+</style>
+        <div class="sec" id="equipo">
+          <h3>Nuestro equipo</h3>
+          <div class="team">
+            <figure><img src="eq_1.jpg" alt="Veterinario con un golden retriever"><figcaption><b>Sixto Henríquez</b><span class="role">Veterinario director</span><p>Años cuidando a las mascotas de Tafira, con el trato cercano que destacan sus clientes.</p><p class="cap">Foto ficticia y texto de ejemplo, solo para la muestra.</p></figcaption></figure>
+            <figure><img src="eq_2.jpg" alt="Veterinaria con un gato atigrado"><figcaption><b>Maru</b><span class="role">Veterinaria</span><p>Consulta, vacunación y seguimiento de pacientes, también aves y conejos.</p><p class="cap">Foto ficticia y texto de ejemplo, solo para la muestra.</p></figcaption></figure>
+            <figure><img src="eq_3.jpg" alt="Auxiliar veterinaria con un cachorro de bichón"><figcaption><b>Nombre del auxiliar</b><span class="role">Auxiliar veterinaria</span><p>Recepción, peluquería y cuidado de los pacientes hospitalizados.</p><p class="cap">Foto ficticia y texto de ejemplo, solo para la muestra.</p></figcaption></figure>
+          </div>
+        </div>
+
+<style>
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.q{background:var(--sea);color:#fff;border-radius:16px;padding:18px}.q p{font-size:16.5px}.q span{display:block;margin-top:8px;font-size:13.5px;opacity:.75}
+</style>
+        <div class="sec">
+          <h3>Lo que dicen nuestros clientes</h3>
+          <div class="quotes">
+            <div class="q"><p>«He llevado mis perros desde hace muchos años y sigo repitiendo, por algo será.»</p><span>★★★★★ · Reseña de Google</span></div>
+            <div class="q"><p>«Veterinarios muy atentos y tratan a los animales como si fueran de ellos.»</p><span>★★★★★ · Reseña de Google</span></div>
+            <div class="q"><p>«Buenos profesionales, excelente trato con las mascotas y precios razonables.»</p><span>★★★★★ · Reseña de Google</span></div>
+          </div>
+        </div>
+
+<style>
+.place{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:20px;align-items:stretch}
+.mapc{display:block;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:260px}
+.mapc img{width:100%;height:100%;object-fit:cover}
+.mapc span{position:absolute;left:14px;bottom:14px}
+.hours{background:var(--sea2);border-radius:18px;padding:20px}
+.hours table{width:100%;border-collapse:collapse;margin-top:10px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line);font-weight:600}.hours td:last-child{text-align:right;white-space:nowrap}
+@media(max-width:720px){.place{grid-template-columns:1fr}}
+</style>
+        <div class="sec" id="donde">
+          <h3>Dónde estamos</h3>
+          <div class="place">
+            <a class="mapc" href="https://www.google.com/maps/place/Centro+Veterinario+Sixto+Henriquez/@28.0661022,-15.4582519,17z/data=!4m6!3m5!1s0xc4096818d587261:0xeb85f4a3cac183c4!8m2!3d28.0661022!4d-15.4582519!16s%2Fg%2F1q5bnk11h"><img src="img_mapa.jpg" alt="Mapa de Google con la ubicación de la clínica en Tafira Baja, junto al Jardín Canario"><span class="btn">Cómo llegar en Google Maps</span></a>
+            <div class="hours">
+              <h3 style="font-size:20px">Horario</h3>
+              <table>
+                <tr><td>Lunes a viernes</td><td>9:30–14:00 · 16:00–20:00</td></tr>
+                <tr><td>Sábado</td><td>Por confirmar</td></tr>
+                <tr><td>Domingo</td><td>Cerrado</td></tr>
+              </table>
+              <p style="margin-top:14px;font-weight:700">C. Piquillo, 9 · 35017 Tafira Baja<br>Junto al Jardín Canario<br>928 35 43 09</p>
+            </div>
+          </div>
+          <p class="cap">El mapa está conectado a su ficha real de Google Maps. El horario lo confirmaríamos con ustedes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sol{border-top:1px solid var(--line)}
+.sol .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sol.alt{background:var(--sea2)}
+.tag{display:inline-block;background:var(--sun);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+@media(max-width:860px){.sol .wrap{grid-template-columns:1fr}}
+.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;box-shadow:0 20px 50px -35px #0007}
+.form label{font-weight:700;font-size:14.5px;display:grid;gap:6px}
+.form select{font:600 16px Figtree,sans-serif;min-height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Figtree,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.slots button[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.ok{display:none;background:var(--sun2);border-radius:14px;padding:14px;font-weight:700}.ok.on{display:block}
+.agenda{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.agenda header{background:var(--sea);color:#fff;padding:10px 14px;font-weight:800;font-size:15px}
+.agenda div{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:14.5px}
+.agenda div b{color:var(--soft)}.agenda .new{background:var(--sun2);font-weight:700}
+</style>
+<div id="soluciones"></div>
+<section class="band sol" id="cita">
+  <div class="wrap">
+    <div>
+      <span class="tag">Mejora 1</span>
+      <h2>Reserva de citas por internet, conectada a su agenda</h2>
+      <p class="lead">Hoy, para pedir cita, el cliente tiene que llamar en horario de apertura, y muchas veces el teléfono suena mientras están atendiendo a un animal. Proponemos que, además del teléfono, el cliente pueda reservar desde la web o el móvil, a cualquier hora del día, y que esa cita aparezca sola en la agenda de la clínica.</p>
+      <ol class="steps">
+        <li><div><b>El cliente entra en su web</b><span>Elige el animal, el motivo de la visita (vacuna, revisión, peluquería…) y el día.</span></div></li>
+        <li><div><b>Solo ve los huecos que de verdad están libres</b><span>La web consulta su agenda en ese momento. Si una hora ya está cogida, no aparece. Nunca se dan dos citas a la misma hora.</span></div></li>
+        <li><div><b>La cita queda apuntada sola</b><span>En cuanto el cliente confirma, la cita aparece en la agenda de la clínica con su nombre, teléfono, animal y motivo. Nadie tiene que copiar nada.</span></div></li>
+        <li><div><b>El cliente recibe la confirmación por WhatsApp</b><span>Y el día antes, un recordatorio. Si no puede venir, lo avisa y el hueco queda libre para otro.</span></div></li>
+      </ol>
+      <div class="gains">
+        <div><b>Abierto 24 horas</b><span>Muchas citas se piden por la noche o el fin de semana, cuando la clínica está cerrada.</span></div>
+        <div><b>Menos teléfono</b><span>Menos interrupciones en plena consulta.</span></div>
+        <div><b>Menos olvidos</b><span>El recordatorio reduce las citas a las que nadie se presenta.</span></div>
+      </div>
+      <p class="cap" style="margin-top:14px">Ustedes deciden qué se puede reservar por internet y qué no (las urgencias, por ejemplo, siempre por teléfono). Si ya usan un programa veterinario, se conecta con él en vez de sustituirlo.</p>
+    </div>
+    <div>
+      <form class="form" id="f">
+        <b>Pruebe cómo lo vería un cliente</b>
+        <div><span style="font-weight:700;font-size:14.5px">¿Qué animal es?</span><div class="chips" id="chips" style="margin-top:8px"></div></div>
+        <label>Motivo<select id="mot"><option>Vacunación</option><option>Consulta general</option><option>Revisión</option><option>Peluquería</option></select></label>
+        <div><span style="font-weight:700;font-size:14.5px">Huecos libres mañana</span><div class="chips slots" id="slots" style="margin-top:8px"></div></div>
+        <button class="btn" type="submit">Confirmar cita</button>
+        <div class="ok" id="ok" role="status"></div>
+        <p class="cap">Demostración: no se envía nada.</p>
+      </form>
+      <div class="agenda" id="agenda"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.phone{background:#e9ded3;border-radius:18px;padding:14px;display:grid;gap:8px}
+.bub{background:#fff;color:#14212b;border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:14.5px;max-width:92%;box-shadow:0 1px 0 #0001}
+.bub.me{background:#d6f5c6;justify-self:end;border-radius:12px 12px 4px 12px}.bub small{display:block;text-align:right;color:#6b7780;font-size:12px;margin-top:2px}
+.kinds{display:grid;gap:10px;margin-top:20px}
+.kinds div{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15.5px}
+.kinds div::before{content:"";width:24px;height:24px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat;margin-top:1px}
+</style>
+<section class="band sol alt">
+  <div class="wrap">
+    <div>
+      <span class="tag">Mejora 2</span>
+      <h2>Avisos automáticos por WhatsApp a sus clientes</h2>
+      <p class="lead">Cada animal tiene su ficha con sus datos: cuándo se vacunó, cuándo le toca la siguiente dosis, la desparasitación, la última revisión. Hoy, acordarse de avisar a cada cliente depende de que alguien lo revise a mano, y con cientos de pacientes es imposible.</p>
+      <ol class="steps">
+        <li><div><b>El sistema revisa las fichas todos los días, solo</b><span>Sin que nadie de la clínica tenga que hacer nada, mira qué animales tienen algo pendiente en los próximos días.</span></div></li>
+        <li><div><b>Envía el aviso al dueño por WhatsApp</b><span>Un mensaje con el nombre del animal y lo que le toca, desde el WhatsApp de la clínica.</span></div></li>
+        <li><div><b>El cliente responde y reserva</b><span>Con una respuesta sencilla queda la cita pedida, o se le manda el enlace para elegir hueco.</span></div></li>
+      </ol>
+      <div class="kinds">
+        <div>Vacunas anuales y refuerzos de cachorros</div>
+        <div>Desparasitaciones internas y externas</div>
+        <div>Revisiones tras una cirugía o un tratamiento</div>
+        <div>Aviso de que el animal ya está listo tras peluquería o ingreso</div>
+        <div>Un mensaje a los clientes que hace tiempo que no vienen</div>
+      </div>
+      <div class="gains">
+        <div><b>Trabaja siempre</b><span>Todos los días, también cuando la clínica está cerrada.</span></div>
+        <div><b>Clientes cerca</b><span>El cliente siente que la clínica se acuerda de su animal y vuelve.</span></div>
+        <div><b>Más vacunas al día</b><span>Menos dosis que se pasan de fecha por olvido.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bub">Hola, Ana. A Toby le toca la vacuna anual la semana que viene. ¿Le reservamos cita? Responda 1 para mañana o 2 para tarde.<small>10:02</small></div>
+        <div class="bub me">2<small>10:15</small></div>
+        <div class="bub">Perfecto. Le hemos reservado el jueves a las 17:30. El miércoles le recordaremos la cita. Centro Veterinario Sixto Henríquez.<small>10:15</small></div>
+        <div class="bub">Hola, Ana. Toby ya está listo para recoger después de la peluquería. ¡Les esperamos!<small>12:40</small></div>
+      </div>
+      <p class="cap">Conversación de ejemplo con nombres inventados.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.ba div{border-radius:16px;padding:16px;font-size:15px}.ba .bef{background:var(--sun2)}.ba .aft{background:var(--sea);color:#fff}
+.ba b{display:block;margin-bottom:8px;font-size:15px}.ba ul{margin:0;padding-left:18px;display:grid;gap:4px}
+@media(max-width:520px){.ba{grid-template-columns:1fr}}
+</style>
+<section class="band sol">
+  <div class="wrap">
+    <div>
+      <span class="tag">Mejora 3</span>
+      <h2>Su ficha de Google, a nombre de la clínica y bien cuidada</h2>
+      <p class="lead">Cuando alguien en Tafira busca «veterinario cerca» en el móvil, lo primero que ve no es una web: es el mapa de Google con las clínicas de la zona, sus estrellas, sus fotos y un botón para llamar. Muchas personas deciden ahí mismo a cuál ir, sin entrar en ningún otro sitio. Por eso esa ficha es, en la práctica, el escaparate de la clínica.</p>
+      <ol class="steps">
+        <li><div><b>La ponemos a su nombre</b><span>Hacemos con ustedes la verificación que pide Google para que la ficha sea oficialmente de la clínica.</span></div></li>
+        <li><div><b>La dejamos completa y correcta</b><span>Horario real, teléfono, web, servicios, fotos de la clínica y del equipo.</span></div></li>
+        <li><div><b>Les enseñamos a responder reseñas</b><span>Contestar, también a las que no son buenas, es lo que más confianza da a quien está mirando.</span></div></li>
+      </ol>
+    </div>
+    <div class="ba">
+      <div class="bef"><b>Ahora</b><ul><li>Aviso «Reclamar esta empresa»</li><li>Sin página web</li><li>Portada con la foto de un cliente</li><li>Horario distinto según la web</li><li>Reseñas sin poder responder</li></ul></div>
+      <div class="aft"><b>Después</b><ul><li>Ficha verificada de la clínica</li><li>Enlace a su web y a la reserva de citas</li><li>Fotos propias de la clínica y el equipo</li><li>Horario correcto en todas partes</li><li>Reseñas respondidas por ustedes</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.disp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.disp img{width:100%;border-radius:20px;box-shadow:0 30px 60px -35px #0009}
+@media(max-width:760px){.disp{grid-template-columns:1fr}}
+</style>
+<section class="band sol alt">
+  <div class="wrap disp">
+    <figure style="margin:0"><img src="img_display.jpg" alt="Display de metacrilato con peana dorada para dejar reseñas en Google, con el nombre de la clínica, NFC y código QR"><figcaption class="cap">Simulación de cómo quedaría su display en el mostrador.</figcaption></figure>
+    <div>
+      <span class="tag">Mejora 4</span>
+      <h2>Un display en el mostrador para que les dejen más reseñas</h2>
+      <p class="lead">Casi todos los clientes contentos dirían que sí si se les pide una reseña, pero al llegar a casa se olvidan. El display lo resuelve en el momento: mientras pagan o recogen a su animal.</p>
+      <ol class="steps">
+        <li><div><b>El cliente acerca el móvil al display</b><span>Gracias al chip NFC, se abre directamente la pantalla para escribir la reseña de la clínica. Si su móvil no tiene NFC, escanea el código QR.</span></div></li>
+        <li><div><b>Pone sus estrellas y un comentario</b><span>En menos de un minuto, sin buscar nada en Google.</span></div></li>
+        <li><div><b>Su ficha sigue creciendo</b><span>Más reseñas recientes hacen que Google muestre más la clínica a quien busca veterinario por la zona.</span></div></li>
+      </ol>
+      <p class="cap" style="margin-top:14px">Metacrilato con peana, con el nombre de la clínica, NFC y QR, igual que los que ya tienen otros negocios de la isla.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{background:var(--sun);color:#fff}
+.end .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.end p{margin-top:10px;font-size:17px;max-width:40em}.end .btn{background:#fff;color:var(--sea)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}footer a{color:inherit}
+</style>
+<section class="band end">
+  <div class="wrap">
+    <div>
+      <h2>¿Lo vemos con calma en la clínica?</h2>
+      <p>Cada mejora funciona por separado, así que se puede empezar por la que más les ayude. Pasamos por la clínica, se lo enseñamos en el móvil y les explicamos por dónde empezaríamos.</p>
+    </div>
+    <a class="btn" href="https://reganconsulting.es">reganconsulting.es</a>
+  </div>
+</section>
+<footer>Propuesta de <a href="https://reganconsulting.es">Regan Consulting</a> · Gran Canaria · Las fotos marcadas como ficticias o de ejemplo son solo para la muestra.</footer>
+
+<script>
+{
+const svc=[["consulta","Consulta general","Revisiones, diagnóstico y seguimiento de cada paciente."],["vacunas","Vacunación y desparasitación","Calendario de vacunas al día, con aviso cuando toca."],["cirugia","Cirugía","Intervenciones programadas con información clara antes y después."],["hospital","Hospitalización","Ingreso y vigilancia cuando el caso lo necesita."],["exoticos","Aves y exóticos","Aves, conejos y otros animales que no todas las clínicas atienden."],["peluqueria","Peluquería","Baño, corte y cuidado del pelo."],["dental","Cuidado dental","Revisión y limpieza de la boca."]];
+document.getElementById('svc').innerHTML=svc.map(([k,t,d])=>`<article><img src="svc_${k}.jpg" alt="${t}" loading="lazy"><div><strong>${t}</strong><p>${d}</p></div></article>`).join('');
+const an=["Perro","Gato","Ave","Conejo","Otro"];let sel="Perro";
+const ch=document.getElementById('chips');
+const drawA=()=>{ch.innerHTML=an.map(a=>`<button type="button" aria-pressed="${a===sel}">${a}</button>`).join('')};
+drawA();ch.addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.textContent;drawA()}});
+const slots=["9:30","10:00","10:30","11:30","12:00","16:00","16:30","17:30","18:00","19:00"];const busy=new Set(["10:00","11:30","16:30","18:00"]);let hora="9:30";
+const sl=document.getElementById('slots');
+const drawS=()=>{sl.innerHTML=slots.map(h=>`<button type="button" ${busy.has(h)?'disabled':''} aria-pressed="${h===hora}">${h}</button>`).join('')};
+drawS();sl.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){hora=b.textContent;drawS()}});
+const base=[["9:30","Luna (gata) · Revisión"],["10:00","Rocky (perro) · Vacunación"],["11:30","Kiwi (ninfa) · Consulta"],["16:30","Coco (perro) · Peluquería"],["18:00","Nala (perra) · Revisión"]];
+const ag=document.getElementById('agenda');let extra=null;
+const drawG=()=>{const rows=base.filter(r=>!(extra&&r[0]===extra[0])).concat(extra?[extra]:[]).sort((a,b)=>parseFloat(a[0].replace(':','.'))-parseFloat(b[0].replace(':','.')));ag.innerHTML='<header>Agenda de la clínica · mañana</header>'+rows.map(r=>`<div class="${extra&&r===extra?'new':''}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')};
+base.shift();drawG();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const mot=document.getElementById('mot').value;extra=[hora,`Nuevo cliente (${sel.toLowerCase()}) · ${mot} · reservada por internet`];busy.add(hora);drawG();drawS();const ok=document.getElementById('ok');ok.textContent=`Cita confirmada mañana a las ${hora}. Le llegará la confirmación por WhatsApp. Mire cómo ha aparecido sola en la agenda de la clínica, abajo.`;ok.classList.add('on')});
+}
+</script>
+</body>
+</html>
