@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta · VOGArquitectos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: respetuoso, de usted, de estudio a estudio; reconoce su trabajo antes de proponer
+   IDEA: el contenido ya lo tienen (fotos, fichas, opiniones, 3D); falta el escaparate a su altura
+   PICTURE: navegador con su web nueva y fichas de proyecto
+   COLOUR and TYPE: azul de su logo, blanco y casi negro; Archivo y Manrope, trazo sólido
+   LAYOUT: portada a dos columnas, bandas a todo el ancho, maquetas protagonistas */
+:root{--blue:#4398c5;--blued:#2d7aa3;--ink:#17232b;--soft:#5b6870;--line:#e3e8eb;--bg:#fff;--mist:#f3f6f8;--sky:#eaf4fa;--night:#0f1a21}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Manrope,sans-serif;font-weight:800;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,4.8vw,56px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:70ch}
+.tag{display:inline-block;background:var(--sky);color:var(--blued);font-weight:800;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.lead{font-size:18px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700;background:#fff}
+.btn{display:inline-block;background:var(--blue);color:#fff;font:inherit;font-weight:800;border-radius:6px;padding:13px 22px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--blued)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.logoimg{height:34px;width:auto;margin-bottom:22px}
+.hero{background:linear-gradient(180deg,var(--sky),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+/* navegador */
+.browser{background:#fff;border-radius:10px;box-shadow:0 30px 70px -25px rgba(15,26,33,.45);overflow:hidden;border:1px solid var(--line)}
+.browser .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--mist);border-bottom:1px solid var(--line)}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#d5dbdf}
+.browser .bar span{margin-left:10px;background:#fff;border-radius:6px;padding:3px 12px;font-size:12.5px;color:var(--soft);flex:1}
+.bhead{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.bhead img{height:16px;width:auto}
+.bhead b{background:var(--blue);color:#fff;font-size:11px;padding:6px 10px;border-radius:4px}
+.bhero{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;padding:18px;align-items:center}
+.bhero h4{font:800 21px/1.1 Archivo;margin:0 0 8px}
+.bhero p{font-size:12px;color:var(--soft);margin:0}
+.bhero img{border-radius:4px;aspect-ratio:4/3;object-fit:cover}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 18px 18px}
+.bgrid div{font-size:11px;font-weight:800}
+.bgrid img{aspect-ratio:16/10;object-fit:cover;border-radius:3px;margin-bottom:5px}
+/* hallazgos */
+.found{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.card.good{border-top:3px solid var(--blue)}
+.card h3{margin-bottom:8px}
+.card p{margin:0;color:var(--soft)}
+.opp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.opp .card .k{font:800 13px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+/* web nueva */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.shot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.fichamock{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,26,33,.45);display:grid;grid-template-columns:1.3fr 1fr}
+.fichamock .ph{background:var(--night)}
+.fichamock .ph img{width:100%;height:100%;object-fit:cover;min-height:240px}
+.fichamock .in{padding:20px}
+.fichamock small{display:block;color:var(--blue);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.fichamock h4{font:800 22px Archivo;margin:6px 0 12px}
+.fichamock dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;margin:0 0 14px}
+.fichamock dt{color:var(--soft);font-weight:700}.fichamock dd{margin:0;font-weight:700}
+.fichamock .b{display:inline-block;background:var(--blue);color:#fff;font-size:12px;font-weight:800;padding:8px 12px;border-radius:4px}
+.thumbs{display:flex;gap:4px;margin-top:6px}
+.thumbs img{width:25%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+/* formulario + CRM */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.crm{background:#fff;border-radius:10px;border:1px solid var(--line);overflow:hidden;font-size:14px}
+.crm .h{display:flex;justify-content:space-between;padding:12px 16px;background:var(--night);color:#fff;font-weight:800}
+.crm .row{display:grid;grid-template-columns:1.3fr 1fr auto;gap:10px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.crm .row small{display:block;color:var(--soft)}
+.pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.p1{background:#fff1d6;color:#8a5a00}.p2{background:var(--sky);color:var(--blued)}.p3{background:#e3f5e8;color:#1c7a3d}
+.steps{display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps li b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
+/* área de cliente */
+.dark{background:var(--night);color:#fff}
+.dark .lead,.dark .card p{color:#b6c3cb}
+.dark .card{background:#172630;border-color:#263843}
+.portal{background:#fff;color:var(--ink);border-radius:10px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.portal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.portal .top img{height:16px;width:auto}
+.portal h4{font:800 19px Archivo;margin:0 0 4px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:16px 0 6px}
+.tl i{height:6px;border-radius:9px;background:var(--line)}.tl i.ok{background:var(--blue)}.tl i.now{background:repeating-linear-gradient(90deg,var(--blue) 0 6px,#a9d2e8 6px 12px)}
+.tll{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:10.5px;color:var(--soft);font-weight:700}
+.docs{display:grid;gap:8px;margin-top:16px}
+.docs div{display:flex;justify-content:space-between;align-items:center;background:var(--mist);border-radius:6px;padding:10px 12px;font-size:13.5px;font-weight:700}
+.docs span{color:var(--blue);font-size:12.5px}
+/* whatsapp */
+.ex{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.ex .k{font:800 13px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.ex ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.wa{background:#e7f8ec;border-radius:12px 12px 12px 2px;padding:12px 14px;font-size:14px;margin-top:16px;max-width:420px}
+.wa b{display:block;font-size:12.5px;color:#1c7a3d;margin-bottom:4px}
+.wa .bt{display:flex;gap:8px;margin-top:10px}
+.wa .bt span{background:#fff;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:800;color:#1c7a3d}
+/* display reseñas */
+.disp{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+.acr{width:190px;height:250px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(232,242,248,.85));border:1px solid #cfdde6;box-shadow:inset 0 0 0 6px rgba(255,255,255,.7),0 24px 40px -18px rgba(15,26,33,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;padding:16px}
+.acr::after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.65) 48%,transparent 56%)}
+.acr img{width:130px;height:auto}
+.acr small{font-size:11px;font-weight:800;text-align:center;color:var(--ink)}
+.qr{width:84px;height:84px;background:#fff;padding:6px;border-radius:4px;display:grid;grid-template-columns:repeat(9,1fr);gap:1px}
+.qr i{background:var(--ink)}.qr i.w{background:#fff}
+.nfc{font-size:10px;font-weight:800;color:var(--blued);display:flex;align-items:center;gap:4px}
+.peana{width:150px;height:16px;background:linear-gradient(#e9eef1,#c9d3d9);border-radius:3px 3px 8px 8px;margin-top:-4px;box-shadow:0 10px 14px -8px rgba(0,0,0,.35)}
+/* cierre */
+.cta{text-align:left}
+.ways{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ways a,.ways span{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:9px 16px;font-weight:800;font-size:14.5px;text-decoration:none}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center;border-top:1px solid var(--line)}
+@media(max-width:960px){
+ .hero .wrap,.shot,.found,.grid2{grid-template-columns:1fr}
+ .opp,.feat{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+ .opp,.feat{grid-template-columns:1fr}
+ .fichamock{grid-template-columns:1fr}
+ .bhero{grid-template-columns:1fr}
+ .crm .row{grid-template-columns:1fr auto}.crm .row .m{display:none}
+}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <img class="logoimg" src="https://vogarquitectos.com/wp-content/uploads/2023/04/Logo_VOGArquitectos.png" alt="VOGArquitectos">
+   <div class="tag">Propuesta para VOGArquitectos · Tafira Baja</div>
+   <h1>Sus proyectos ya hablan por ustedes. Les proponemos un escaparate a su altura.</h1>
+   <p class="lead">Una web nueva con cada proyecto bien contado y sus recorridos 3D a la vista, un formulario que les trae los encargos ya ordenados y, por detrás, herramientas que les ahorran llamadas y mensajes.</p>
+   <div class="chips"><span>Web nueva</span><span>Fichas de proyecto</span><span>Recorridos 3D y 360º</span><span>Encargos ordenados</span><span>Área de cliente</span><span>WhatsApp automático</span><span>Reseñas en Google</span></div>
+   <div class="links"><a class="btn" href="demo/" target="_blank" rel="noopener">Ver la demo de su web</a><a class="btn ghost" href="demo/#cuentenos" target="_blank" rel="noopener">Probar el formulario</a></div>
+  </div>
+  <div class="browser" aria-hidden="true">
+   <div class="bar"><i></i><i></i><i></i><span>vogarquitectos.com</span></div>
+   <div class="bhead"><img src="https://vogarquitectos.com/wp-content/uploads/2023/04/Logo_VOGArquitectos.png" alt=""><b>Cuéntenos su proyecto</b></div>
+   <div class="bhero"><div><h4>Su casa, antes de existir, ya la puede recorrer.</h4><p>Obra nueva, reformas, locales y legalizaciones, diseñados en 3D desde el primer boceto.</p></div><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P2_T98_001.jpg" alt=""></div>
+   <div class="bgrid">
+    <div><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P1_destacada-960x480.png" alt="">T-190 · Telde</div>
+    <div><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P3_destacada-960x480.png" alt="">Clínica Carla Ibáñez</div>
+    <div><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P10_destacada-960x480.png" alt="">Mar y Sal · Arinaga</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Lo que hemos visto al conocerles</h2>
+  <p class="lead">Tienen lo más difícil, y lo que no se puede improvisar: buen trabajo y clientes contentos. Por eso creemos que hay mucho que ganar con poco esfuerzo por su parte.</p>
+  <div class="found">
+   <div class="card good"><h3>12 proyectos con fotos de mucha calidad</h3><p>Viviendas en Telde, Arucas, El Rosario y Arinaga, clínicas, locales y un concurso en Mallorca, cada uno con su ficha de superficie, lugar y año.</p></div>
+   <div class="card good"><h3>Clientes que les recomiendan</h3><p>Las opiniones de Carla, Miguel y Juan Carlos destacan justo lo que les diferencia: el gusto en el diseño, la cercanía y ver el proyecto en 3D antes de construirlo.</p></div>
+  </div>
+  <h3 style="margin-top:40px">Dónde vemos margen para lucirlo más</h3>
+  <div class="opp">
+   <div class="card"><div class="k">Portada</div><h3>Que la primera imagen llegue al momento</h3><p>En nuestras visitas, el carrusel de la portada tardaba en cargar y se veía un espacio en blanco antes de las fotos. En el móvil, esos primeros segundos deciden si alguien sigue mirando.</p></div>
+   <div class="card"><div class="k">Proyectos</div><h3>Que cada proyecto se encuentre a la primera</h3><p>Sus fichas con datos ya existen, pero desde la portada se llega a categorías y en la página de proyectos las fotos pasan en un carrusel sin nombre. Merecen estar a un clic.</p></div>
+   <div class="card"><div class="k">3D y 360º</div><h3>Que lo que les distingue se pueda tocar</h3><p>Los recorridos virtuales y las imágenes 360º se explican en la web, pero aún no se pueden ver. Es lo que más convence a un cliente que duda entre varios estudios.</p></div>
+   <div class="card"><div class="k">Google</div><h3>Que su ficha cuente lo mismo que su web</h3><p>Su perfil de Google todavía no tiene reseñas, horario ni fotos propias, y es lo primero que ve quien busca «arquitecto en Las Palmas». Esas opiniones tan buenas hoy solo están en su página de contacto.</p></div>
+   <div class="card"><div class="k">Contacto</div><h3>Que el primer mensaje ya traiga el encargo</h3><p>Hoy el contacto llega por teléfono, correo o WhatsApp, sin saber de antemano qué tipo de obra es, dónde ni para cuándo. Unas pocas preguntas bien hechas ahorran muchas llamadas.</p></div>
+   <div class="card"><div class="k">Detalles</div><h3>Una web hecha para ustedes, no adaptada</h3><p>Pequeños restos de la plantilla, como el buscador en inglés o un botón de filtro que se parte en dos líneas, desaparecen con una web hecha a medida y fácil de mantener.</p></div>
+  </div>
+  <p class="note">Todo esto es fácil de mejorar, porque el contenido ya lo tienen: solo hay que presentarlo de otra manera.</p>
+ </div>
+</section>
+
+<section class="band" style="background:var(--mist)">
+ <div class="wrap">
+  <div class="shot">
+   <div>
+    <h2>Su web nueva: cada proyecto, con su historia</h2>
+    <p class="lead">Hemos montado una demo con sus propias fotos y los datos de sus fichas, para que vean cómo quedaría. Rápida, limpia y con el azul de su marca.</p>
+    <p>Al pulsar un proyecto se abre su ficha con la galería completa, la superficie, el lugar y la fase, y un botón de «Quiero algo parecido» que lleva directamente al formulario. El cliente pasa de mirar a pedir sin buscar dónde.</p>
+    <div class="links"><a class="btn" href="demo/#proyectos" target="_blank" rel="noopener">Abrir la demo</a></div>
+   </div>
+   <div class="fichamock" aria-hidden="true">
+    <div class="ph"><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P8_ElCortijo_002.jpg" alt=""></div>
+    <div class="in"><small>Residencial</small><h4>Vivienda N</h4>
+     <dl><dt>Superficie</dt><dd>232 m²</dd><dt>Lugar</dt><dd>El Cortijo de San Ignacio, Telde</dd></dl>
+     <span class="b">Quiero algo parecido</span>
+     <div class="thumbs"><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P8_ElCortijo_001.jpg" alt=""><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P8_ElCortijo_003.jpg" alt=""><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P8_ElCortijo_004.jpg" alt=""><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P8_ElCortijo_006.jpg" alt=""></div>
+    </div>
+   </div>
+  </div>
+  <div class="feat">
+   <div class="card"><h3>Portada que carga al instante</h3><p>Su mejor fotografía nada más entrar, sin esperas ni pantallas en blanco, también en el móvil y con poca cobertura.</p></div>
+   <div class="card"><h3>Recorridos 3D y 360º dentro de la web</h3><p>El visitante arrastra con el dedo y mira alrededor de la estancia. En la demo hay una vista de ejemplo con una imagen del proyecto JT6.</p></div>
+   <div class="card"><h3>Antes y después</h3><p>Proyectos como la Clínica Carla Ibáñez lucen mucho más con la comparación del local vacío y el resultado terminado.</p></div>
+   <div class="card"><h3>Opiniones a la vista</h3><p>Sus testimonios en la portada, junto a las reseñas de Google en cuanto empiecen a llegar.</p></div>
+   <div class="card"><h3>Pensada para Google</h3><p>Una página para cada servicio y zona: «legalizar vivienda Gran Canaria», «arquitecto reforma Telde», «cambio de uso local a vivienda», que es lo que la gente busca.</p></div>
+   <div class="card"><h3>Fácil de actualizar</h3><p>Añadir un proyecto nuevo es subir las fotos y rellenar sus datos. Y si lo prefieren, nos lo envían y lo publicamos nosotros.</p></div>
+  </div>
+  <p class="note">Las fotos de la propuesta y de la demo son las de su propia web.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Los encargos llegan ordenados</h2>
+  <p class="lead">En lugar de un simple «contacte con nosotros», el cliente responde a cuatro preguntas: qué quiere hacer, dónde, qué superficie tiene y para cuándo. Y ustedes reciben el encargo ya clasificado.</p>
+  <div class="grid2">
+   <div class="ex"><div class="k">Cómo funciona</div><h3>Del formulario a su panel, sin pasos intermedios</h3>
+    <ul class="steps">
+     <li><b>1</b><span>El cliente rellena el formulario en un minuto, desde la web o desde el enlace de su Instagram.</span></li>
+     <li><b>2</b><span>Ustedes reciben un aviso en el móvil con el resumen, y el cliente un mensaje de confirmación inmediato.</span></li>
+     <li><b>3</b><span>El encargo entra en su panel con su estado: nuevo, visita al solar, presupuesto enviado, aceptado.</span></li>
+     <li><b>4</b><span>Si un presupuesto lleva días sin respuesta, el sistema se lo recuerda para que nada se quede olvidado.</span></li>
+    </ul>
+    <p class="note">Pueden probarlo en la demo: al final se abre un WhatsApp con el resumen.</p>
+   </div>
+   <div class="crm" aria-hidden="true">
+    <div class="h"><span>Encargos</span><span>Diciembre</span></div>
+    <div class="row"><div><b>Reforma vivienda</b><small>Telde · 140 m²</small></div><div class="m"><small>Lo antes posible</small></div><span class="pill p1">Nuevo</span></div>
+    <div class="row"><div><b>Legalización</b><small>Santa Brígida · 95 m²</small></div><div class="m"><small>Este año</small></div><span class="pill p2">Visita al solar</span></div>
+    <div class="row"><div><b>Local comercial</b><small>Las Palmas de G.C. · 60 m²</small></div><div class="m"><small>6 meses</small></div><span class="pill p2">Presupuesto enviado</span></div>
+    <div class="row"><div><b>Obra nueva</b><small>Arucas · 220 m²</small></div><div class="m"><small>Este año</small></div><span class="pill p3">Aceptado</span></div>
+    <p class="note" style="padding:0 16px 12px;margin:0">Encargos de ejemplo.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark">
+ <div class="wrap shot">
+  <div>
+   <h2>Un área privada para cada cliente</h2>
+   <p class="lead">Un proyecto dura meses, y el cliente pregunta a menudo en qué punto está. Con su área privada lo ve él solo, con su usuario, desde el móvil.</p>
+   <div class="grid2" style="grid-template-columns:1fr">
+    <div class="card"><h3>Fases y licencia, siempre al día</h3><p>Anteproyecto, proyecto básico, licencia, ejecución y obra. Cuando ustedes cambian la fase, el cliente recibe un aviso.</p></div>
+    <div class="card"><h3>Planos, renders y recorridos en un solo sitio</h3><p>Sin cadenas de correos ni archivos perdidos en WhatsApp: cada versión queda guardada y fechada.</p></div>
+    <div class="card"><h3>Menos llamadas de «¿cómo va lo mío?»</h3><p>El cliente tiene la información sin pedirla, y ustedes ganan tiempo para diseñar.</p></div>
+   </div>
+  </div>
+  <div class="portal" aria-hidden="true">
+   <div class="top"><img src="https://vogarquitectos.com/wp-content/uploads/2023/04/Logo_VOGArquitectos.png" alt=""><span class="pill p2">Área de cliente</span></div>
+   <h4>Reforma de vivienda · Telde</h4>
+   <div style="font-size:13px;color:var(--soft)">Fase actual: <b style="color:var(--ink)">Licencia municipal en trámite</b></div>
+   <div class="tl"><i class="ok"></i><i class="ok"></i><i class="now"></i><i></i><i></i></div>
+   <div class="tll"><span>Anteproyecto</span><span>Básico</span><span>Licencia</span><span>Ejecución</span><span>Obra</span></div>
+   <div class="docs">
+    <div>Recorrido 360º · salón y cocina<span>Abrir</span></div>
+    <div>Planos proyecto básico · v2<span>Descargar</span></div>
+    <div>Solicitud de licencia presentada<span>Ver</span></div>
+   </div>
+   <p class="note" style="margin-bottom:0">Proyecto de ejemplo.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Y por detrás, lo que les quita trabajo</h2>
+  <p class="lead">Con visitas a solares, reuniones y obras en marcha, cada llamada y cada mensaje cuenta. Esto es lo que podríamos implantar, por fases y solo si les encaja.</p>
+  <div class="grid2">
+   <div class="ex"><div class="k">WhatsApp</div><h3>Avisos automáticos</h3><p>El cliente recibe la confirmación de la visita al solar o de la reunión en el estudio, un recordatorio el día antes y un aviso cuando su proyecto cambia de fase. Si necesita cambiar la cita, lo hace con un toque.</p>
+    <div class="wa"><b>VOGArquitectos</b>Hola, Laura. Le recordamos la visita a su vivienda mañana, jueves, a las 10:00, para tomar medidas. Cualquier cambio, responda a este mensaje.<div class="bt"><span>Confirmo</span><span>Cambiar hora</span></div></div>
+   </div>
+   <div class="ex"><div class="k">Google</div><h3>Reseñas en su ficha de Google</h3><p>Al entregar cada proyecto, el cliente recibe un mensaje con un enlace directo para dejar su opinión. Y en el estudio, una placa de metacrilato con su logo: el cliente acerca el móvil o escanea el código y escribe la reseña en segundos, sin aplicaciones ni registros. Además, ponemos su ficha al día con horario, fotos de sus proyectos y enlace a la web.</p>
+    <div class="disp" aria-hidden="true">
+     <div class="acr"><img src="https://vogarquitectos.com/wp-content/uploads/2023/04/Logo_VOGArquitectos.png" alt=""><div class="qr" id="qr"></div><div class="nfc">◉ Acerque su móvil · NFC</div><small>¿Le ha gustado su proyecto?<br>Cuéntelo en Google</small></div>
+     <div class="peana"></div>
+    </div>
+   </div>
+   <div class="ex"><div class="k">Teléfono</div><h3>Asistente que coge las llamadas</h3><p>Cuando están en obra o reunidos, atiende el 680 949 604: explica sus servicios, toma los datos de quien llama y qué necesita, y les deja el aviso en el panel. Lo que no sepa, lo apunta para que ustedes devuelvan la llamada.</p><ul><li>Mantienen su número de siempre</li><li>Atiende en español a cualquier hora</li><li>Ninguna llamada se pierde mientras están en un solar</li></ul></div>
+   <div class="ex"><div class="k">Seguimiento</div><h3>Presupuestos que no se enfrían</h3><p>Cada presupuesto enviado queda registrado. Si pasa una semana sin respuesta, se envía un mensaje amable de seguimiento, o se lo recordamos a ustedes para que llamen. Muchos encargos se pierden solo por no volver a preguntar.</p><ul><li>Saben en todo momento qué tienen pendiente</li><li>Sin hojas de cálculo ni notas sueltas</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sky)">
+ <div class="wrap cta">
+  <h2>Cómo trabajamos</h2>
+  <p>Empezamos con una auditoría gratuita de su presencia online y de cómo les llegan hoy los encargos. A partir de ahí les proponemos solo lo que tenga sentido para VOGArquitectos, por fases, y aprovechando todo el material que ya tienen: fotos, fichas, renders y opiniones.</p>
+  <h3 style="margin-top:28px">¿Lo vemos en su estudio?</h3>
+  <p>Estamos muy cerca de Tafira. Podemos pasar por el Polivalente III de lunes a viernes, de 10:00 a 13:00 o de 16:00 a 19:00. Si les resulta más cómodo, también por videollamada o WhatsApp.</p>
+  <div class="ways"><span>Reunión en su estudio</span><span>Videollamada</span><a href="https://wa.me/34614262545" target="_blank" rel="noopener">WhatsApp · 614 26 25 45</a></div>
+ </div>
+</section>
+
+<footer>Regan Consulting · Soluciones digitales para negocios de Canarias · <a href="https://reganconsulting.es">reganconsulting.es</a></footer>
+
+<script>
+// patrón decorativo del QR de la maqueta
+(()=>{const q=document.getElementById('qr');const on=new Set([0,1,2,6,7,8,9,11,15,17,18,19,20,24,25,26,30,32,34,38,40,41,43,47,49,54,55,56,58,60,62,63,64,65,67,69,70,72,74,75,76,78,80]);for(let i=0;i<81;i++){const e=document.createElement('i');if(!on.has(i))e.className='w';q.appendChild(e)}})();
+</script>
+</body>
+</html>

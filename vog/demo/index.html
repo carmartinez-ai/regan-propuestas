@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOGArquitectos · Estudio de arquitectura en Gran Canaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#4398c5;--blued:#2d7aa3;--ink:#17232b;--soft:#5b6870;--line:#e3e8eb;--bg:#ffffff;--mist:#f3f6f8;--night:#0f1a21}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Manrope,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,66px)}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(56px,7vw,110px) 0}
+.eyebrow{font:700 13px/1 Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:16px;display:block}
+.lead{font-size:18px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font:700 15px Manrope;border:0;border-radius:6px;padding:14px 22px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--blued)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.demobar{background:#fff7d6;color:#6b5600;text-align:center;font-size:13px;padding:7px 12px}
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+header img{height:30px;width:auto}
+nav{display:flex;gap:28px;font-weight:700;font-size:15px}
+nav a{text-decoration:none}nav a:hover{color:var(--blue)}
+/* portada */
+.hero{padding:clamp(36px,5vw,72px) 0 clamp(48px,6vw,90px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero-img{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:var(--mist)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img figcaption{position:absolute;left:14px;bottom:14px;background:#fff;font-size:13px;font-weight:700;padding:8px 12px;border-radius:4px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stats{display:flex;gap:clamp(20px,4vw,48px);margin-top:36px;flex-wrap:wrap}
+.stats b{display:block;font:800 30px Archivo;color:var(--ink)}
+.stats span{font-size:14px;color:var(--soft)}
+/* proyectos */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 30px}
+.filters button{font:700 14px Manrope;background:var(--mist);color:var(--ink);border:0;border-radius:99px;padding:9px 18px;cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{cursor:pointer;background:#fff;text-align:left;border:0;padding:0;font:inherit;color:inherit}
+.card .ph{aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:var(--mist)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card h3{margin:14px 0 4px;font-size:19px}
+.card .meta{font-size:14px;color:var(--soft)}
+.card .kind{display:inline-block;font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
+/* ficha */
+dialog{border:0;padding:0;width:min(1100px,94vw);max-height:92vh;border-radius:8px;overflow:auto}
+dialog::backdrop{background:rgba(15,26,33,.75)}
+.fx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.fx .main{background:var(--night);position:relative}
+.fx .main img{width:100%;height:100%;max-height:72vh;object-fit:contain}
+.fx .thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;background:var(--night)}
+.fx .thumbs img{width:76px;height:54px;object-fit:cover;opacity:.55;cursor:pointer;border-radius:2px;flex:none}
+.fx .thumbs img.on{opacity:1;outline:2px solid var(--blue)}
+.fx .info{padding:30px}
+.fx dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:20px 0 26px;font-size:15px}
+.fx dt{font-weight:800;color:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.fx dd{margin:0;font-weight:600}
+.close{position:absolute;top:10px;right:10px;z-index:3;background:#fff;border:0;border-radius:99px;width:38px;height:38px;font-size:20px;cursor:pointer}
+/* 3D */
+.dark{background:var(--night);color:#fff}
+.dark .lead{color:#b6c3cb}
+.vr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.pano{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;cursor:grab;background-size:auto 100%;background-repeat:repeat-x;touch-action:pan-y;user-select:none}
+.pano:active{cursor:grabbing}
+.pano .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(15,26,33,.8);font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;white-space:nowrap}
+.pano .badge{position:absolute;top:14px;left:14px;background:var(--blue);font-size:12px;font-weight:800;padding:6px 10px;border-radius:4px;letter-spacing:.05em}
+.vr ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.vr li{padding-left:28px;position:relative}
+.vr li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:2px;background:var(--blue)}
+/* antes/después */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ba figure{margin:0}
+.ba figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+/* servicios */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svc article{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.svc article img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.svc article div{padding:20px}
+.svc ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--soft)}
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.steps div{background:#fff;padding:26px;border-radius:6px;border-top:3px solid var(--blue)}
+.steps div::before{counter-increment:s;content:"0" counter(s);font:800 14px Archivo;color:var(--blue);display:block;margin-bottom:10px}
+/* opiniones */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.quotes blockquote{margin:0;background:#fff;border-radius:6px;padding:26px;border:1px solid var(--line)}
+.quotes blockquote p{font-size:15.5px}
+.quotes cite{font-style:normal;font-weight:800}
+.stars{color:#e8a920;letter-spacing:2px;margin-bottom:10px}
+/* formulario */
+.formwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.box{background:#fff;border-radius:8px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 60px -30px rgba(15,26,33,.35)}
+.prog{display:flex;gap:6px;margin-bottom:22px}
+.prog i{flex:1;height:4px;border-radius:9px;background:var(--line)}
+.prog i.on{background:var(--blue)}
+.q{display:none}.q.on{display:block}
+.q h3{margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{font:700 15px Manrope;text-align:left;background:var(--mist);border:2px solid transparent;border-radius:6px;padding:14px;cursor:pointer;color:var(--ink)}
+.opts button.on{border-color:var(--blue);background:#eaf4fa}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:6px;padding:12px;background:#fff}
+.qnav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.note{font-size:12.5px;color:var(--soft);margin-top:10px}
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,56px);align-items:stretch}
+.contact iframe{width:100%;height:100%;min-height:340px;border:0;border-radius:6px}
+.contact ul{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px;font-weight:600}
+footer{background:var(--night);color:#b6c3cb;font-size:14px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.35)}
+.photo-note{font-size:12.5px;color:var(--soft);margin-top:14px}
+.dark .photo-note{color:#8fa0aa}
+@media(max-width:980px){
+ nav{display:none}
+ .hero .wrap,.vr,.ba,.formwrap,.contact,.fx{grid-template-columns:1fr}
+ .grid,.quotes,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-img{order:-1}
+}
+@media(max-width:600px){
+ .grid,.quotes,.steps,.svc,.opts{grid-template-columns:1fr}
+ header .btn{padding:10px 14px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="demobar">Demo preparada por Regan Consulting para VOGArquitectos · fotos y fichas de su propia web</div>
+
+<header><div class="wrap">
+  <a href="#inicio"><img src="https://vogarquitectos.com/wp-content/uploads/2023/04/Logo_VOGArquitectos.png" alt="VOGArquitectos"></a>
+  <nav><a href="#proyectos">Proyectos</a><a href="#3d">Realidad virtual</a><a href="#servicios">Servicios</a><a href="#estudio">Estudio</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn" href="#cuentenos">Cuéntenos su proyecto</a>
+</div></header>
+
+<section class="hero" id="inicio"><div class="wrap">
+  <div>
+    <span class="eyebrow">Estudio de arquitectura · Gran Canaria</span>
+    <h1>Su casa, antes de existir, ya la puede recorrer.</h1>
+    <p class="lead">Obra nueva, reformas, locales y legalizaciones. Diseñamos cada proyecto en 3D desde el primer boceto, para que vea y decida con seguridad antes de poner un solo ladrillo.</p>
+    <div class="btns"><a class="btn" href="#proyectos">Ver proyectos</a><a class="btn line" href="#cuentenos">Pedir una primera visita</a></div>
+    <div class="stats">
+      <div><b>12</b><span>proyectos publicados</span></div>
+      <div><b>3D · 360º</b><span>en todas las fases</span></div>
+      <div><b>Llave en mano</b><span>si lo necesita</span></div>
+    </div>
+  </div>
+  <figure class="hero-img" style="margin:0">
+    <img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P2_T98_001.jpg" alt="Vivienda T-98 en Lomo de Taliarte, Telde" fetchpriority="high">
+    <figcaption>T-98 · Lomo de Taliarte, Telde</figcaption>
+  </figure>
+</div></section>
+
+<section class="band" id="proyectos" style="background:var(--mist)"><div class="wrap">
+  <span class="eyebrow">Proyectos</span>
+  <h2>Cada proyecto, con su historia.</h2>
+  <p class="lead">Pulse cualquier proyecto para ver la galería completa y sus datos.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<dialog id="ficha"><button class="close" aria-label="Cerrar" onclick="ficha.close()">×</button>
+  <div class="fx">
+    <div><div class="main"><img id="fxImg" alt=""></div><div class="thumbs" id="fxThumbs"></div></div>
+    <div class="info">
+      <span class="eyebrow" id="fxKind"></span>
+      <h2 id="fxTitle" style="font-size:32px"></h2>
+      <dl id="fxDl"></dl>
+      <a class="btn" href="#cuentenos" onclick="ficha.close()">Quiero algo parecido</a>
+    </div>
+  </div>
+</dialog>
+
+<section class="band dark" id="3d"><div class="wrap vr">
+  <div class="pano" id="pano" style="background-image:url('https://vogarquitectos.com/wp-content/uploads/2023/07/P9_JT6_BANNER_op2.jpg')">
+    <span class="badge">VISTA 360º</span>
+    <span class="hint">← Arrastre para mirar alrededor →</span>
+  </div>
+  <div>
+    <span class="eyebrow">Realidad virtual</span>
+    <h2>Entre en su proyecto antes de construirlo.</h2>
+    <p class="lead">Modelamos cada proyecto en 3D y se lo entregamos para recorrerlo desde el móvil, el ordenador o unas gafas de realidad virtual.</p>
+    <ul>
+      <li>Recorridos virtuales de cada estancia, con luz real según la hora del día.</li>
+      <li>Imágenes y vídeos 360º para comparar acabados y materiales.</li>
+      <li>Cambios sobre el modelo en la misma reunión, sin esperar a nuevos planos.</li>
+    </ul>
+    <p class="photo-note">Vista de ejemplo montada con una imagen del proyecto JT6 de su web. Aquí irían sus propios recorridos 360º.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap ba">
+  <figure>
+    <img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P3_Clinica_CarlaIbanez_007b-antesdespues.jpg" alt="Antes y después de la Clínica Dental Carla Ibáñez" loading="lazy" style="border-radius:6px">
+    <figcaption>Clínica Dental Carla Ibáñez · Avenida de Escaleritas · 125 m²</figcaption>
+  </figure>
+  <div>
+    <span class="eyebrow">Antes y después</span>
+    <h2>Del local vacío a una clínica que transmite confianza.</h2>
+    <p class="lead">Reforma integral de un local sanitario: distribución, licencia de actividad, interiorismo y mobiliario a medida, con el negocio en mente desde el primer plano.</p>
+    <a class="btn line" href="#proyectos" onclick="setTimeout(()=>openP('clinica-carla'),300)">Ver el proyecto completo</a>
+  </div>
+</div></section>
+
+<section class="band" id="servicios" style="background:var(--mist)"><div class="wrap">
+  <span class="eyebrow">Servicios</span>
+  <h2>Todo lo que necesita su proyecto, en un mismo estudio.</h2>
+  <div class="svc" style="margin-top:30px">
+    <article><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P1_destacada-960x480.png" alt="" loading="lazy"><div><h3>Arquitectura</h3><ul><li>Obra nueva y ampliaciones</li><li>Reformas y rehabilitación de fachadas</li><li>Dirección de obra y llave en mano</li><li>Asesoramiento antes de comprar</li></ul></div></article>
+    <article><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P9_destacada-960x480.png" alt="" loading="lazy"><div><h3>Urbanismo</h3><ul><li>Informes de viabilidad</li><li>Trámites municipales</li><li>Legalización de viviendas</li><li>Cambios de uso</li></ul></div></article>
+    <article><img src="https://vogarquitectos.com/wp-content/uploads/2023/07/P5_destacada-960x480.png" alt="" loading="lazy"><div><h3>Diseño</h3><ul><li>Interiorismo</li><li>Mobiliario a medida</li><li>Imagen de marca para locales</li></ul></div></article>
+    <article><img src="https://vogarquitectos.com/wp-content/uploads/2023/05/JT6_foto.jpg" alt="" loading="lazy"><div><h3>Realidad virtual</h3><ul><li>Modelado 3D</li><li>Recorridos virtuales</li><li>Imágenes y vídeos 360º</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="band" id="estudio"><div class="wrap">
+  <span class="eyebrow">El estudio · por qué VOGA</span>
+  <h2 style="max-width:22ch">Como el remo veneciano: cada curva tiene una función.</h2>
+  <p class="lead">La voga es la forma de remar de los gondoleros de Venecia. Para nosotros es también una manera de hacer arquitectura: el espacio nace de su función, de su lugar y de las personas que lo van a vivir.</p>
+  <div class="steps" style="margin-top:34px">
+    <div><h3>La elección</h3><p>Escuchamos y analizamos con usted el solar o el inmueble. Esa es nuestra materia prima.</p></div>
+    <div><h3>El tallado</h3><p>Diseño y técnica: cada parte del proyecto tiene su función, y la ve en 3D desde el principio.</p></div>
+    <div><h3>El acabado</h3><p>La última capa que lo une todo: materiales, luz y detalles, hasta la entrega.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--mist)"><div class="wrap">
+  <span class="eyebrow">Lo que dicen nuestros clientes</span>
+  <h2>Proyectos que llegan por recomendación.</h2>
+  <div class="quotes" style="margin-top:30px">
+    <blockquote><p>«Tienen la capacidad de plasmar las ideas que uno piensa […] con muchísimo gusto a la hora de diseñar.»</p><cite>Carla</cite></blockquote>
+    <blockquote><p>«La presentación del proyecto en formato de tres dimensiones […] permite hacerte una idea real de cómo va a ser tu casa.»</p><cite>Miguel</cite></blockquote>
+    <blockquote><p>«Vinieron a ver el solar y pasado unos días nos llamaron diciéndonos que ya contaban con un anteproyecto.»</p><cite>Juan Carlos</cite></blockquote>
+  </div>
+  <p class="photo-note">Opiniones tomadas de su propia web. Con la web nueva, se mostrarían junto a las reseñas de su ficha de Google.</p>
+</div></section>
+
+<section class="band" id="cuentenos"><div class="wrap formwrap">
+  <div>
+    <span class="eyebrow">Cuéntenos su proyecto</span>
+    <h2>Cuatro preguntas y le llamamos con una primera idea.</h2>
+    <p class="lead">Así llegamos a la primera conversación sabiendo qué necesita, dónde está y en qué plazo, y podemos darle una orientación desde el principio.</p>
+    <p>Si lo prefiere, escríbanos directamente por WhatsApp o llámenos al <a href="tel:+34680949604"><b>680 949 604</b></a>.</p>
+  </div>
+  <div class="box">
+    <div class="prog"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="q on" data-q="0"><h3>¿Qué tiene en mente?</h3><div class="opts" data-k="tipo">
+      <button>Obra nueva</button><button>Reforma o ampliación</button><button>Legalización o cambio de uso</button><button>Local o negocio</button><button>Interiorismo</button><button>Aún no lo sé</button></div></div>
+    <div class="q" data-q="1"><h3>¿Dónde está?</h3>
+      <label for="mun">Municipio</label><select id="mun"><option>Las Palmas de Gran Canaria</option><option>Telde</option><option>Santa Brígida</option><option>Arucas</option><option>Agüimes</option><option>San Bartolomé de Tirajana</option><option>Otro municipio</option></select>
+      <label for="m2">Superficie aproximada (m²)</label><input id="m2" inputmode="numeric" placeholder="Ej.: 150">
+      <label>¿Ya tiene el solar o el inmueble?</label><div class="opts" data-k="solar"><button>Sí</button><button>Estoy buscando</button></div></div>
+    <div class="q" data-q="2"><h3>¿Para cuándo?</h3><div class="opts" data-k="plazo">
+      <button>Lo antes posible</button><button>En los próximos 6 meses</button><button>Este año</button><button>Solo estoy informándome</button></div></div>
+    <div class="q" data-q="3"><h3>¿Cómo le contactamos?</h3>
+      <label for="nom">Nombre</label><input id="nom" autocomplete="name">
+      <label for="tel">Teléfono</label><input id="tel" inputmode="tel" autocomplete="tel">
+      <label for="txt">Algo más que quiera contarnos (opcional)</label><textarea id="txt" rows="3"></textarea></div>
+    <div class="qnav"><button class="btn line" id="back" style="visibility:hidden">Atrás</button><button class="btn" id="next">Siguiente</button></div>
+    <p class="note" id="note">Demo: al terminar se abre un WhatsApp con el resumen, sin enviarse solo.</p>
+  </div>
+</div></section>
+
+<section class="band" id="contacto" style="background:var(--mist)"><div class="wrap contact">
+  <div>
+    <span class="eyebrow">Contacto</span>
+    <h2>Venga a vernos al estudio.</h2>
+    <ul>
+      <li>📍 Edf. Polivalente III, oficina 302<br>C/ Practicante Ignacio Rodríguez s/n · 35017 Las Palmas de G.C.</li>
+      <li>📞 <a href="tel:+34680949604">680 949 604</a></li>
+      <li>✉️ <a href="mailto:info@vogarquitectos.com">info@vogarquitectos.com</a></li>
+      <li>📷 <a href="https://www.instagram.com/vogarquitectos__/" target="_blank" rel="noopener">@vogarquitectos__</a></li>
+    </ul>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=28.0791295,-15.4511489" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+  <iframe title="VOGArquitectos en Google Maps" loading="lazy" src="https://maps.google.com/maps?q=VOGArquitectos%2C%20Edf.%20Polivalente%20III%2C%2035017%20Las%20Palmas&ll=28.0791295,-15.4511489&z=16&output=embed"></iframe>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 VOGArquitectos · Las Palmas de Gran Canaria</span><span>Aviso legal · Privacidad · Cookies</span></div></footer>
+<a class="wa" href="https://wa.me/34680949604" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+const U='https://vogarquitectos.com/wp-content/uploads/';
+const P=[
+ {id:'t190',t:'T-190',k:'Residencial',m2:'287 m²',lugar:'Lomo de Taliarte, Telde',año:'Reforma · 2020',c:'2023/07/P1_destacada-960x480.png',g:['P1_T190_001.jpg','P1_T190_004.jpg','P1_T190_005.jpg','P1_T190_006.jpg','P1_T190_007.jpg','P1_T190_008.jpg','P1_T190_009.jpg','P1_T190_010.jpg']},
+ {id:'t98',t:'T-98',k:'Residencial',m2:'140 m²',lugar:'Lomo de Taliarte, Telde',año:'Reforma · 2021',c:'2023/07/P2_destacada-960x480.png',g:['P2_T98_001.jpg','P2_T98_002.jpg','P2_T98_003.jpg','P2_T98_004.jpg','P2_T98_005.jpg','P2_T98_006.jpg']},
+ {id:'vivn',t:'Vivienda N',k:'Residencial',m2:'232 m²',lugar:'El Cortijo de San Ignacio, Telde',año:'Reforma',c:'2023/07/P8_destacada-960x480.png',g:['P8_ElCortijo_001.jpg','P8_ElCortijo_002.jpg','P8_ElCortijo_003.jpg','P8_ElCortijo_004.jpg','P8_ElCortijo_005.jpg','P8_ElCortijo_006.jpg']},
+ {id:'rv30',t:'RV-30',k:'Residencial',m2:'250 m²',lugar:'Tabaiba, El Rosario',año:'Obra nueva',c:'2023/07/P11_destacada-960x480.png',g:['P11_RV30_BANNER.jpg'],gp:'2023/05/RV-30_foto_miniatura.jpg'},
+ {id:'marysal',t:'Edificio Mar y Sal',k:'Residencial',m2:'406 m² · 4 apartamentos y local',lugar:'Playa de Arinaga, Agüimes',año:'Obra nueva',c:'2023/07/P10_destacada-960x480.png',g:['P10_marYSal_001.jpg','P10_marYSal_002.jpg','P10_marYSal_003.jpg','P10_marYSal_004.jpg','P10_marYSal_005.jpg','P10_marYSal_006.jpg','P10_marYSal_007.jpg']},
+ {id:'jt6',t:'JT6',k:'Cambio de uso',m2:'123 m²',lugar:'Risco Negro, Las Palmas de G.C.',año:'Cambio de uso a vivienda',c:'2023/07/P9_destacada-960x480.png',g:['P9_JT6_002.jpg','P9_JT6_003.jpg','P9_JT6_004.jpg','P9_JT6_005.jpg','P9_JT6_006.jpg','P9_JT6_007.jpg','P9_JT6_008.jpg']},
+ {id:'lomito',t:'Ampliación El Lomito',k:'Residencial',m2:'96,5 m²',lugar:'El Lomito, Arucas',año:'En construcción',c:'2023/07/P6_destacada-960x480.png',g:['P6_Lomito_001.jpg','P6_Lomito_002.jpg','P6_Lomito_003.jpg','P6_Lomito_004.jpg']},
+ {id:'clinica-carla',t:'Clínica Dental Carla Ibáñez',k:'Comercial',m2:'125 m²',lugar:'Av. de Escaleritas, Las Palmas de G.C.',año:'Reforma · 2019',c:'2023/07/P3_destacada-960x480.png',g:['P3_Clinica_CarlaIbanez_001.jpg','P3_Clinica_CarlaIbanez_002.jpg','P3_Clinica_CarlaIbanez_003.jpg','P3_Clinica_CarlaIbanez_004.jpg','P3_Clinica_CarlaIbanez_005.jpg','P3_Clinica_CarlaIbanez_006.jpg','P3_Clinica_CarlaIbanez_007b-antesdespues.jpg']},
+ {id:'iceo',t:'Clínica Dental ICEO',k:'Comercial',m2:'64,5 m²',lugar:'Las Palmas de G.C.',año:'Ejecución · 2023',c:'2023/07/P12_destacada-960x480.png',g:['P12_ClinicaIceo_001.jpg','P12_ClinicaIceo_003.jpg','P12_ClinicaIceo_004.jpg','P12_ClinicaIceo_005.jpg','P12_ClinicaIceo_006.jpg','P12_ClinicaIceo_007.jpg']},
+ {id:'irene',t:'La Casita de Irene',k:'Comercial',m2:'63 m² · pastelería',lugar:'Santa Brígida',año:'Reforma · 2019',c:'2023/07/P5_destacada-960x480.png',g:['P5_CasitaIrene_001.jpg','P5_CasitaIrene_002.jpg','P5_CasitaIrene_005.jpg','P5_CasitaIrene_006.jpg','P5_CasitaIrene_007.jpg']},
+ {id:'pisamundo',t:'Agencia de viajes Pisamundo',k:'Comercial',m2:'50 m²',lugar:'Las Palmas de G.C.',año:'Reforma · 2019',c:'2023/07/P4_destacada-960x480.png',g:['P4_ViajesPisamundo_004.jpg','P4_ViajesPisamundo_005.jpg','P4_ViajesPisamundo_006.jpg','P4_ViajesPisamundo_007.jpg','P4_ViajesPisamundo_008.jpg']},
+ {id:'costura',t:'Habitar La Costura · Lote 3',k:'Concursos',m2:'3.271,74 m²',lugar:'Marratxí, Mallorca',año:'Concurso de ideas',c:'2023/07/P7_destacada-960x480.png',g:['P7_ConcursoMallorca_001a.jpg','P7_ConcursoMallorca_002.jpg','P7_ConcursoMallorca_003.jpg','P7_ConcursoMallorca_006.jpg','P7_ConcursoMallorca_007.jpg']}
+];
+const cats=['Todos','Residencial','Comercial','Cambio de uso','Concursos'];
+const F=document.getElementById('filters'),G=document.getElementById('grid');
+function draw(c){G.innerHTML='';P.filter(p=>c==='Todos'||p.k===c).forEach(p=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<div class="ph"><img loading="lazy" src="${U+p.c}" alt="${p.t}"></div><h3>${p.t}</h3><span class="kind">${p.k}</span> <span class="meta">· ${p.lugar}</span>`;b.onclick=()=>openP(p.id);G.appendChild(b)});[...F.children].forEach(x=>x.classList.toggle('on',x.textContent===c))}
+cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>draw(c);F.appendChild(b)});draw('Todos');
+const ficha=document.getElementById('ficha');
+function openP(id){const p=P.find(x=>x.id===id);const imgs=p.gp?[p.gp].concat(p.g.map(x=>'2023/07/'+x)):p.g.map(x=>'2023/07/'+x);
+ fxTitle.textContent=p.t;fxKind.textContent=p.k;fxDl.innerHTML=`<dt>Superficie</dt><dd>${p.m2}</dd><dt>Lugar</dt><dd>${p.lugar}</dd><dt>Fase</dt><dd>${p.año}</dd>`;
+ const set=i=>{fxImg.src=U+imgs[i];[...fxThumbs.children].forEach((t,j)=>t.classList.toggle('on',i===j))};
+ fxThumbs.innerHTML='';imgs.forEach((s,i)=>{const t=document.createElement('img');t.src=U+s;t.alt='';t.loading='lazy';t.onclick=()=>set(i);fxThumbs.appendChild(t)});set(0);ficha.showModal()}
+ficha.addEventListener('click',e=>{if(e.target===ficha)ficha.close()});
+/* 360 */
+const pano=document.getElementById('pano');let px=0,down=false,sx=0;
+const mv=x=>{pano.style.backgroundPosition=x+'px 0'};
+pano.addEventListener('pointerdown',e=>{down=true;sx=e.clientX-px;pano.setPointerCapture(e.pointerId)});
+pano.addEventListener('pointermove',e=>{if(!down)return;px=e.clientX-sx;mv(px)});
+pano.addEventListener('pointerup',()=>down=false);
+let auto=setInterval(()=>{if(!down){px-=0.4;mv(px)}},30);
+/* formulario */
+const data={};let step=0;const qs=[...document.querySelectorAll('.q')],bars=[...document.querySelectorAll('.prog i')];
+document.querySelectorAll('.opts').forEach(o=>o.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;[...o.children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on');data[o.dataset.k]=e.target.textContent}));
+const show=()=>{qs.forEach((q,i)=>q.classList.toggle('on',i===step));bars.forEach((b,i)=>b.classList.toggle('on',i<=step));back.style.visibility=step?'visible':'hidden';next.textContent=step===3?'Enviar por WhatsApp':'Siguiente'};
+back.onclick=()=>{step--;show()};
+next.onclick=()=>{if(step<3){step++;show();return}
+ const msg=`Hola, VOGArquitectos. Les escribo desde su web.\n• Proyecto: ${data.tipo||'-'}\n• Municipio: ${mun.value}\n• Superficie aprox.: ${m2.value||'-'} m²\n• ¿Tiene solar/inmueble?: ${data.solar||'-'}\n• Plazo: ${data.plazo||'-'}\n• Nombre: ${nom.value||'-'}\n• Teléfono: ${tel.value||'-'}\n${txt.value?'• Comentario: '+txt.value:''}`;
+ window.open('https://wa.me/34680949604?text='+encodeURIComponent(msg),'_blank','noopener')};
+</script>
+</body>
