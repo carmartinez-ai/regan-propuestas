@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>YECASA · Gestión (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de gestión seria y clara para una industrial; sin adornos
+   IDEA: el programa de gestión de YECASA funcionando, como si ya estuviera implantado
+   PICTURE: la propia aplicación: panel, pedidos que avanzan solos, stock, terminal, clientes
+   COLOUR and TYPE: blanco y gris claro, verde corporativo #369058, tinta oscura; Inter 500-800
+   LAYOUT: menú lateral, barra superior con cambio de vista, contenido en tarjetas y tablas */
+:root{color-scheme:light;--g:#369058;--gd:#245f3a;--gl:#e9f3ec;--ink:#16201a;--soft:#5b6760;--line:#e2e6e2;--bg:#f4f6f4;--card:#fff;--warn:#b7791f;--warnl:#fdf3e1;--red:#b42318;--redl:#fdecea;--blue:#1d5fa8;--bluel:#e8f0fa}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #7cc49a;outline-offset:2px}
+.demo{background:var(--ink);color:#d8e2dc;font-size:13px;text-align:center;padding:7px 12px}
+.demo b{color:#fff}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:calc(100vh - 34px)}
+/* lateral */
+.side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:calc(100vh - 34px)}
+.brand{padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.brand img{height:44px;width:auto;display:block}
+.brand span{display:block;font-size:12px;color:var(--soft);margin-top:6px;font-weight:600}
+.nav{padding:10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:14px;color:#2b362f;min-height:42px}
+.nav button:hover{background:var(--bg)}
+.nav button[aria-current=page]{background:var(--gl);color:var(--gd)}
+.nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .count{margin-left:auto;background:var(--g);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.nav .sep{font-size:11px;font-weight:700;color:#8a958e;padding:14px 12px 4px}
+.side .foot{margin-top:auto;padding:14px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
+/* superior */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top h1{font-size:20px;margin:0;font-weight:800;flex:1}
+.switch{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.switch button{border:0;background:none;padding:7px 12px;border-radius:7px;font-weight:600;font-size:13px;color:var(--soft);min-height:36px}
+.switch button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.user{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.av{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+main{padding:24px 28px 48px}
+.sub{color:var(--soft);margin:-4px 0 18px;font-size:14px}
+/* piezas */
+.grid{display:grid;gap:16px}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.k2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h2{font-size:16px;margin:0 0 12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h2 .r{margin-left:auto}
+.kpi small{display:block;color:var(--soft);font-size:13px;font-weight:600}
+.kpi b{display:block;font-size:28px;font-weight:800;margin-top:4px;white-space:nowrap}
+.kpi span{font-size:12px;color:var(--soft)}
+.kpi.alert b{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 14px;min-height:40px;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:#c9d1cb}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff}
+.btn.p:hover{background:var(--gd)}
+.btn.s{min-height:34px;padding:0 10px;font-size:13px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools input,.tools select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:#fff;font-size:16px}
+.tools input{flex:1;min-width:180px}
+.tools label{display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.tools input[type=checkbox]{flex:none;min-width:0;width:18px;height:18px;min-height:0;padding:0;accent-color:var(--g)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--soft);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}
+td>b:first-child{white-space:nowrap}
+tr.click:hover td{background:#fafbfa}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.muted{color:var(--soft);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.t-rec{background:var(--bluel);color:var(--blue)}
+.t-pre{background:var(--warnl);color:var(--warn)}
+.t-lis{background:#efe9fb;color:#5b3aa6}
+.t-rep{background:#e6f4f6;color:#1f6f7c}
+.t-ent{background:var(--gl);color:var(--gd)}
+.t-low{background:var(--redl);color:var(--red)}
+.t-ok{background:var(--gl);color:var(--gd)}
+.t-grey{background:#eef0ee;color:#4a554e}
+.bar{height:8px;background:#edf0ed;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:99px}
+.bar i.low{background:var(--red)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart i{display:block;width:100%;max-width:42px;background:var(--g);border-radius:6px 6px 0 0}
+.chart i.cur{background:var(--gd)}
+.chart span{font-size:12px;color:var(--soft)}
+.chart em{font-style:normal;font-size:11px;color:var(--soft);white-space:nowrap}
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.dot{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800}
+.d-wa{background:#e7f6ec;color:#1d7a3e}.d-doc{background:var(--bluel);color:var(--blue)}.d-st{background:var(--warnl);color:var(--warn)}.d-ia{background:#efe9fb;color:#5b3aa6}
+.li p{margin:0;font-size:14px}
+.li small{color:var(--soft);font-size:12px}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.col{background:#eef1ee;border-radius:12px;padding:12px}
+.col h3{margin:0 0 10px;font-size:13px;color:var(--soft);display:flex;justify-content:space-between}
+.kc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.kc b{display:block;font-size:14px}
+.kc .num{text-align:left;font-weight:700;margin-top:6px}
+/* panel lateral de detalle */
+.drawer{position:fixed;inset:0;background:rgba(20,30,24,.35);display:none;z-index:20}
+.drawer.on{display:block}
+.drawer .pane{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:#fff;overflow:auto;padding:24px;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+.pane h2{margin:0;font-size:20px}
+.close{position:absolute;right:16px;top:16px;border:0;background:var(--bg);width:40px;height:40px;border-radius:50%;font-size:20px}
+.steps{display:flex;gap:6px;margin:18px 0}
+.steps div{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--soft)}
+.steps div i{display:block;height:6px;border-radius:9px;background:#e4e8e4;margin-bottom:6px}
+.steps div.on{color:var(--gd)}.steps div.on i{background:var(--g)}
+.box{background:var(--bg);border-radius:10px;padding:14px;margin-top:14px;font-size:14px}
+.box h4{margin:0 0 8px;font-size:13px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:40;max-width:92vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+/* portal cliente */
+.hero{position:relative;border-radius:14px;overflow:hidden;min-height:170px;display:flex;align-items:flex-end;margin-bottom:18px;background:var(--gd)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero div{position:relative;padding:22px;color:#fff}
+.hero h2{margin:0;font-size:22px}
+.hero p{margin:4px 0 0;color:#e3eee7}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pc b{font-size:15px}
+.pc .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.qty button{border:0;background:var(--bg);width:36px;height:36px;font-size:18px}
+.qty input{width:56px;border:0;text-align:center;height:36px;font-size:16px}
+.cart{position:sticky;top:80px}
+/* asistente */
+.chat{display:flex;flex-direction:column;gap:10px;min-height:340px;max-height:480px;overflow:auto;padding:4px}
+.m{max-width:82%;padding:10px 14px;border-radius:12px;font-size:14px;white-space:pre-line}
+.m.bot{background:var(--bg);align-self:flex-start;border-bottom-left-radius:4px}
+.m.me{background:var(--g);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ask{display:flex;gap:8px;margin-top:12px}
+.ask input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
+@media(max-width:1100px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.kanban{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{display:flex;align-items:center;gap:12px;padding:12px 16px}.brand img{height:34px}.brand span{margin:0}
+ .nav{flex-direction:row;overflow-x:auto;padding:6px 10px}.nav button{width:auto;white-space:nowrap;flex:none}
+ .catwrap>div:last-child{order:-1}.nav .sep,.side .foot{display:none}
+ .top{position:static;padding:12px 16px}main{padding:16px}
+ .k2{grid-template-columns:minmax(0,1fr)}
+ .cart{position:static}
+}
+@media(max-width:560px){.k4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi b{font-size:22px}.kanban{grid-template-columns:minmax(0,1fr)}.user span{display:none}.top h1{font-size:18px;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demostración</b> · Datos, clientes y precios de ejemplo · Preparada por Regan Consulting para YECASA</div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><img src="../logo.png" alt="YECASA"><span>Gestión interna</span></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot">Conectado al programa de gestión de YECASA · Copia de seguridad diaria</div>
+  </aside>
+  <div>
+    <header class="top">
+      <h1 id="title">Panel</h1>
+      <div class="switch" role="group" aria-label="Vista">
+        <button type="button" id="vOffice" aria-pressed="true">Oficina YECASA</button>
+        <button type="button" id="vClient" aria-pressed="false">Portal del cliente</button>
+      </div>
+      <div class="user"><div class="av" id="avatar">AD</div><span id="uname">Administración</span></div>
+    </header>
+    <main id="main"></main>
+  </div>
+</div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true"><div class="pane" id="pane"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grp=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const eur=n=>{const [a,b]=Math.abs(n).toFixed(2).split('.');return (n<0?'-':'')+grp(a)+','+b+'€'};
+const int=n=>(n<0?'-':'')+grp(String(Math.round(Math.abs(n))));
+
+const P=[
+ {id:'P01',ref:'YB-25',n:'Yeso blanco YECASA',fam:'Yesos',fmt:'Saco 25 kg',pr:4.20,st:{gc:1840,tf:620},mn:{gc:600,tf:300}},
+ {id:'P02',ref:'YY-25',n:'Yeso Yasa',fam:'Yesos',fmt:'Saco 25 kg',pr:4.60,st:{gc:980,tf:210},mn:{gc:400,tf:250}},
+ {id:'P03',ref:'YF-25',n:'Yecafino',fam:'Yesos',fmt:'Saco 25 kg',pr:5.10,st:{gc:1260,tf:480},mn:{gc:500,tf:200}},
+ {id:'P04',ref:'YM-25',n:'Yeso de fraguado controlado Mediterráneo',fam:'Yesos',fmt:'Saco 25 kg',pr:5.40,st:{gc:720,tf:390},mn:{gc:500,tf:200}},
+ {id:'P05',ref:'PG-20',n:'Perlita Gips 2.0',fam:'Proyección',fmt:'Saco 20 kg',pr:7.90,st:{gc:310,tf:140},mn:{gc:400,tf:150}},
+ {id:'P06',ref:'YCF-25',n:'Yecafire',fam:'Proyección',fmt:'Saco 25 kg',pr:9.80,st:{gc:260,tf:90},mn:{gc:150,tf:60}},
+ {id:'P07',ref:'CE35-25',n:'Escayola Camarex E-35',fam:'Escayolas',fmt:'Saco 25 kg',pr:6.30,st:{gc:540,tf:230},mn:{gc:300,tf:150}},
+ {id:'P08',ref:'TB-668',n:'Panel Tabiland 66×50×8',fam:'Prefabricados',fmt:'Unidad',pr:2.88,st:{gc:6400,tf:2100},mn:{gc:3000,tf:1500}},
+ {id:'P09',ref:'TB-666',n:'Panel Tabiland 66×50×6',fam:'Prefabricados',fmt:'Unidad',pr:2.45,st:{gc:2900,tf:1700},mn:{gc:3000,tf:1000}},
+ {id:'P10',ref:'PT-60',n:'Placa de falso techo lisa 60×60',fam:'Prefabricados',fmt:'Unidad',pr:3.10,st:{gc:3200,tf:1100},mn:{gc:1500,tf:800}},
+ {id:'P11',ref:'AS-02',n:'Arena de sílice 0-2 mm',fam:'Áridos',fmt:'Big bag 1.000 kg',pr:68.00,st:{gc:84,tf:22},mn:{gc:40,tf:20}},
+ {id:'P12',ref:'AV-02',n:'Arena volcánica 0-2 mm',fam:'Áridos',fmt:'Big bag 1.000 kg',pr:72.00,st:{gc:56,tf:18},mn:{gc:30,tf:20}}
+];
+const C=[
+ {id:'C01',n:'Construcciones Atlántico Sur, S.L.',tipo:'Constructora',isla:'Gran Canaria',ct:'Javier Rodríguez',tel:'928 000 101',cond:'Tarifa B · Pago a 30 días',vt:48650,prox:'Renovar condiciones para 2027',pf:'15/12/2026'},
+ {id:'C02',n:'Almacén de Materiales Telde',tipo:'Almacén',isla:'Gran Canaria',ct:'Carmen Suárez',tel:'928 000 102',cond:'Tarifa A · Pago a 60 días',vt:72300,prox:'Visita comercial: nuevos paneles',pf:'17/12/2026'},
+ {id:'C03',n:'Proyectados Canarios, S.L.',tipo:'Aplicador',isla:'Gran Canaria',ct:'Daniel Santana',tel:'928 000 103',cond:'Tarifa B · Pago a 30 días',vt:31200,prox:'Enviar ficha de Yecafire',pf:'12/12/2026'},
+ {id:'C04',n:'Reformas Guanarteme',tipo:'Reformista',isla:'Gran Canaria',ct:'Laura Hernández',tel:'928 000 104',cond:'Tarifa C · Contado',vt:9800,prox:'Seguimiento presupuesto PRE-118',pf:'14/12/2026'},
+ {id:'C05',n:'Materiales del Norte Tenerife',tipo:'Almacén',isla:'Tenerife',ct:'Óscar Díaz',tel:'922 000 105',cond:'Tarifa A · Pago a 60 días',vt:55400,prox:'Confirmar stock de Yeso Yasa',pf:'11/12/2026'},
+ {id:'C06',n:'Obras y Techos Insulares',tipo:'Instalador de techos',isla:'Tenerife',ct:'Raquel Pérez',tel:'922 000 106',cond:'Tarifa B · Pago a 30 días',vt:22700,prox:'Llamar: obra hotel Costa Adeje',pf:'18/12/2026'},
+ {id:'C07',n:'Ferretería Industrial Vecindario',tipo:'Ferretería',isla:'Gran Canaria',ct:'Tomás Ramírez',tel:'928 000 107',cond:'Tarifa C · Pago a 30 días',vt:14100,prox:'Ofrecer expositor de producto',pf:'19/12/2026'}
+];
+const ST=['Recibido','En preparación','Preparado','En reparto','Entregado'];
+const TG={'Recibido':'t-rec','En preparación':'t-pre','Preparado':'t-lis','En reparto':'t-rep','Entregado':'t-ent'};
+const O=[
+ {id:'PED-2026-1482',c:'C02',al:'gc',f:'11/12/2026 08:42',s:0,ln:[['P01',200],['P08',600],['P07',40]]},
+ {id:'PED-2026-1481',c:'C05',al:'tf',f:'11/12/2026 08:15',s:0,ln:[['P02',120],['P03',80]]},
+ {id:'PED-2026-1480',c:'C03',al:'gc',f:'10/12/2026 17:30',s:1,ln:[['P05',90],['P06',30]]},
+ {id:'PED-2026-1479',c:'C01',al:'gc',f:'10/12/2026 12:04',s:2,ln:[['P04',150],['P09',400],['P11',4]]},
+ {id:'PED-2026-1478',c:'C06',al:'tf',f:'10/12/2026 09:51',s:3,ln:[['P10',300],['P07',25]]},
+ {id:'PED-2026-1477',c:'C07',al:'gc',f:'09/12/2026 16:20',s:4,ln:[['P01',60],['P02',40]]},
+ {id:'PED-2026-1476',c:'C04',al:'gc',f:'09/12/2026 10:05',s:4,ln:[['P03',35],['P07',10]]},
+ {id:'PED-2026-1475',c:'C02',al:'gc',f:'08/12/2026 11:40',s:4,ln:[['P08',900],['P01',150]]}
+];
+const G={cap:90000,items:[
+ {cl:'Importadora Atlántica de Graneles',m:'Cemento a granel',t:21400},
+ {cl:'Áridos y Puertos del Sur',m:'Clínker',t:15800},
+ {cl:'YECASA (materia prima propia)',m:'Aljez · yeso natural',t:12600},
+ {cl:'Naviera Macaronesia (tránsito)',m:'Árido silíceo',t:8300}],
+ ops:[
+ {f:'10/12/2026',b:'MV Atlantic Bay',tp:'Descarga',m:'Cemento a granel',t:6200,cl:'Importadora Atlántica de Graneles'},
+ {f:'08/12/2026',b:'Camiones (12 viajes)',tp:'Salida',m:'Clínker',t:-1150,cl:'Áridos y Puertos del Sur'},
+ {f:'05/12/2026',b:'MV Teide Star',tp:'Descarga',m:'Aljez · yeso natural',t:4800,cl:'YECASA (materia prima propia)'},
+ {f:'02/12/2026',b:'MV Gran Tarajal',tp:'Carga',m:'Árido silíceo',t:-3500,cl:'Naviera Macaronesia (tránsito)'}],
+ sol:[
+ {id:'SOL-0091',cl:'Áridos y Puertos del Sur',tp:'Descarga de buque',m:'Clínker',t:5500,f:'16/12/2026',ok:false},
+ {id:'SOL-0092',cl:'Naviera Macaronesia (tránsito)',tp:'Almacenamiento 30 días',m:'Árido silíceo',t:2000,f:'20/12/2026',ok:false}]};
+const Q=[
+ {id:'PRE-2026-121',c:'C06',t:'Placas de techo · obra hotel Costa Adeje',i:18450,e:0},
+ {id:'PRE-2026-118',c:'C04',t:'Material reforma integral 12 viviendas',i:7320,e:0},
+ {id:'PRE-2026-119',c:'C01',t:'Suministro anual de yesos 2027',i:42800,e:1},
+ {id:'PRE-2026-120',c:'C03',t:'Proyección Perlita Gips · nave industrial',i:9650,e:1},
+ {id:'PRE-2026-116',c:'C02',t:'Ampliación tarifa paneles Tabiland',i:26300,e:2},
+ {id:'PRE-2026-114',c:'C05',t:'Reposición trimestral almacén norte',i:15900,e:3}
+];
+const QS=['Enviado','En negociación','Aceptado','Facturado'];
+const F=[
+ {id:'FAC-2026-0912',c:'C07',o:'PED-2026-1477',f:'10/12/2026',i:436.80,e:'Enviada'},
+ {id:'FAC-2026-0911',c:'C04',o:'PED-2026-1476',f:'09/12/2026',i:241.50,e:'Cobrada'},
+ {id:'FAC-2026-0910',c:'C02',o:'PED-2026-1475',f:'08/12/2026',i:3222.00,e:'Enviada'},
+ {id:'FAC-2026-0905',c:'C05',o:'PED-2026-1466',f:'03/12/2026',i:2864.40,e:'Cobrada'},
+ {id:'FAC-2026-0899',c:'C01',o:'PED-2026-1459',f:'28/11/2026',i:5410.20,e:'Vencida'}
+];
+let LOG=[
+ {k:'wa',x:'WhatsApp a Materiales del Norte Tenerife: «Hemos recibido su pedido PED-2026-1481. Le avisaremos cuando esté preparado.»',h:'08:15'},
+ {k:'st',x:'Aviso interno: Yeso Yasa por debajo del mínimo en el almacén de Tenerife (210 de 250 sacos). Orden de reposición propuesta.',h:'08:16'},
+ {k:'doc',x:'Albarán ALB-2026-2210 generado automáticamente para PED-2026-1479 (Construcciones Atlántico Sur).',h:'Ayer 18:02'},
+ {k:'wa',x:'WhatsApp a Obras y Techos Insulares: «Su pedido PED-2026-1478 ha salido en reparto. Llegada estimada: mañana por la mañana.»',h:'Ayer 15:40'},
+ {k:'doc',x:'Factura FAC-2026-0912 emitida y enviada por correo a Ferretería Industrial Vecindario.',h:'Ayer 12:10'},
+ {k:'ia',x:'Asistente técnico: resolvió 14 consultas de producto fuera de horario y envió 9 fichas técnicas.',h:'Ayer'},
+ {k:'st',x:'Recordatorio al comercial: el presupuesto PRE-2026-118 lleva 7 días sin respuesta.',h:'Ayer 09:00'}
+];
+let nAlb=2211,nFac=913,nPed=1483,view='office',cart={},curClient='C02';
+
+const cli=id=>C.find(c=>c.id===id);
+const prod=id=>P.find(p=>p.id===id);
+const tot=o=>o.ln.reduce((s,[p,q])=>s+prod(p).pr*q,0);
+const low=p=>p.st.gc<p.mn.gc||p.st.tf<p.mn.tf;
+const ALM={gc:'Arinaga (GC)',tf:'Santa Cruz (TF)'};
+const ic={
+ panel:'<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
+ pedidos:'<path d="M3 5h18l-2 11H5z"/><circle cx="8" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
+ stock:'<path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/>',
+ terminal:'<path d="M2 18h20M4 18l2-6h12l2 6M9 12V6h6v6"/>',
+ clientes:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6M17 5a3 3 0 010 6M22 19c-.5-2.5-2-4-4-4.5"/>',
+ presupuestos:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/>',
+ facturas:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ auto:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ asistente:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',
+ catalogo:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+ mispedidos:'<path d="M3 5h18l-2 11H5z"/><path d="M9 10h6"/>',
+ docs:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h6M9 17h4"/>'
+};
+const MENU={office:[['panel','Panel'],['pedidos','Pedidos'],['stock','Stock'],['terminal','Terminal de graneles'],'Comercial',['clientes','Clientes'],['presupuestos','Presupuestos'],['facturas','Albaranes y facturas'],'Automático',['auto','Automatizaciones'],['asistente','Asistente técnico IA']],
+ client:[['catalogo','Catálogo y pedido'],['mispedidos','Mis pedidos'],['docs','Albaranes y facturas'],['asistente','Asistente técnico IA']]};
+let page='panel';
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
+function nav(){
+ const pend=O.filter(o=>o.s<2).length;
+ $('#nav').innerHTML=MENU[view].map(m=>typeof m==='string'?`<div class="sep">${m}</div>`:`<button type="button" data-p="${m[0]}" ${m[0]===page?'aria-current="page"':''}><svg viewBox="0 0 24 24">${ic[m[0]]}</svg>${m[1]}${m[0]==='pedidos'&&pend?`<span class="count">${pend}</span>`:''}</button>`).join('');
+}
+function go(p){page=p;nav();const m=MENU[view].find(x=>x[0]===p);$('#title').textContent=m?m[1]:'';(R[p]||R.panel)();window.scrollTo(0,0)}
+
+const tag=s=>`<span class="tag ${TG[ST[s]]}">${ST[s]}</span>`;
+const R={};
+R.panel=()=>{
+ const pend=O.filter(o=>o.s<2).length, bajos=P.filter(low).length, ocup=G.items.reduce((s,i)=>s+i.t,0);
+ const meses=[['Jul',182],['Ago',151],['Sep',203],['Oct',226],['Nov',214],['Dic',118]];
+ const mx=Math.max(...meses.map(m=>m[1]));
+ $('#main').innerHTML=`<p class="sub">Buenos días. Esto es lo que necesita su atención hoy, viernes 11 de diciembre.</p>
+ <div class="grid k4">
+  <div class="card kpi"><small>Pedidos por preparar</small><b>${pend}</b><span>${O.filter(o=>o.s===0).length} recibidos hoy</span></div>
+  <div class="card kpi ${bajos?'alert':''}"><small>Productos bajo mínimo</small><b>${bajos}</b><span>Reposición propuesta</span></div>
+  <div class="card kpi"><small>Ocupación terminal Arinaga</small><b>${Math.round(ocup/G.cap*100)} %</b><span>${int(ocup)} de ${int(G.cap)} t</span></div>
+  <div class="card kpi"><small>Facturado en diciembre</small><b>118.240€</b><span>+6 % que dic. 2025</span></div>
+ </div>
+ <div class="grid k2" style="margin-top:16px">
+  <div class="card"><h2>Pedidos de hoy y en curso<button class="btn s r" data-go="pedidos">Ver todos</button></h2>
+   <div class="scroll"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th class="num">Importe</th></tr></thead><tbody>
+   ${O.filter(o=>o.s<4).map(o=>`<tr class="click" data-o="${o.id}"><td><b>${o.id}</b><div class="muted">${ALM[o.al]}</div></td><td>${esc(cli(o.c).n)}</td><td>${tag(o.s)}</td><td class="num">${eur(tot(o))}</td></tr>`).join('')}
+   </tbody></table></div></div>
+  <div class="card"><h2>Hecho automáticamente<button class="btn s r" data-go="auto">Ver todo</button></h2><div class="list">${logHtml(4)}</div></div>
+ </div>
+ <div class="grid k2" style="margin-top:16px">
+  <div class="card"><h2>Ventas mensuales (miles de euros)</h2><div class="chart">${meses.map((m,i)=>`<div><em>${m[1]}k</em><i class="${i===5?'cur':''}" style="height:${Math.round(m[1]/mx*100)}%"></i><span>${m[0]}${i===5?' (en curso)':''}</span></div>`).join('')}</div></div>
+  <div class="card"><h2>Seguimientos comerciales</h2><div class="list">${C.slice().sort((a,b)=>a.pf.localeCompare(b.pf)).slice(0,4).map(c=>`<div class="li"><div class="dot d-doc">${c.n[0]}</div><div><p><b>${esc(c.prox)}</b></p><small>${esc(c.n)} · ${c.pf}</small></div></div>`).join('')}</div></div>
+ </div>`;
+};
+function logHtml(n){const L={wa:'W',doc:'D',st:'!',ia:'IA'};return LOG.slice(0,n).map(l=>`<div class="li"><div class="dot d-${l.k}">${L[l.k]}</div><div><p>${esc(l.x)}</p><small>${esc(l.h)}</small></div></div>`).join('')}
+R.pedidos=()=>{
+ $('#main').innerHTML=`<p class="sub">Todos los pedidos de los clientes, entren por el portal, por teléfono o por correo. Al avanzar cada pedido, el sistema descuenta stock, genera documentos y avisa al cliente.</p>
+ <div class="tools"><input id="qPed" placeholder="Buscar pedido o cliente" aria-label="Buscar pedido"><select id="fPed" aria-label="Filtrar por estado"><option value="">Todos los estados</option>${ST.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></div>
+ <div class="card scroll"><table><thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Almacén</th><th>Estado</th><th class="num">Importe</th></tr></thead><tbody id="tPed"></tbody></table></div>`;
+ const draw=()=>{const q=$('#qPed').value.toLowerCase(),f=$('#fPed').value;
+  $('#tPed').innerHTML=O.filter(o=>(f===''||o.s==f)&&(o.id.toLowerCase().includes(q)||cli(o.c).n.toLowerCase().includes(q))).map(o=>`<tr class="click" data-o="${o.id}"><td><b>${o.id}</b></td><td class="muted">${o.f}</td><td>${esc(cli(o.c).n)}</td><td>${ALM[o.al]}</td><td>${tag(o.s)}</td><td class="num">${eur(tot(o))}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No hay pedidos con ese filtro.</td></tr>'};
+ $('#qPed').oninput=draw;$('#fPed').onchange=draw;draw();
+};
+function openOrder(id){
+ const o=O.find(x=>x.id===id),c=cli(o.c);
+ const next=['Pasar a preparación','Marcar como preparado','Enviar a reparto','Confirmar entrega'][o.s];
+ const what=['Se avisa al almacén con la orden de preparación.','Se descuenta el stock y se genera el albarán automáticamente.','Se avisa al cliente por WhatsApp de que su pedido va en camino.','Se emite la factura y se envía al cliente por correo.'][o.s];
+ $('#pane').innerHTML=`<button class="close" aria-label="Cerrar" data-x>×</button><p class="muted" style="margin:0">${o.f} · ${ALM[o.al]}</p><h2>${o.id}</h2><p style="margin:4px 0 0">${esc(c.n)}</p>
+ <div class="steps">${ST.map((s,i)=>`<div class="${i<=o.s?'on':''}"><i></i>${s}</div>`).join('')}</div>
+ <table><thead><tr><th>Producto</th><th class="num">Cant.</th><th class="num">Importe</th></tr></thead><tbody>${o.ln.map(([p,q])=>`<tr><td>${esc(prod(p).n)}<div class="muted">${prod(p).ref} · ${prod(p).fmt}</div></td><td class="num">${int(q)}</td><td class="num">${eur(prod(p).pr*q)}</td></tr>`).join('')}
+ <tr><td><b>Total (sin impuestos)</b></td><td></td><td class="num"><b>${eur(tot(o))}</b></td></tr></tbody></table>
+ <div class="box"><h4>Cliente</h4>${esc(c.ct)} · ${c.tel}<br>${esc(c.cond)}</div>
+ ${o.s<4?`<div class="box"><h4>Siguiente paso</h4>${what}<div style="margin-top:12px"><button class="btn p" data-adv="${o.id}">${next}</button></div></div>`:`<div class="box"><h4>Pedido completado</h4>Albarán y factura generados y enviados al cliente.</div>`}`;
+ $('#drawer').classList.add('on');
+}
+function advance(id){
+ const o=O.find(x=>x.id===id),c=cli(o.c);o.s++;
+ if(o.s===1){LOG.unshift({k:'doc',x:`Orden de preparación enviada al almacén de ${ALM[o.al]} para ${o.id}.`,h:'Ahora'});toast('Orden de preparación enviada al almacén')}
+ if(o.s===2){o.ln.forEach(([p,q])=>prod(p).st[o.al]=Math.max(0,prod(p).st[o.al]-q));const a='ALB-2026-'+(nAlb++);LOG.unshift({k:'doc',x:`Albarán ${a} generado automáticamente para ${o.id}. Stock descontado en ${ALM[o.al]}.`,h:'Ahora'});LOG.unshift({k:'wa',x:`WhatsApp a ${c.n}: «Su pedido ${o.id} está preparado. Puede recogerlo o lo enviamos en el próximo reparto.»`,h:'Ahora'});
+  P.filter(p=>p.st[o.al]<p.mn[o.al]&&o.ln.some(l=>l[0]===p.id)).forEach(p=>LOG.unshift({k:'st',x:`Aviso interno: ${p.n} por debajo del mínimo en ${ALM[o.al]}. Orden de reposición propuesta.`,h:'Ahora'}));toast('Stock descontado, albarán generado y cliente avisado')}
+ if(o.s===3){LOG.unshift({k:'wa',x:`WhatsApp a ${c.n}: «Su pedido ${o.id} ha salido en reparto.»`,h:'Ahora'});toast('Cliente avisado por WhatsApp: pedido en reparto')}
+ if(o.s===4){const f='FAC-2026-0'+(nFac++);F.unshift({id:f,c:o.c,o:o.id,f:'11/12/2026',i:tot(o),e:'Enviada'});LOG.unshift({k:'doc',x:`Factura ${f} emitida y enviada por correo a ${c.n}.`,h:'Ahora'});toast('Factura emitida y enviada al cliente')}
+ openOrder(id);nav();if(['pedidos','panel','mispedidos'].includes(page))R[page]();
+}
+R.stock=()=>{
+ const fams=[...new Set(P.map(p=>p.fam))];
+ $('#main').innerHTML=`<p class="sub">Existencias en tiempo real de los dos almacenes. Se actualizan solas con cada albarán y avisan cuando un producto baja del mínimo.</p>
+ <div class="tools"><input id="qSt" placeholder="Buscar producto o referencia" aria-label="Buscar producto"><select id="fSt" aria-label="Familia"><option value="">Todas las familias</option>${fams.map(f=>`<option>${f}</option>`).join('')}</select><label class="muted"><input type="checkbox" id="lSt">Solo bajo mínimo</label></div>
+ <div class="card scroll"><table><thead><tr><th>Producto</th><th>Formato</th><th class="num">Arinaga (GC)</th><th style="width:120px"></th><th class="num">Santa Cruz (TF)</th><th style="width:120px"></th><th></th></tr></thead><tbody id="tSt"></tbody></table></div>`;
+ const cell=(p,a)=>{const pc=Math.min(100,Math.round(p.st[a]/(p.mn[a]*3)*100)),l=p.st[a]<p.mn[a];return `<td class="num"><b style="${l?'color:var(--red)':''}">${int(p.st[a])}</b><div class="muted">mín. ${int(p.mn[a])}</div></td><td><div class="bar"><i class="${l?'low':''}" style="width:${pc}%"></i></div></td>`};
+ const draw=()=>{const q=$('#qSt').value.toLowerCase(),f=$('#fSt').value,l=$('#lSt').checked;
+  $('#tSt').innerHTML=P.filter(p=>(!f||p.fam===f)&&(!l||low(p))&&(p.n.toLowerCase().includes(q)||p.ref.toLowerCase().includes(q))).map(p=>`<tr><td><b>${esc(p.n)}</b><div class="muted">${p.ref} · ${p.fam}</div></td><td class="muted">${p.fmt}</td>${cell(p,'gc')}${cell(p,'tf')}<td>${low(p)?`<button class="btn s" data-rep="${p.id}">Reponer</button>`:'<span class="tag t-ok">Correcto</span>'}</td></tr>`).join('')};
+ $('#qSt').oninput=draw;$('#fSt').onchange=draw;$('#lSt').onchange=draw;draw();
+};
+R.terminal=()=>{
+ const ocup=G.items.reduce((s,i)=>s+i.t,0);
+ $('#main').innerHTML=`<p class="sub">Toneladas almacenadas por cliente en la terminal cerrada de Arinaga, operaciones de carga y descarga y solicitudes recibidas desde la web.</p>
+ <div class="grid k2">
+  <div class="card"><h2>Ocupación actual<span class="r muted">${int(ocup)} t de ${int(G.cap)} t</span></h2><div class="bar" style="height:14px"><i style="width:${ocup/G.cap*100}%"></i></div>
+   <div class="list" style="margin-top:10px">${G.items.map(i=>`<div class="li"><div style="flex:1"><p><b>${esc(i.cl)}</b></p><small>${esc(i.m)}</small><div class="bar" style="margin-top:6px"><i style="width:${i.t/G.cap*100*2.5}%"></i></div></div><div class="num"><b>${int(i.t)} t</b></div></div>`).join('')}</div></div>
+  <div class="card"><h2>Solicitudes de servicio</h2><div class="list" id="sols"></div></div>
+ </div>
+ <div class="card scroll" style="margin-top:16px"><h2>Últimas operaciones</h2><table><thead><tr><th>Fecha</th><th>Buque / transporte</th><th>Operación</th><th>Material</th><th>Cliente</th><th class="num">Toneladas</th></tr></thead><tbody>${G.ops.map(o=>`<tr><td class="muted">${o.f}</td><td>${esc(o.b)}</td><td><span class="tag ${o.t>0?'t-ok':'t-grey'}">${o.tp}</span></td><td>${esc(o.m)}</td><td>${esc(o.cl)}</td><td class="num"><b>${o.t>0?'+':''}${int(o.t)}</b></td></tr>`).join('')}</tbody></table></div>`;
+ drawSols();
+};
+function drawSols(){$('#sols').innerHTML=G.sol.map(s=>`<div class="li"><div style="flex:1"><p><b>${esc(s.tp)} · ${int(s.t)} t</b></p><small>${esc(s.cl)} · ${esc(s.m)} · ${s.f}</small></div>${s.ok?'<span class="tag t-ok">Confirmada</span>':`<button class="btn s p" data-sol="${s.id}">Confirmar</button>`}</div>`).join('')}
+R.clientes=()=>{
+ $('#main').innerHTML=`<p class="sub">Ficha de cada cliente con sus condiciones, pedidos, presupuestos y la próxima acción comercial.</p>
+ <div class="tools"><input id="qCl" placeholder="Buscar cliente" aria-label="Buscar cliente"><select id="fCl" aria-label="Isla"><option value="">Todas las islas</option><option>Gran Canaria</option><option>Tenerife</option></select></div>
+ <div class="card scroll"><table><thead><tr><th>Cliente</th><th>Tipo</th><th>Isla</th><th>Condiciones</th><th class="num">Ventas 2026</th><th>Próxima acción</th></tr></thead><tbody id="tCl"></tbody></table></div>`;
+ const draw=()=>{const q=$('#qCl').value.toLowerCase(),f=$('#fCl').value;$('#tCl').innerHTML=C.filter(c=>(!f||c.isla===f)&&c.n.toLowerCase().includes(q)).map(c=>`<tr class="click" data-c="${c.id}"><td><b>${esc(c.n)}</b><div class="muted">${esc(c.ct)}</div></td><td>${c.tipo}</td><td>${c.isla}</td><td class="muted">${esc(c.cond)}</td><td class="num">${eur(c.vt)}</td><td>${esc(c.prox)}<div class="muted">${c.pf}</div></td></tr>`).join('')};
+ $('#qCl').oninput=draw;$('#fCl').onchange=draw;draw();
+};
+function openClient(id){
+ const c=cli(id),os=O.filter(o=>o.c===id),qs=Q.filter(q=>q.c===id),fs=F.filter(f=>f.c===id);
+ $('#pane').innerHTML=`<button class="close" aria-label="Cerrar" data-x>×</button><p class="muted" style="margin:0">${c.tipo} · ${c.isla}</p><h2>${esc(c.n)}</h2>
+ <div class="box"><h4>Contacto y condiciones</h4>${esc(c.ct)} · ${c.tel}<br>${esc(c.cond)}<br>Ventas 2026: <b>${eur(c.vt)}</b></div>
+ <div class="box"><h4>Próxima acción · ${c.pf}</h4>${esc(c.prox)}<br><span class="muted">El sistema recuerda la tarea al comercial ese día.</span></div>
+ <div class="box"><h4>Pedidos</h4>${os.map(o=>`<div class="li"><div style="flex:1"><p><b>${o.id}</b></p><small>${o.f}</small></div>${tag(o.s)}</div>`).join('')||'<span class="muted">Sin pedidos recientes.</span>'}</div>
+ <div class="box"><h4>Presupuestos</h4>${qs.map(q=>`<div class="li"><div style="flex:1"><p><b>${esc(q.t)}</b></p><small>${q.id} · ${QS[q.e]}</small></div><b class="num">${eur(q.i)}</b></div>`).join('')||'<span class="muted">Sin presupuestos abiertos.</span>'}</div>
+ <div class="box"><h4>Facturas</h4>${fs.map(f=>`<div class="li"><div style="flex:1"><p><b>${f.id}</b></p><small>${f.f} · ${f.e}</small></div><b class="num">${eur(f.i)}</b></div>`).join('')||'<span class="muted">Sin facturas recientes.</span>'}</div>`;
+ $('#drawer').classList.add('on');
+}
+R.presupuestos=()=>{
+ $('#main').innerHTML=`<p class="sub">Todos los presupuestos de un vistazo. Los que llevan días sin respuesta generan un recordatorio automático al comercial.</p>
+ <div class="kanban">${QS.map((s,i)=>{const it=Q.filter(q=>q.e===i);return `<div class="col"><h3>${s}<span>${eur(it.reduce((a,q)=>a+q.i,0))}</span></h3>${it.map(q=>`<div class="kc"><b>${esc(q.t)}</b><span class="muted">${esc(cli(q.c).n)}</span><div class="num">${eur(q.i)}</div>${i<3?`<button class="btn s" style="margin-top:8px" data-q="${q.id}">Avanzar</button>`:''}</div>`).join('')}</div>`}).join('')}</div>`;
+};
+R.facturas=()=>{
+ $('#main').innerHTML=`<p class="sub">Albaranes y facturas generados a partir de cada pedido, sin volver a teclear datos. Cada cliente los tiene también en su portal.</p>
+ <div class="grid k4" style="margin-bottom:16px"><div class="card kpi"><small>Pendiente de cobro</small><b>${eur(F.filter(f=>f.e!=='Cobrada').reduce((a,f)=>a+f.i,0))}</b></div><div class="card kpi alert"><small>Vencidas</small><b>${F.filter(f=>f.e==='Vencida').length}</b><span>Recordatorio enviado</span></div><div class="card kpi"><small>Albaranes este mes</small><b>${nAlb-2150}</b></div><div class="card kpi"><small>Facturas este mes</small><b>${nFac-860}</b></div></div>
+ <div class="card scroll"><table><thead><tr><th>Factura</th><th>Fecha</th><th>Cliente</th><th>Pedido</th><th>Estado</th><th class="num">Importe</th></tr></thead><tbody>${F.map(f=>`<tr><td><b>${f.id}</b></td><td class="muted">${f.f}</td><td>${esc(cli(f.c).n)}</td><td class="muted">${f.o}</td><td><span class="tag ${f.e==='Cobrada'?'t-ok':f.e==='Vencida'?'t-low':'t-rec'}">${f.e}</span></td><td class="num">${eur(f.i)}</td></tr>`).join('')}</tbody></table></div>`;
+};
+R.auto=()=>{
+ const rules=[['Pedido recibido','Confirmación al cliente por WhatsApp y aviso al almacén'],['Pedido preparado','Descuento de stock, albarán y aviso al cliente'],['Pedido en reparto','Aviso al cliente con la llegada estimada'],['Pedido entregado','Factura emitida y enviada por correo'],['Stock bajo mínimo','Aviso interno y propuesta de reposición'],['Presupuesto sin respuesta 7 días','Recordatorio al comercial'],['Factura vencida','Recordatorio de pago amable al cliente'],['Web sin respuesta','Aviso inmediato a soporte']];
+ $('#main').innerHTML=`<p class="sub">Tareas que antes se hacían a mano y ahora ocurren solas. El personal solo interviene cuando hace falta una decisión.</p>
+ <div class="grid k2"><div class="card"><h2>Actividad reciente</h2><div class="list">${logHtml(12)}</div></div>
+ <div class="card"><h2>Reglas activas</h2><div class="list">${rules.map(r=>`<div class="li"><div style="flex:1"><p><b>${r[0]}</b></p><small>${r[1]}</small></div><span class="tag t-ok">Activa</span></div>`).join('')}</div></div></div>`;
+};
+const BOT=[
+ [/roza|caja|desconch|repar/i,'Para cierre de rozas, recibido de cajas y reparación de desconchones le recomendamos el Yeso Yasa, un conglomerante auxiliar de obra.\n\nLe envío la ficha técnica a su correo.'],
+ [/proyec|máquina|maquina|perlita|aislam|térm|term/i,'Para proyección mecánica con aislamiento termoacústico, Perlita Gips 2.0: mortero de yeso aligerado con perlita, de baja conductividad térmica.\n\nSi necesita protección contra el fuego, consulte también Yecafire.'],
+ [/fuego|incend|yecafire/i,'Yecafire es nuestro mortero de proyección para protección pasiva contra incendios. Para el espesor necesario según la resistencia exigida, le paso con el departamento técnico, que le contestará hoy mismo.'],
+ [/techo|placa|escayola|moldura|fundi/i,'Para falsos techos tenemos placas lisas y decoradas, y para piezas de fundición y pasta de agarre, la Escayola Camarex E-35.\n\n¿Quiere que le prepare un presupuesto?'],
+ [/tabique|panel|tabiland/i,'Los paneles Tabiland, de escayola, se usan para la compartimentación interior de viviendas y edificios. Formatos 66×50 en 6 y 8 cm de espesor.'],
+ [/stock|dispon|hay|queda/i,()=>`Disponibilidad ahora mismo de Yeso blanco YECASA: ${int(prod('P01').st.gc)} sacos en Arinaga y ${int(prod('P01').st.tf)} en Santa Cruz.\n\nPuede hacer el pedido desde su portal.`],
+ [/guarnec|interior|enluc|mediterr/i,'Para guarnecido de paramentos interiores, verticales y horizontales, el Yeso de fraguado controlado Mediterráneo, de aplicación manual.']
+];
+R.asistente=()=>{
+ $('#main').innerHTML=`<p class="sub">Responde a clientes y personal a cualquier hora sobre productos, usos y disponibilidad. Lo que no sabe, lo pasa al equipo con la conversación completa.</p>
+ <div class="grid k2"><div class="card"><div class="chat" id="chat"><div class="m bot">Hola, soy el asistente técnico de YECASA. ¿En qué le puedo ayudar?</div></div>
+ <form class="ask" id="ask"><input id="askIn" placeholder="Escriba su consulta" aria-label="Consulta"><button class="btn p">Enviar</button></form>
+ <div class="chips">${['¿Qué uso para cerrar rozas?','Necesito proyectar con máquina','¿Hay stock de yeso blanco?','Material para falso techo'].map(t=>`<button type="button" data-chip="${t}">${t}</button>`).join('')}</div></div>
+ <div class="card"><h2>Qué hace el asistente</h2><div class="list">
+ <div class="li"><div class="dot d-ia">1</div><div><p><b>Recomienda el producto adecuado</b></p><small>Con la información de las fichas técnicas de YECASA.</small></div></div>
+ <div class="li"><div class="dot d-ia">2</div><div><p><b>Consulta el stock real</b></p><small>Conectado con los almacenes de Gran Canaria y Tenerife.</small></div></div>
+ <div class="li"><div class="dot d-ia">3</div><div><p><b>Envía fichas y prepara pedidos</b></p><small>Por la web, el portal o WhatsApp.</small></div></div>
+ <div class="li"><div class="dot d-ia">4</div><div><p><b>Deriva lo que no sabe</b></p><small>El comercial recibe la consulta con todo el contexto.</small></div></div>
+ <div class="li"><div class="dot d-ia">5</div><div><p><b>Ayuda también al personal</b></p><small>Resuelve dudas sobre cómo usar el propio sistema.</small></div></div></div></div></div>`;
+ $('#ask').onsubmit=e=>{e.preventDefault();const v=$('#askIn').value.trim();if(v){say(v);$('#askIn').value=''}};
+};
+function say(t){const ch=$('#chat');ch.insertAdjacentHTML('beforeend',`<div class="m me">${esc(t)}</div>`);const r=BOT.find(b=>b[0].test(t));const a=r?(typeof r[1]==='function'?r[1]():r[1]):'Gracias por su consulta. Para darle la respuesta exacta le paso con nuestro departamento técnico, que le contestará en el día. Ya tienen su consulta completa.';setTimeout(()=>{ch.insertAdjacentHTML('beforeend',`<div class="m bot">${esc(a)}</div>`);ch.scrollTop=ch.scrollHeight},450);ch.scrollTop=ch.scrollHeight}
+/* portal del cliente */
+R.catalogo=()=>{
+ const c=cli(curClient),fams=[...new Set(P.map(p=>p.fam))];
+ $('#main').innerHTML=`<div class="hero"><img src="../foto-portada.jpg" alt="Instalaciones de YECASA en Arinaga"><div><h2>Bienvenida, ${esc(c.ct.split(' ')[0])}</h2><p>${esc(c.n)} · ${esc(c.cond)}</p></div></div>
+ <div class="grid k2 catwrap"><div><div class="tools"><input id="qCat" placeholder="Buscar producto" aria-label="Buscar producto"><select id="fCat" aria-label="Familia"><option value="">Todas las familias</option>${fams.map(f=>`<option>${f}</option>`).join('')}</select><button class="btn" id="rep">Repetir último pedido</button></div><div class="cat" id="cat"></div></div>
+ <div><div class="card cart"><h2>Su pedido</h2><div id="cartL"></div></div></div></div>`;
+ const draw=()=>{const q=$('#qCat').value.toLowerCase(),f=$('#fCat').value,a=c.isla==='Tenerife'?'tf':'gc';
+  $('#cat').innerHTML=P.filter(p=>(!f||p.fam===f)&&p.n.toLowerCase().includes(q)).map(p=>`<div class="pc"><span class="muted">${p.fam} · ${p.fmt}</span><b>${esc(p.n)}</b><div class="row"><span class="num"><b>${eur(p.pr)}</b> <span class="muted">/ ud.</span></span><span class="tag ${p.st[a]>p.mn[a]?'t-ok':'t-pre'}">${p.st[a]>p.mn[a]?'Disponible':'Pocas unidades'}</span></div><div class="row"><div class="qty"><button type="button" data-dq="${p.id}" aria-label="Quitar">−</button><input inputmode="numeric" value="${cart[p.id]||0}" data-sq="${p.id}" aria-label="Cantidad de ${esc(p.n)}"><button type="button" data-iq="${p.id}" aria-label="Añadir">+</button></div><a class="muted" href="#" data-ficha="${p.id}">Ficha técnica</a></div></div>`).join('')};
+ $('#qCat').oninput=draw;$('#fCat').onchange=draw;draw();drawCart();
+};
+function drawCart(){const ks=Object.keys(cart).filter(k=>cart[k]>0),t=ks.reduce((s,k)=>s+prod(k).pr*cart[k],0);if(!$('#cartL'))return;
+ $('#cartL').innerHTML=ks.length?`<table><tbody>${ks.map(k=>`<tr><td>${esc(prod(k).n)}<div class="muted">${int(cart[k])} × ${eur(prod(k).pr)}</div></td><td class="num">${eur(prod(k).pr*cart[k])}</td></tr>`).join('')}<tr><td><b>Total sin impuestos</b></td><td class="num"><b>${eur(t)}</b></td></tr></tbody></table><button class="btn p" style="width:100%;margin-top:12px" id="send">Enviar pedido</button><p class="muted">Recibirá la confirmación por WhatsApp al momento.</p>`:'<p class="muted">Añada productos del catálogo o repita su último pedido.</p>'}
+function setQ(id,v){cart[id]=Math.max(0,v|0);const i=document.querySelector(`[data-sq="${id}"]`);if(i)i.value=cart[id];drawCart()}
+R.mispedidos=()=>{
+ const os=O.filter(o=>o.c===curClient);
+ $('#main').innerHTML=`<p class="sub">Estado de sus pedidos en tiempo real, sin necesidad de llamar.</p><div class="card scroll"><table><thead><tr><th>Pedido</th><th>Fecha</th><th>Estado</th><th class="num">Importe</th><th></th></tr></thead><tbody>${os.map(o=>`<tr><td><b>${o.id}</b></td><td class="muted">${o.f}</td><td>${tag(o.s)}</td><td class="num">${eur(tot(o))}</td><td><button class="btn s" data-again="${o.id}">Repetir</button></td></tr>`).join('')}</tbody></table></div>`;
+};
+R.docs=()=>{
+ const fs=F.filter(f=>f.c===curClient);
+ $('#main').innerHTML=`<p class="sub">Todos sus albaranes y facturas, disponibles para descargar en cualquier momento.</p><div class="card scroll"><table><thead><tr><th>Documento</th><th>Fecha</th><th>Pedido</th><th>Estado</th><th class="num">Importe</th></tr></thead><tbody>${fs.map(f=>`<tr><td><b>${f.id}</b></td><td class="muted">${f.f}</td><td class="muted">${f.o}</td><td><span class="tag ${f.e==='Cobrada'?'t-ok':'t-rec'}">${f.e==='Cobrada'?'Pagada':'Pendiente'}</span></td><td class="num">${eur(f.i)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Sin documentos.</td></tr>'}</tbody></table></div>`;
+};
+function setView(v){view=v;$('#vOffice').setAttribute('aria-pressed',v==='office');$('#vClient').setAttribute('aria-pressed',v==='client');
+ $('#avatar').textContent=v==='office'?'AD':'CS';$('#uname').textContent=v==='office'?'Administración':'Carmen Suárez · Almacén de Materiales Telde';go(v==='office'?'panel':'catalogo')}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a,tr,[data-x]');if(!t)return;const d=t.dataset;
+ if(d.p)go(d.p);else if(d.go)go(d.go);
+ else if(d.o)openOrder(d.o);else if(d.c)openClient(d.c);
+ else if(d.adv)advance(d.adv);
+ else if(d.x!==undefined)$('#drawer').classList.remove('on');
+ else if(d.rep){const p=prod(d.rep);LOG.unshift({k:'st',x:`Orden de reposición creada para ${p.n} y enviada a producción.`,h:'Ahora'});toast(`Orden de reposición creada: ${p.n}`)}
+ else if(d.sol){const s=G.sol.find(x=>x.id===d.sol);s.ok=true;LOG.unshift({k:'wa',x:`Confirmación enviada a ${s.cl}: ${s.tp.toLowerCase()} de ${int(s.t)} t el ${s.f}.`,h:'Ahora'});drawSols();toast('Solicitud confirmada y cliente avisado')}
+ else if(d.q){const q=Q.find(x=>x.id===d.q);q.e++;if(q.e===2)LOG.unshift({k:'doc',x:`Presupuesto ${q.id} aceptado. Pedido y planificación creados automáticamente.`,h:'Ahora'});R.presupuestos();toast(`${q.id}: ${QS[q.e]}`)}
+ else if(d.iq)setQ(d.iq,(cart[d.iq]||0)+(prod(d.iq).fam==='Prefabricados'?50:10));
+ else if(d.dq)setQ(d.dq,(cart[d.dq]||0)-(prod(d.dq).fam==='Prefabricados'?50:10));
+ else if(d.ficha){e.preventDefault();toast('Ficha técnica enviada a su correo')}
+ else if(d.chip)say(d.chip);
+ else if(t.id==='rep'||d.again){const o=d.again?O.find(x=>x.id===d.again):O.find(x=>x.c===curClient);cart={};o.ln.forEach(([p,q])=>cart[p]=q);if(page!=='catalogo')go('catalogo');else R.catalogo();toast('Último pedido cargado. Puede ajustar cantidades.')}
+ else if(t.id==='send'){const id='PED-2026-'+(nPed++),c=cli(curClient);O.unshift({id,c:curClient,al:c.isla==='Tenerife'?'tf':'gc',f:'11/12/2026 '+new Date().toTimeString().slice(0,5),s:0,ln:Object.entries(cart).filter(([,q])=>q>0)});cart={};LOG.unshift({k:'wa',x:`WhatsApp a ${c.n}: «Hemos recibido su pedido ${id}. Le avisaremos cuando esté preparado.»`,h:'Ahora'});R.catalogo();toast(`Pedido ${id} enviado. Ya aparece en la oficina de YECASA.`)}
+ else if(t.id==='vOffice')setView('office');else if(t.id==='vClient')setView('client');
+});
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.sq;if(id)setQ(id,parseInt(e.target.value,10)||0)});
+$('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')$('#drawer').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').classList.remove('on')});
+nav();go('panel');
+}
+</script>
+</body>
+</html>

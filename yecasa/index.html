@@ -100,6 +100,9 @@ tr:last-child td{border-bottom:0}
 .flow b{font-size:15px}.flow span{font-size:13px;color:var(--soft)}
 .flow em{font-style:normal;font-size:12px;font-weight:700;color:var(--g)}
 @media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow div{border-right:0;border-bottom:1px solid var(--line)}}
+.demoband{background:var(--gl);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.demoband .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.demoband p{color:var(--soft);max-width:62ch;margin-top:8px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .step{border-top:3px solid var(--g);padding-top:16px;display:flex;flex-direction:column;gap:8px}
 .step p{color:var(--soft)}
@@ -230,6 +233,16 @@ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px so
         <tr><td>Supervisión continua de la web</td><td>Control permanente de la disponibilidad de la web, con aviso inmediato y resolución si deja de estar accesible.</td></tr>
       </tbody>
     </table>
+  </div>
+</section>
+
+<section class="band demoband">
+  <div class="wrap">
+    <div>
+      <h2>Pruebe cómo funcionaría</h2>
+      <p>Hemos preparado una demostración del sistema de gestión con datos de ejemplo: el panel de la oficina, pedidos que avanzan y generan albaranes y facturas, stock de los dos almacenes, la terminal de graneles, clientes, presupuestos, el asistente técnico y el portal desde el que sus clientes harían los pedidos.</p>
+    </div>
+    <a class="btn" href="demo/" style="background:var(--g);color:#fff;padding:0 22px;min-height:48px">Abrir la demostración</a>
   </div>
 </section>
 
