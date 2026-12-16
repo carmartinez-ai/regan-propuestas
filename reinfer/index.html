@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta para Reinfer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana y profesional; para Mario, dueño de Reinfer, que pidió la revisión
+   IDEA: dossier: lo que vemos hoy, cómo quedaría la web, cómo se conecta con su B2B
+   PICTURE: foto real de la oficina de Reinfer; foto de ferretería de internet indicada como tal; mapa real
+   COLOUR and TYPE: azul Reinfer #00476B, gris #E8EDEF, blanco; Inter 500-800
+   LAYOUT: secciones numeradas, maqueta en marco de navegador */
+:root{color-scheme:light;--bg:#fff;--ink:#14212b;--soft:#56636d;--b:#00476b;--bd:#00324c;--bl:#e8edef;--line:#d9e1e5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.14;text-wrap:balance;margin:0;font-weight:800}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(40px,5.5vw,80px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.top b{color:var(--ink)}
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:min(80vh,660px)}
+.cover .t{padding:clamp(32px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.cover .logo{width:min(280px,70%);height:auto}
+.kicker{font-size:15px;font-weight:700;color:var(--b)}
+.lead{font-size:18px;color:var(--soft);max-width:58ch}
+.meta{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:18px}
+.meta b{display:block;color:var(--ink);font-size:15px}
+.ph{position:relative;background:linear-gradient(135deg,var(--bd),var(--b));overflow:hidden;margin:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:4px}
+.sec-h{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 20px;align-items:baseline;margin-bottom:28px}
+.num{font-size:15px;font-weight:700;color:var(--b);border-top:3px solid var(--b);padding-top:8px}
+.sec-h p{grid-column:2;color:var(--soft);font-size:17px;max-width:70ch}
+.grey{background:var(--bl)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.fact p{color:var(--soft);font-size:15px}
+.fact .k{font-size:13px;font-weight:700;color:var(--b)}
+.note{margin-top:22px;font-size:15px;color:var(--soft);max-width:80ch}
+/* maqueta */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(0,40,70,.4);background:#fff}
+.bar{display:flex;align-items:center;gap:7px;background:#e6eaec;padding:10px 14px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c3cbd0;display:block}
+.url{flex:1;margin-left:8px;background:#fff;border-radius:6px;padding:4px 12px;font-size:13px;color:var(--soft)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px clamp(16px,3vw,28px);border-bottom:1px solid var(--line)}
+.nav img{height:30px;width:auto}
+.links{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:6px;font-weight:700;font-size:14px;background:var(--b);color:#fff;text-decoration:none;border:0;font-family:inherit}
+.btn.l{background:#fff;color:var(--b)}
+.btn.o{background:transparent;color:var(--b);border:2px solid var(--b)}
+.mhero{position:relative;min-height:400px;display:flex;align-items:flex-end}
+.mhero .ph{position:absolute;inset:0}
+.mhero .ph figcaption{left:auto;right:12px;bottom:auto;top:10px}
+.mhero .ov{position:relative;width:100%;padding:clamp(22px,4vw,44px);background:linear-gradient(0deg,rgba(0,30,48,.92),rgba(0,30,48,.25));color:#fff;display:flex;flex-direction:column;gap:14px}
+.mhero h3{font-size:clamp(24px,3.2vw,38px);font-weight:800;max-width:22ch}
+.mhero p{color:#dbe6ec;max-width:60ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.mstats div{padding:16px clamp(12px,2vw,24px);border-right:1px solid var(--line)}
+.mstats div:last-child{border-right:0}
+.mstats b{display:block;font-size:22px;color:var(--b);white-space:nowrap}
+.mstats span{font-size:13px;color:var(--soft)}
+.blk{padding:clamp(18px,3vw,30px);border-bottom:1px solid var(--line)}
+.blk h4{font-size:20px;margin-bottom:6px}
+.blk>p{color:var(--soft);font-size:15px;margin-bottom:16px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.who div{background:var(--bl);border-radius:8px;padding:16px}
+.who b{display:block}
+.who span{font-size:14px;color:var(--soft)}
+.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.brand{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.brand b{font-size:15px;letter-spacing:.02em}
+.brand span{font-size:12px;color:var(--soft)}
+.search{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.search .in{flex:1 1 260px;border:2px solid var(--b);border-radius:6px;padding:10px 14px;font-size:15px;color:var(--ink);background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--bl);color:var(--ink)}
+.chip.on{background:var(--b);color:#fff}
+.res{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:0}
+.row small{font-weight:800;color:var(--b);font-size:12px;letter-spacing:.04em}
+.row span{color:var(--soft);font-size:13px}
+.row em{font-style:normal;font-size:13px;font-weight:700;color:var(--b);white-space:nowrap}
+.camps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.camp{border-radius:8px;padding:18px;background:var(--b);color:#fff;display:flex;flex-direction:column;gap:6px}
+.camp small{font-size:12px;font-weight:700;opacity:.8}
+.camp a{font-size:13px;font-weight:700;color:#fff;margin-top:auto;text-decoration:none}
+.alta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.f{border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:14px;color:var(--soft);background:#fff}
+.f.w{grid-column:1/-1}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.svc div{border-top:3px solid var(--b);padding-top:10px}
+.svc b{display:block;font-size:15px}
+.svc span{font-size:13px;color:var(--soft)}
+.mfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px;padding:22px clamp(16px,3vw,28px);background:var(--bd);color:#c9d8e0;font-size:13px}
+.mfoot b{color:#fff}
+.map{border:0;width:100%;height:170px;border-radius:6px;display:block}
+.mark{font-size:13px;color:var(--soft);margin-top:12px}
+.pages{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+.pages div{border-top:1px solid var(--line);padding-top:12px}
+.pages p{color:var(--soft);font-size:15px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bd);color:#fff;font-size:14px;font-weight:600}
+td{font-size:15px;color:var(--soft)}
+td:first-child{font-weight:700;width:28%;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.step{border-top:3px solid var(--b);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.step p{color:var(--soft)}
+.step span{font-size:14px;font-weight:700;color:var(--b)}
+.contact{background:var(--bd);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:#d3e1e8}
+.cbox{background:#fff;color:var(--ink);border-radius:10px;padding:24px;display:grid;gap:8px;font-size:15px}
+.cbox a{color:var(--b);font-weight:700;text-decoration:none}
+.legal{padding:18px max(5vw,16px);font-size:13px;color:var(--soft);text-align:center}
+@media(max-width:900px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}.mstats,.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.facts,.who,.camps{grid-template-columns:minmax(0,1fr)}.alta,.mfoot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cover,.steps,.contact .wrap,.pages,.form{grid-template-columns:minmax(0,1fr)}.cover .ph{min-height:420px}.links{display:none}.sec-h{grid-template-columns:minmax(0,1fr)}.sec-h p{grid-column:1}.num{width:72px}.row{grid-template-columns:minmax(0,1fr)}.mstats div{border-right:0;border-bottom:1px solid var(--line)}
+table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:6px 0}td{border:0;padding:6px 16px}td:first-child{width:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span><b>Regan Consulting</b> · Propuesta para Reinfer</span>
+  <span>Diciembre de 2026</span>
+</header>
+
+<section class="cover">
+  <div class="t">
+    <img class="logo" src="https://www.reinfer.com/wp-content/uploads/2023/07/logo_reinfer-1024x196.png" alt="Reinfer">
+    <span class="kicker">Revisión y propuesta de nueva web</span>
+    <h1>Una web que explique quiénes son y lleve a las tiendas a su portal B2B</h1>
+    <p class="lead">Hemos revisado reinfer.com tal y como nos pidió. Aquí tiene lo que hemos visto y cómo podría quedar una web renovada que trabaje junto al portal B2B que ya tienen, sin sustituirlo.</p>
+    <div class="meta">
+      <span><b>Preparada para</b>Reinfer · Las Palmas de Gran Canaria</span>
+      <span><b>Preparada por</b>Regan Consulting</span>
+    </div>
+  </div>
+  <figure class="ph"><img src="https://www.reinfer.com/wp-content/uploads/2023/08/IMG_6641-1152x1536.jpg" alt="Oficina de Reinfer en Las Palmas de Gran Canaria"><figcaption>Oficina de Reinfer · foto de su web</figcaption></figure>
+</section>
+
+<section class="band grey">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">01</span><h2>Lo que hemos visto</h2><p>Revisión de reinfer.com del 15 de diciembre de 2026, en ordenador y en pantalla de tamaño tablet.</p></div>
+    <div class="facts">
+      <div class="fact"><span class="k">Portada</span><h3>No dice a qué se dedica Reinfer</h3><p>El titular «Tecnología, calidad, soluciones» valdría para cualquier empresa. Quien entra no sabe en los primeros segundos que son representantes de marcas de ferretería y suministro industrial en Canarias, ni a quién se dirigen.</p></div>
+      <div class="fact"><span class="k">Vídeo de portada</span><h3>Subtítulos de YouTube encima del contacto</h3><p>El vídeo de fondo se carga desde YouTube con los subtítulos activados. Aparecen frases del vídeo y el botón «Más vídeos» encima del teléfono y el correo.</p></div>
+      <div class="fact"><span class="k">Acabado</span><h3>Textos cortados y secciones vacías</h3><p>«Asesoramiento» aparece cortado como «ASESORAMIEN». El bloque de noticias de la portada se ve vacío y la última noticia publicada es de mayo de 2025. El contador indica 25 años de experiencia cuando, desde 1998, ya son 28.</p></div>
+      <div class="fact"><span class="k">Catálogos</span><h3>Más de 50 PDF en una sola lista</h3><p>Tarifas, catálogos y novedades de 16 marcas están en una página larga, sin buscador ni filtros. Una tienda que busca una tarifa concreta tiene que ir pasando portadas hasta encontrarla, o termina llamando para pedirla.</p></div>
+      <div class="fact"><span class="k">Portal B2B</span><h3>Su mejor herramienta casi no se ve</h3><p>b2b.reinfer.com tiene campañas y productos, pero desde la web solo se llega con un «Iniciar sesión» en el menú. Tampoco hay ninguna forma de que una tienda nueva pida darse de alta como cliente.</p></div>
+      <div class="fact"><span class="k">Detalles</span><h3>Pequeños fallos que restan imagen</h3><p>Faltan tildes en botones y títulos («Solicita mas», «Informate», «Contactanos», «Siguenos»), y el pie de página sigue en ©2023.</p></div>
+    </div>
+    <p class="note">Nada de esto es grave por separado, pero en conjunto la web transmite menos de lo que es Reinfer: una empresa con casi tres décadas en el sector, más de 300 clientes y marcas de primer nivel.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">02</span><h2>Así podría quedar la nueva web</h2><p>Rápida, adaptada al móvil, en su dominio reinfer.com y con un objetivo claro: que la tienda o el profesional entienda en segundos qué ofrece Reinfer, encuentre el catálogo que busca y acabe dentro del portal B2B.</p></div>
+
+    <div class="browser" aria-label="Maqueta de la nueva web de Reinfer">
+      <div class="bar"><i></i><i></i><i></i><div class="url">reinfer.com</div></div>
+      <div class="nav">
+        <img src="https://www.reinfer.com/wp-content/uploads/2023/07/logo_reinfer-1024x196.png" alt="Reinfer">
+        <nav class="links"><span>Empresa</span><span>Marcas</span><span>Catálogos y tarifas</span><span>Campañas</span><span>Contacto</span></nav>
+        <span class="btn">Portal B2B</span>
+      </div>
+      <div class="mhero">
+        <figure class="ph"><img src="https://images.unsplash.com/photo-1519520104014-df63821cb6f9?w=1400&q=70&auto=format" alt="Expositor de herramientas en una ferretería"><figcaption>Foto de internet (Unsplash)</figcaption></figure>
+        <div class="ov">
+          <h3>Las mejores marcas de ferretería y suministro industrial, en Canarias desde 1998</h3>
+          <p>Representamos a fabricantes de herramienta, cerrajería y suministro industrial para ferreterías, almacenes y profesionales de todas las islas. Asesoramiento, formación, apoyo comercial y posventa.</p>
+          <div class="cta"><span class="btn l">Hazte cliente</span><span class="btn" style="border:2px solid #fff">Entrar al portal B2B</span></div>
+        </div>
+      </div>
+      <div class="mstats">
+        <div><b>1998</b><span>en el sector en Canarias</span></div>
+        <div><b>+300</b><span>clientes</span></div>
+        <div><b>16</b><span>marcas representadas</span></div>
+        <div><b>+50</b><span>catálogos y tarifas</span></div>
+      </div>
+
+      <div class="blk">
+        <h4>A quién damos servicio</h4>
+        <p>Cada visitante encuentra en un clic lo que le interesa.</p>
+        <div class="who">
+          <div><b>Ferreterías y almacenes</b><span>Gama adaptada a su zona, implantación en tienda y campañas.</span></div>
+          <div><b>Suministro industrial</b><span>Herramienta profesional, corte, medición y seguridad.</span></div>
+          <div><b>Profesionales</b><span>Construcción, mantenimiento, campo y cerrajería.</span></div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <h4>Nuestras marcas</h4>
+        <p>Cada marca con su página: qué fabrica, para quién, y sus catálogos y tarifas siempre al día.</p>
+        <div class="brands">
+          <div class="brand"><b>BAHCO</b><span>Herramienta manual</span></div>
+          <div class="brand"><b>IRIMO</b><span>Herramienta manual</span></div>
+          <div class="brand"><b>DOM</b><span>Cerraduras y cilindros</span></div>
+          <div class="brand"><b>MICEL</b><span>Cerrajería</span></div>
+          <div class="brand"><b>IZAR</b><span>Herramientas de corte</span></div>
+          <div class="brand"><b>POWERPLUS</b><span>Herramienta eléctrica</span></div>
+          <div class="brand"><b>WOLFCRAFT</b><span>Bricolaje</span></div>
+          <div class="brand"><b>Y 9 MARCAS MÁS</b><span>Medid, Garra, JAZ, Kreator…</span></div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <h4>Catálogos y tarifas</h4>
+        <p>Un buscador en lugar de una lista: por marca, por tipo de producto o por palabra.</p>
+        <div class="search"><div class="in">llave ajustable</div><span class="btn">Buscar</span></div>
+        <div class="chips"><span class="chip on">Todas las marcas</span><span class="chip">Tarifas 2026</span><span class="chip">Catálogos</span><span class="chip">Novedades</span><span class="chip">Folletos</span></div>
+        <div class="res">
+          <div class="row"><small>BAHCO</small><div><b>Folleto llaves ajustables</b><br><span>Folleto · PDF</span></div><em>Ver PDF</em></div>
+          <div class="row"><small>BAHCO</small><div><b>Tarifa Bahco 2026</b><br><span>Tarifa vigente · PDF</span></div><em>Ver PDF</em></div>
+          <div class="row"><small>IRIMO</small><div><b>Catálogo-tarifa Irimo 2026</b><br><span>Catálogo y tarifa · PDF</span></div><em>Ver PDF</em></div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <h4>Campañas en curso</h4>
+        <p>Las mismas campañas que ya publican en el portal B2B, visibles también en la web.</p>
+        <div class="camps">
+          <div class="camp"><small>BAHCO</small><b>Campaña Navidad</b><a>Ver en el portal B2B →</a></div>
+          <div class="camp"><small>IRIMO</small><b>Campaña Navidad Irimo</b><a>Ver en el portal B2B →</a></div>
+          <div class="camp"><small>POWERPLUS</small><b>Precampaña Dual Power Garden</b><a>Ver en el portal B2B →</a></div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="alta">
+          <div>
+            <h4>¿Tiene una ferretería o un almacén?</h4>
+            <p style="color:var(--soft);font-size:15px;margin-top:6px">Solicite el alta como cliente de Reinfer. Le llamamos, le asesoramos sobre la gama que mejor encaja con su tienda y le damos acceso al portal B2B para ver precios y hacer pedidos.</p>
+          </div>
+          <div class="form">
+            <div class="f">Nombre del comercio</div><div class="f">CIF</div>
+            <div class="f">Isla y municipio</div><div class="f">Teléfono</div>
+            <div class="f w">Marcas que le interesan</div>
+            <span class="btn" style="grid-column:1/-1;justify-content:center">Solicitar alta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <h4>Nuestros servicios</h4>
+        <div class="svc" style="margin-top:14px">
+          <div><b>Asesoramiento</b><span>Selección de gama según zona y sector, y asesoramiento técnico.</span></div>
+          <div><b>Formación</b><span>Formación sobre producto para el equipo de la tienda.</span></div>
+          <div><b>Apoyo comercial</b><span>Implantación de marcas y remodelación de la exposición.</span></div>
+          <div><b>Posventa</b><span>Seguimiento y atención después de la venta.</span></div>
+        </div>
+      </div>
+
+      <div class="mfoot">
+        <div><b>Dónde estamos</b><br>C/ Rafael Cabrera, 8, Of. E-2<br>35002 Las Palmas de Gran Canaria</div>
+        <div><b>Contacto</b><br>928 372 314<br>atencioncliente@reinfer.com</div>
+        <iframe class="map" title="Ubicación de Reinfer en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Rafael%20Cabrera%208%2C%2035002%20Las%20Palmas%20de%20Gran%20Canaria&t=m&z=16&output=embed"></iframe>
+      </div>
+    </div>
+    <p class="mark">Maqueta orientativa con contenidos reales de reinfer.com y de su portal B2B. La foto de portada es de internet y se sustituiría por fotografías propias de Reinfer (oficina, almacén, implantaciones en tienda). Los nombres de las marcas aparecen solo como texto; en la web definitiva se usarían los logotipos que ya tienen autorizados.</p>
+
+    <div class="pages">
+      <div><h3>Empresa</h3><p>Historia desde 1998, equipo, valores y zona de trabajo en las islas.</p></div>
+      <div><h3>Marcas</h3><p>Una página por marca con su gama, sectores y documentación descargable.</p></div>
+      <div><h3>Catálogos y tarifas</h3><p>Buscador con filtros por marca y tipo de documento. Siempre muestra la versión vigente.</p></div>
+      <div><h3>Campañas y novedades</h3><p>Campañas del portal B2B y novedades de producto, sin secciones que se queden vacías.</p></div>
+      <div><h3>Hazte cliente</h3><p>Formulario de alta para tiendas nuevas que llega directamente al equipo comercial.</p></div>
+      <div><h3>Contacto</h3><p>Teléfono, correo, WhatsApp y mapa conectado a Google Maps.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grey">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">03</span><h2>Qué hace cada parte y qué les ahorra</h2><p>La web se conecta con lo que ya tienen. No sustituye su portal B2B ni las automatizaciones que ya les lleva otra empresa: les da una puerta de entrada mejor.</p></div>
+    <table>
+      <thead><tr><th>Solución</th><th>Cómo funciona y qué aporta</th></tr></thead>
+      <tbody>
+        <tr><td>Buscador de catálogos y tarifas</td><td>Cuando llega una tarifa o un catálogo nuevo, su equipo sube el PDF y elige la marca y el tipo. La web lo coloca en su sitio, lo muestra como «vigente» y retira la versión anterior. La tienda encuentra lo que busca escribiendo una palabra, sin llamar ni escribir para que le envíen la tarifa.</td></tr>
+        <tr><td>Página propia para cada marca</td><td>Cada marca tiene su página con lo que fabrica, a quién va dirigida y toda su documentación. Además de ayudar a las tiendas, permite que Reinfer aparezca en Google cuando alguien busca esas marcas en Canarias.</td></tr>
+        <tr><td>Campañas visibles en la web</td><td>Las campañas que ya preparan para el portal B2B se muestran también en la portada, con un botón que lleva directamente a ellas. Así la campaña llega también a quien no entra a diario en el portal.</td></tr>
+        <tr><td>Alta de nuevos clientes</td><td>Una tienda que todavía no es cliente rellena un formulario sencillo. La solicitud llega por correo al equipo comercial con todos los datos, para llamar y dar acceso al B2B. Hoy esa tienda no tiene forma de hacerlo desde la web.</td></tr>
+        <tr><td>Acceso directo al portal B2B</td><td>Un botón «Portal B2B» siempre visible en el menú y en la portada, en lugar de un «Iniciar sesión» que se confunde con el resto del menú.</td></tr>
+        <tr><td>Contacto rápido por WhatsApp</td><td>Si disponen de WhatsApp de empresa, un botón para escribir directamente desde el móvil, que es como muchas tiendas prefieren hablar con su comercial.</td></tr>
+        <tr><td>Web cuidada y sin fallos</td><td>Textos revisados, sin vídeos de terceros ni bloques vacíos, rápida en el móvil y con el contenido al día. Si se desea, nos encargamos del mantenimiento para que siempre esté actualizada.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">04</span><h2>Cómo lo haríamos</h2></div>
+    <div class="steps">
+      <div class="step"><span>Paso 1</span><h3>Reunión sin coste</h3><p>Repasamos juntos esta revisión y cómo trabajan hoy con las tiendas, los catálogos y el portal B2B.</p></div>
+      <div class="step"><span>Paso 2</span><h3>Propuesta cerrada</h3><p>Concretamos páginas, contenidos y plazos, con un presupuesto claro.</p></div>
+      <div class="step"><span>Paso 3</span><h3>Puesta en marcha</h3><p>Construimos la web, trasladamos los catálogos, les enseñamos a subir documentos y dejamos todo funcionando.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>¿Lo vemos juntos?</h2>
+      <p style="margin-top:14px">Podemos comentarlo en persona en su oficina de Rafael Cabrera, de lunes a viernes de 10:00 a 13:00 o de 16:00 a 19:00, por videollamada o por WhatsApp, como le resulte más cómodo.</p>
+    </div>
+    <div class="cbox">
+      <b>Carla Martínez Medina</b>
+      <span>Regan Consulting</span>
+      <span>Teléfono y WhatsApp: <a href="https://wa.me/34614262545">614 26 25 45</a></span>
+      <span>Correo: <a href="mailto:carla@reganconsulting.es">carla@reganconsulting.es</a></span>
+      <span>Web: <a href="https://reganconsulting.es">reganconsulting.es</a></span>
+    </div>
+  </div>
+</section>
+<p class="legal">Documento preparado para Reinfer · Regan Consulting · reganconsulting.es</p>
+</body>
+</html>
