@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta para Logitrans Canarias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Propuesta Regan Consulting para Logitrans Canarias
+   Colores corporativos de Logitrans: granate #7a0000 / #880000, naranja #f5a700
+   Tipografía: Montserrat (titulares) y Roboto (texto), las mismas que usa su web
+   Fotos: reales, de la propia web de Logitrans */
+:root{color-scheme:light;--bg:#fff;--ink:#1a1414;--soft:#5d5555;--r:#880000;--rd:#5e0000;--rl:#fbf1f1;--o:#f5a700;--grey:#f5f4f3;--line:#e5e0df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Montserrat,system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0;font-weight:800}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(25px,3.1vw,35px)}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+img{display:block}
+.band{padding:clamp(40px,5.5vw,80px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.top b{color:var(--ink)}
+/* portada */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(80vh,660px)}
+.cover .t{background:linear-gradient(160deg,var(--r),var(--rd));color:#fff;padding:clamp(32px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.cover .logo{width:min(260px,70%);height:auto}
+.kicker{font-size:15px;font-weight:700;color:var(--o);font-family:Montserrat,sans-serif}
+.cover .lead{font-size:18px;color:#f3dcdc;max-width:56ch}
+.meta{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:#e9c9c9;border-top:1px solid rgba(255,255,255,.25);padding-top:18px}
+.meta b{display:block;color:#fff;font-size:15px}
+.ph{position:relative;background:#3a2a2a;overflow:hidden;margin:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* secciones */
+.sec-h{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 20px;align-items:baseline;margin-bottom:28px}
+.num{font-family:Montserrat,sans-serif;font-size:15px;font-weight:800;color:var(--r);border-top:3px solid var(--r);padding-top:8px}
+.sec-h p{grid-column:2;color:var(--soft);font-size:17px;max-width:70ch}
+.grey{background:var(--grey)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fact{background:#fff;border:1px solid var(--line);border-left:4px solid var(--r);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.fact p{color:var(--soft);font-size:15px}
+.fact .k{font-size:13px;font-weight:700;color:var(--r);text-transform:uppercase;letter-spacing:.04em}
+.fact code{font-size:13px;background:var(--rl);color:var(--rd);padding:2px 6px;border-radius:4px;word-break:break-word}
+/* maqueta navegador */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(60,10,10,.45);background:#fff}
+.bar{display:flex;align-items:center;gap:7px;background:#eeeceb;padding:10px 14px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#cbc5c4;display:block}
+.url{flex:1;margin-left:8px;background:#fff;border-radius:6px;padding:4px 12px;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.url svg{width:12px;height:12px;flex:none}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px clamp(16px,3vw,28px);background:var(--r);color:#fff}
+.nav img{height:38px;width:auto}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:6px;font-weight:700;font-size:14px;background:var(--o);color:#2a1a00;text-decoration:none;border:0;font-family:Montserrat,sans-serif;cursor:pointer}
+.btn.w{background:#fff;color:var(--ink)}
+.btn.r{background:var(--r);color:#fff}
+.mhero{position:relative;min-height:420px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:20px;padding:clamp(20px,4vw,40px)}
+.mhero>.ph{position:absolute;inset:0}
+.mhero>.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,4,4,.85),rgba(40,4,4,.35) 70%,rgba(40,4,4,.15))}
+.mhero .ov{position:relative;color:#fff;display:flex;flex-direction:column;gap:14px}
+.mhero h3{font-size:clamp(24px,3.2vw,38px);font-weight:800;max-width:18ch}
+.mhero p{color:#f0dede;max-width:50ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.track{position:relative;background:#fff;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.track h4{font-size:17px}
+.track label{font-size:12px;font-weight:700;color:var(--soft)}
+.track input{width:100%;height:42px;border:1px solid var(--line);border-radius:6px;padding:0 12px;font:15px Roboto,sans-serif}
+.track small{color:var(--soft);font-size:12px}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.mstats div{padding:16px clamp(12px,2vw,24px);border-right:1px solid var(--line)}
+.mstats b{display:block;font-family:Montserrat,sans-serif;font-size:21px;color:var(--r);white-space:nowrap}
+.mstats span{font-size:13px;color:var(--soft)}
+.msec{padding:clamp(18px,3vw,30px)}
+.msec h4{margin:0 0 14px;font-size:20px}
+.servs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.serv{border:1px solid var(--line);border-radius:8px;overflow:hidden;border-top:3px solid var(--r)}
+.serv .ph{height:120px}
+.serv .b{padding:14px;display:flex;flex-direction:column;gap:4px}
+.serv p{font-size:13.5px;color:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:Roboto,sans-serif;color:var(--ink)}
+.chip.on{background:var(--r);border-color:var(--r);color:#fff}
+.fleet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fleet div{background:var(--grey);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.fleet b{font-family:Montserrat,sans-serif;font-size:20px;color:var(--r)}
+.fleet span{font-size:13px;color:var(--soft)}
+.mmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.mmap iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
+.mmap .t{padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:10px;background:var(--rl)}
+.mmap p{color:var(--soft);font-size:15px}
+.mfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px clamp(16px,3vw,28px);background:#1f0b0b;color:#d4c3c3;font-size:13px}
+.mfoot b{color:#fff}
+.mark{font-size:13px;color:var(--soft);margin-top:12px}
+.pages{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+.pages div{border-top:1px solid var(--line);padding-top:12px}
+.pages p{color:var(--soft);font-size:15px}
+/* área de clientes */
+.portal{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:460px}
+.side{background:#1f0b0b;color:#e5d6d6;padding:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.side img{height:34px;width:auto;margin-bottom:14px;align-self:flex-start}
+.side span{padding:8px 10px;border-radius:6px}
+.side span.on{background:var(--r);color:#fff;font-weight:700}
+.pmain{padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:18px;background:#fbfafa}
+.prow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
+.kpi b{display:block;font-family:Montserrat,sans-serif;font-size:22px;color:var(--r)}
+.kpi span{font-size:13px;color:var(--soft)}
+.ship{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.shiph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.shiph small{color:var(--soft)}
+.tag{display:inline-block;background:#fff3d6;color:#7a5200;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.tl div{position:relative;padding-top:26px;font-size:13px;color:var(--soft);padding-right:8px}
+.tl div::before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;background:var(--line)}
+.tl div::after{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--line)}
+.tl div.ok::before,.tl div.ok::after{background:var(--r);border-color:var(--r)}
+.tl div.now::after{background:var(--o);border-color:var(--o)}
+.tl div.now::before{background:linear-gradient(90deg,var(--r) 0,var(--r) 8px,var(--line) 8px)}
+.tl b{display:block;color:var(--ink);font-size:13.5px}
+.list{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.list div{display:grid;grid-template-columns:1.1fr 1.4fr 1fr .9fr;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+.list div:last-child{border-bottom:0}
+.list .h{background:var(--grey);font-weight:700;font-size:12.5px;color:var(--soft)}
+.st{font-weight:700}.st.g{color:#1e7a3d}.st.o{color:#a46b00}.st.r{color:var(--r)}
+/* demo interactiva */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start;margin-top:28px}
+.phone{background:#e6ddd5;border-radius:24px;padding:16px;border:8px solid #1f1a1a;max-width:360px;width:100%;justify-self:center;display:flex;flex-direction:column;gap:10px;min-height:420px}
+.phone .hd{background:#075e54;color:#fff;margin:-16px -16px 6px;padding:12px 16px;border-radius:14px 14px 0 0;font-size:14px;font-weight:700}
+.bub{background:#fff;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.45;max-width:90%;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bub.me{background:#dcf8c6;align-self:flex-end}
+.bub small{display:block;color:#888;font-size:11px;text-align:right;margin-top:4px}
+.explain{display:flex;flex-direction:column;gap:14px}
+.explain p{color:var(--soft)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+/* tabla */
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--r);color:#fff;font-size:14px;font-weight:700}
+td:first-child{font-weight:700;width:28%;color:var(--ink)}
+td{font-size:15px;color:var(--soft)}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.step{border-top:3px solid var(--r);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.step p{color:var(--soft)}
+.step span{font-size:14px;font-weight:700;color:var(--r)}
+.contact{background:linear-gradient(160deg,var(--r),var(--rd));color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:#f0d9d9}
+.cbox{background:#fff;color:var(--ink);border-radius:10px;padding:24px;display:grid;gap:8px;font-size:15px}
+.cbox a{color:var(--r);font-weight:700;text-decoration:none}
+.legal{padding:18px max(5vw,16px);font-size:13px;color:var(--soft);text-align:center}
+@media(max-width:900px){.servs,.fleet{grid-template-columns:repeat(2,minmax(0,1fr))}.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}.mhero{grid-template-columns:minmax(0,1fr)}.portal{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;flex-wrap:wrap;align-items:center}.side img{margin:0 10px 0 0}.demo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cover,.mmap,.steps,.contact .wrap,.mfoot,.pages,.facts,.prow{grid-template-columns:minmax(0,1fr)}.cover .ph{min-height:240px}.links{display:none}.servs{grid-template-columns:minmax(0,1fr)}.sec-h{grid-template-columns:minmax(0,1fr)}.sec-h p{grid-column:1}.num{width:72px}
+.tl{grid-template-columns:minmax(0,1fr)}.tl div{padding:0 0 12px 26px}.tl div::before{top:0;bottom:0;left:6px;right:auto;width:3px;height:auto}
+.list div{grid-template-columns:1fr 1fr}
+table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:6px 0}td{border:0;padding:6px 16px}td:first-child{width:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span><b>Regan Consulting</b> · Propuesta para Logitrans Canarias</span>
+  <span>Diciembre de 2026</span>
+</header>
+
+<section class="cover">
+  <div class="t">
+    <img class="logo" src="https://logitranscanarias.es/wp-content/uploads/2018/10/logo-logitrans-2.png" alt="Logitrans Canarias">
+    <span class="kicker">Propuesta de renovación digital</span>
+    <h1>Una web y un área de clientes a la altura de su operativa</h1>
+    <p class="lead">Logitrans ya trabaja con GPS, temperatura controlada y certificaciones ISO. Proponemos que su presencia en internet lo transmita, y que sus clientes puedan pedir servicios y seguir sus envíos sin necesidad de llamar.</p>
+    <div class="meta">
+      <span><b>Preparada para</b>Logitrans Canarias</span>
+      <span><b>Preparada por</b>Regan Consulting</span>
+    </div>
+  </div>
+  <figure class="ph"><img src="https://logitranscanarias.es/wp-content/uploads/2021/05/ESOC1472.jpg" alt="Camiones de Logitrans Canarias en el Polígono Industrial El Goro"></figure>
+</section>
+
+<section class="band grey">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">01</span><h2>Lo que hemos observado</h2><p>Al revisar logitranscanarias.es encontramos varios detalles que restan imagen a una empresa con su trayectoria y que, en algún caso, afectan a la seguridad de sus clientes.</p></div>
+    <div class="facts">
+      <div class="fact"><span class="k">Seguridad</span><h3>El área de clientes no usa conexión segura</h3><p>El acceso de clientes está en una dirección <code>http://</code>, sin cifrar. Los navegadores la marcan como «No seguro» justo en la página donde el cliente escribe su usuario y su contraseña.</p></div>
+      <div class="fact"><span class="k">Google</span><h3>La descripción de la web es la de la plantilla</h3><p>El texto que la web entrega a Google para describirse no habla de Logitrans: es el de la plantilla con la que se hizo, en inglés y con una errata: <code>BeLogistics | Best WordPress theme for logicstick companies</code>.</p></div>
+      <div class="fact"><span class="k">Contenidos</span><h3>Información que se ha quedado atrás</h3><p>El blog no tiene entradas, el contacto principal es un 902, el icono del mapa sigue llamándose «Google+» y la página de flota tiene erratas en las marcas («Mercedez», «Scannia»). La sección «Apuesta por las nuevas tecnologías», en cambio, es una gran baza que hoy pasa desapercibida.</p></div>
+      <div class="fact"><span class="k">Solicitud de servicio</span><h3>Un formulario largo y poco cuidado</h3><p>Pide fax, mezcla textos en inglés («Please choose an option»), repite el nombre del solicitante y no devuelve al cliente una confirmación con su número de solicitud.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">02</span><h2>Nueva web corporativa</h2><p>Moderna, rápida, segura y adaptada al móvil, con sus colores, sus fotos y su flota real. Pensada para que una empresa que busca operador logístico en Canarias encuentre a Logitrans, entienda lo que hace y pida un servicio en un par de minutos.</p></div>
+
+    <div class="browser" aria-label="Maqueta de la nueva web de Logitrans Canarias">
+      <div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 16 16" fill="#1e7a3d"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 1 0-4 0z"/></svg>logitranscanarias.es</div></div>
+      <div class="nav">
+        <img src="https://logitranscanarias.es/wp-content/uploads/2018/10/logo-logitrans-2.png" alt="Logitrans Canarias">
+        <nav class="links"><span>Logitrans</span><span>Servicios</span><span>Flota</span><span>Instalaciones</span><span>Trabaja con nosotros</span><span>Contacto</span></nav>
+        <span class="btn">Área de clientes</span>
+      </div>
+      <div class="mhero">
+        <figure class="ph"><img src="https://logitranscanarias.es/wp-content/uploads/2021/05/SOC3913.jpg" alt="Cabeza tractora de Logitrans en el almacén"></figure>
+        <div class="ov">
+          <h3>Operador logístico integral en Canarias desde 2004</h3>
+          <p>Transporte entre islas y con la Península, almacenaje, distribución capilar, frío y mercancías peligrosas (ADR), con flota propia localizada por GPS.</p>
+          <div class="cta"><span class="btn">Solicitar servicio</span><span class="btn w">Pedir presupuesto</span></div>
+        </div>
+        <div class="track">
+          <h4>Localice su envío</h4>
+          <label for="ref">Número de expedición</label>
+          <input id="ref" value="LGT-26-048215" aria-label="Número de expedición">
+          <label for="cp">Código postal de destino</label>
+          <input id="cp" value="38003" aria-label="Código postal de destino">
+          <span class="btn r">Consultar estado</span>
+          <small>Sin necesidad de usuario ni contraseña.</small>
+        </div>
+      </div>
+      <div class="mstats">
+        <div><b>Desde 2004</b><span>en la logística canaria</span></div>
+        <div><b>42 unidades</b><span>de flota propia</span></div>
+        <div><b>+100</b><span>profesionales</span></div>
+        <div><b>ISO</b><span>9001 · 14001 · 45001</span></div>
+      </div>
+      <div class="msec">
+        <h4>Servicios</h4>
+        <div class="servs">
+          <div class="serv"><figure class="ph"><img src="https://logitranscanarias.es/wp-content/uploads/2018/10/logitrans-canarias-corporativo-6.jpg" alt="Camión de Logitrans en el muelle de carga"></figure><div class="b"><b>Distribución</b><p>Reparto capilar a grandes y pequeñas superficies y paquetería Logi-Pack en 24 horas.</p></div></div>
+          <div class="serv"><figure class="ph"><img src="https://logitranscanarias.es/wp-content/uploads/2021/05/ESOC1472.jpg" alt="Camiones de Logitrans"></figure><div class="b"><b>Transporte</b><p>Red insular, nacional e internacional, de la recogida en origen a la entrega final.</p></div></div>
+          <div class="serv"><figure class="ph"><img src="https://logitranscanarias.es/wp-content/uploads/2021/05/SOC3922.jpg" alt="Almacén de Logitrans en El Goro"></figure><div class="b"><b>Almacenaje</b><p>Instalaciones en Gran Canaria y Tenerife con trazabilidad por radiofrecuencia.</p></div></div>
+          <div class="serv"><figure class="ph"><img src="https://logitranscanarias.es/wp-content/uploads/2021/05/SOC3913.jpg" alt="Tractora de Logitrans"></figure><div class="b"><b>Servicios especiales</b><p>Frío, ADR, Hi-Tech y logística compleja con equipo especializado.</p></div></div>
+        </div>
+      </div>
+      <div class="msec" style="padding-top:0">
+        <h4>Nuestra flota</h4>
+        <div class="chips" role="tablist">
+          <button class="chip on" data-f="all">Toda la flota</button>
+          <button class="chip" data-f="frio">Con frío</button>
+          <button class="chip" data-f="rampa">Con rampa</button>
+        </div>
+        <div class="fleet" id="fleet">
+          <div><b data-all="12" data-frio="7" data-rampa="0">12</b><span>Semirremolques con tractora · 20 a 33 palés</span></div>
+          <div><b data-all="14" data-frio="0" data-rampa="13">14</b><span>Vehículos de distribución · 6 a 15 palés</span></div>
+          <div><b data-all="7" data-frio="7" data-rampa="6">7</b><span>Camiones frigoríficos · 8 a 18 palés</span></div>
+          <div><b data-all="9" data-frio="0" data-rampa="0">9</b><span>Comerciales y paquetería · 1 a 5 palés</span></div>
+        </div>
+      </div>
+      <div class="mmap">
+        <iframe title="Ubicación de Logitrans Canarias" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Logitrans+Canarias,+Calle+Jos%C3%A9+Mar%C3%ADa+Millares+Sall+32,+35219+Telde&output=embed"></iframe>
+        <div class="t">
+          <h4 style="margin:0;font-size:20px">Instalaciones en El Goro</h4>
+          <p>C. José María Millares Sall, 32 · Polígono Industrial El Goro · 35219 Telde, Las Palmas.</p>
+          <p>Lunes a viernes, hasta las 20:00.</p>
+          <span class="btn r" style="align-self:flex-start">Cómo llegar</span>
+        </div>
+      </div>
+      <div class="mfoot">
+        <div><b>Gran Canaria</b><br>Pol. Ind. El Goro, Telde<br>928 13 61 90</div>
+        <div><b>Tenerife</b><br>922 22 58 69</div>
+        <div><b>Contacto</b><br>logistica@logitranscanarias.com</div>
+      </div>
+    </div>
+    <p class="mark">Maqueta orientativa con fotografías y datos de flota de la web actual de Logitrans. El diseño definitivo se ajustaría a su imagen corporativa.</p>
+
+    <div class="pages">
+      <div><h3>Servicios y sectores</h3><p>Una página por servicio (frío, ADR, almacenaje, paquetería…) que Google pueda encontrar cuando una empresa busca ese servicio en Canarias.</p></div>
+      <div><h3>Solicitar servicio y presupuesto</h3><p>Formulario por pasos, sencillo desde el móvil, que confirma al momento la solicitud al cliente con su número de referencia.</p></div>
+      <div><h3>Flota e instalaciones</h3><p>Datos reales de la flota, con filtros, fotos de los almacenes y el compromiso ISO y medioambiental bien visibles.</p></div>
+      <div><h3>Trabaja con nosotros</h3><p>Ofertas para chóferes y mozos de almacén con candidatura en línea (carnés, CAP, ADR, disponibilidad).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grey">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">03</span><h2>Área de clientes moderna y segura</h2><p>Un portal con conexión cifrada y su imagen corporativa, donde cada cliente ve en un solo sitio sus expediciones, su estado en tiempo real, los albaranes firmados y sus facturas. Se conectaría con el programa de gestión que Logitrans ya utiliza, de forma que su equipo no tenga que introducir nada dos veces.</p></div>
+
+    <div class="browser" aria-label="Maqueta del área de clientes">
+      <div class="bar"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 16 16" fill="#1e7a3d"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 1 0-4 0z"/></svg>clientes.logitranscanarias.es</div></div>
+      <div class="portal">
+        <div class="side">
+          <img src="https://logitranscanarias.es/wp-content/uploads/2018/10/logo-logitrans-2.png" alt="Logitrans">
+          <span class="on">Mis envíos</span><span>Solicitar servicio</span><span>Stock en almacén</span><span>Albaranes firmados</span><span>Facturas</span><span>Incidencias</span>
+        </div>
+        <div class="pmain">
+          <div class="prow">
+            <div class="kpi"><b>18</b><span>envíos en curso</span></div>
+            <div class="kpi"><b>96 %</b><span>entregados en plazo este mes</span></div>
+            <div class="kpi"><b>1.240</b><span>palés en su almacén</span></div>
+          </div>
+          <div class="ship">
+            <div class="shiph"><div><b>LGT-26-048215</b> · 6 palés · Frío<br><small>Telde → Santa Cruz de Tenerife</small></div><span class="tag">En reparto hoy · 10:00–12:00</span></div>
+            <div class="tl">
+              <div class="ok"><b>Recogido</b>16 dic · 09:12</div>
+              <div class="ok"><b>Almacén El Goro</b>16 dic · 11:40</div>
+              <div class="ok"><b>Embarcado</b>16 dic · 21:30</div>
+              <div class="now"><b>En reparto</b>18 dic · 08:05</div>
+              <div><b>Entregado</b>Pendiente</div>
+            </div>
+          </div>
+          <div class="list">
+            <div class="h"><span>Expedición</span><span>Destino</span><span>Estado</span><span>Fecha</span></div>
+            <div><span>LGT-26-048190</span><span>Arrecife, Lanzarote</span><span class="st g">Entregado</span><span>17 dic</span></div>
+            <div><span>LGT-26-048176</span><span>Puerto del Rosario</span><span class="st o">Embarcado</span><span>17 dic</span></div>
+            <div><span>LGT-26-048152</span><span>Las Palmas de G.C.</span><span class="st r">Incidencia: ausente</span><span>17 dic</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="mark">Maqueta con datos de ejemplo.</p>
+
+    <div class="demo">
+      <div class="phone" id="phone" aria-live="polite">
+        <div class="hd">Logitrans Canarias</div>
+      </div>
+      <div class="explain">
+        <h3>Avisos automáticos al destinatario</h3>
+        <p>Cada vez que un envío cambia de estado en su sistema, el destinatario recibe un WhatsApp o un correo: que su mercancía ha salido, la franja de entrega y, si no hay nadie, cómo concertar una nueva entrega. Todo sale solo, sin que nadie en la oficina tenga que escribirlo.</p>
+        <p>El resultado es menos llamadas preguntando «¿dónde está mi pedido?», menos entregas fallidas y una imagen de empresa puntera ante los clientes de sus clientes.</p>
+        <div class="ctrl"><button class="btn r" id="play">Ver cómo funciona</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">04</span><h2>Otras mejoras que se pueden implantar</h2><p>Soluciones que pueden ponerse en marcha junto a la web o más adelante, por fases. Se eligen después de ver con su equipo cómo se trabaja hoy en oficina, tráfico y almacén.</p></div>
+    <table>
+      <thead><tr><th>Solución</th><th>Qué hace y qué les ahorra</th></tr></thead>
+      <tbody>
+        <tr><td>Asistente con inteligencia artificial</td><td>Atiende en la web y por WhatsApp a cualquier hora, también fuera del horario de oficina: informa del estado de un envío con su número de expedición, explica los servicios y recoge solicitudes de servicio y de presupuesto con todos los datos necesarios. Lo que requiera a una persona lo pasa al departamento correspondiente con la conversación completa.</td></tr>
+        <tr><td>Asistente telefónico</td><td>Una voz con inteligencia artificial que contesta las llamadas cuando las líneas están ocupadas o fuera de horario, resuelve las consultas habituales (estado de envíos, horarios, recogidas) y deja el resto anotado para devolver la llamada.</td></tr>
+        <tr><td>Solicitudes de servicio automatizadas</td><td>Cada solicitud que llega por la web, el correo o el asistente se registra sola con su número de referencia, se confirma al cliente y aparece ordenada para tráfico, sin volver a teclear los datos de recogida y entrega.</td></tr>
+        <tr><td>CRM comercial</td><td>Todos los clientes y presupuestos en un mismo sistema, con recordatorios para hacer seguimiento de los presupuestos que no han contestado y una visión clara de qué clientes crecen y cuáles dejan de enviar.</td></tr>
+        <tr><td>Albaranes y documentación automáticos</td><td>El albarán firmado en la entrega se envía solo al cliente y queda disponible en su área, junto con sus facturas. Para clientes con almacenaje, un informe de stock periódico que se genera y envía sin intervención.</td></tr>
+        <tr><td>Selección de personal</td><td>Las candidaturas de chóferes y personal de almacén llegan ordenadas y filtradas por requisitos (carné, CAP, ADR, disponibilidad), con respuesta automática a cada candidato.</td></tr>
+        <tr><td>Reputación en Google</td><td>Logitrans tiene 55 reseñas con una media de 4,3. Tras cada servicio completado, el sistema puede invitar a los clientes satisfechos a dejar su valoración, para que la ficha refleje el volumen real de trabajo que hacen.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band grey">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">05</span><h2>Cómo trabajamos</h2></div>
+    <div class="steps">
+      <div class="step"><span>Fase 1</span><h3>Auditoría inicial gratuita</h3><p>Revisamos con su equipo cómo se gestionan hoy las solicitudes, el seguimiento de envíos y la atención a clientes, y qué permite el programa de gestión que ya usan.</p></div>
+      <div class="step"><span>Fase 2</span><h3>Propuesta a medida</h3><p>Definimos el alcance de la web y de las soluciones que aporten valor real a Logitrans, con un calendario por fases.</p></div>
+      <div class="step"><span>Fase 3</span><h3>Implantación y soporte</h3><p>Ponemos en marcha cada solución, formamos al personal y mantenemos un soporte continuado desde Gran Canaria.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Próximos pasos</h2>
+      <p style="margin-top:14px">Será un placer presentarles esta propuesta en persona en sus instalaciones de El Goro, de lunes a viernes de 10:00 a 13:00 o de 16:00 a 19:00. Si les resulta más cómodo, también podemos hacerlo por videollamada o hablar por WhatsApp.</p>
+    </div>
+    <div class="cbox">
+      <b>Carla Martínez Medina</b>
+      <span>Regan Consulting</span>
+      <span>Teléfono y WhatsApp: <a href="https://wa.me/34614262545">614 26 25 45</a></span>
+      <span>Correo: <a href="mailto:carla@reganconsulting.es">carla@reganconsulting.es</a></span>
+      <span>Web: <a href="https://reganconsulting.es">reganconsulting.es</a></span>
+    </div>
+  </div>
+</section>
+<p class="legal">Documento confidencial preparado para Logitrans Canarias · Regan Consulting · reganconsulting.es</p>
+
+<script>
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+  const f=c.dataset.f;
+  document.querySelectorAll('#fleet b').forEach(b=>{b.textContent=b.dataset[f];b.parentElement.style.opacity=b.dataset[f]==='0'?.4:1});
+}));
+const msgs=[
+ {t:'Buenos días. Su envío LGT-26-048215 de Distribuciones Atlántico (6 palés) sale hoy a reparto. Franja prevista: 10:00 – 12:00.',h:'08:05'},
+ {t:'¿Pueden entregarlo a partir de las 11? El muelle está ocupado a primera hora.',h:'08:11',me:1},
+ {t:'Anotado. Hemos avisado al conductor: entrega entre 11:00 y 12:00. Gracias.',h:'08:11'},
+ {t:'Entregado a las 11:24. Firmó: J. Pérez. Puede descargar el albarán firmado aquí: clientes.logitranscanarias.es/a/048215',h:'11:24'}
+];
+const phone=document.getElementById('phone');let tm=[];
+function play(){tm.forEach(clearTimeout);tm=[];phone.querySelectorAll('.bub').forEach(b=>b.remove());
+ msgs.forEach((m,i)=>tm.push(setTimeout(()=>{const d=document.createElement('div');d.className='bub'+(m.me?' me':'');d.textContent=m.t;const s=document.createElement('small');s.textContent=m.h;d.appendChild(s);phone.appendChild(d);},400+i*1300)));}
+document.getElementById('play').addEventListener('click',play);
+play();
+</script>
+</body>
+</html>
